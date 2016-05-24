@@ -1,3 +1,6 @@
+![bee2](https://cloud.githubusercontent.com/assets/19228201/15523040/1e004454-21cc-11e6-895a-e428c534960f.png)
+
+
 Welcome to the BEE2-items wiki! The BEE2 is a Portal 2 tool which allows you to change what items are in the fixed-size editor pallette, as well as the style, music, and other settings. BEE2-items are the standard BEE2 packages, containing all of the items, styles, and other things.
 
 **To-do:** Create sections and pages for music, voicelines, etc.
