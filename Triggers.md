@@ -1,4 +1,4 @@
-**Triggers** are an item in the BEE2. They will detect players walking into them. There are currently three main types of triggers.
+**Triggers** are an item in the BEE2 created by BenVlodgi and Rantis. They will detect players walking into them. There are currently three main types of triggers.
 
 ## Usage
 
