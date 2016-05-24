@@ -1,4 +1,4 @@
-## Trigger Blocks, Logic Gates, SR Latch, Toggle Latch, Delayer.
+## Trigger Blocks, Logic Gates, Latches, Toggle Latch, Delayer.
 
 The purpose and correct usage of the logic items. (Work in progress) 
 
