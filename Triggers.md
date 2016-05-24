@@ -19,10 +19,10 @@ Triggers can be placed in a chamber to trigger events to ouccur when the player 
 ##Gallery
 
 ![Trigger Once](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/trigger_once.png)
-![Trigger Multiple](http://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/trigger_multiple.png)
+![Trigger Multiple](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/trigger_multiple.png)
 ![Trigger Autosave](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/trigger_autosave.png)
 
-All three types of triggers in the pallete.
+All three types of triggers in the palette.
 
 ##Known Bugs
 
