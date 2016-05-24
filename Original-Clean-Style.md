@@ -15,4 +15,5 @@
 
 ## Known Bugs
 
-- Non-portalable ceilings and the non-portalable side of flip panels will appear completely white and will be portalable.
+- [#512](https://github.com/TeamSpen210/BEE2-items/issues/512) Original Clean Style roof bug
+- [#516](https://github.com/TeamSpen210/BEE2-items/issues/516) Prl20 Bug: Flip Panel is missing its "Black Metal Surface" when its placed on floor, into the Original Clean Style
