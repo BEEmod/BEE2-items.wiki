@@ -24,4 +24,4 @@ All three types of triggers in the pallete.
 
 ##Known Bugs
 
-\#493 Trigger Once do not trigger logic gates
+[#493](https://github.com/TeamSpen210/BEE2-items/issues/493) Trigger Once do not trigger logic gates
