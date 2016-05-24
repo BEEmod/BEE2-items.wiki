@@ -21,3 +21,7 @@ Triggers can be placed in a chamber to trigger events to ouccur when the player 
 ![](http://i.imgur.com/TvyYPgR.jpg)
 
 All three types of triggers in the pallete.
+
+##Known Bugs
+
+\#493 Trigger Once do not trigger logic gates
