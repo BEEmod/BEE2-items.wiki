@@ -18,7 +18,7 @@ Welcome to the BEE2-items wiki! The BEE2 is a Portal 2 tool which allows you to 
 
 - [[Clean]]
 - [[Original Clean]]
-- Overgrown
+- [[Overgrown]]
 - Behind the Scenes (BTS)
 - Portal 1 (P1)
 
