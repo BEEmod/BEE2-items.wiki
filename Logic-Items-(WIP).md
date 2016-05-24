@@ -2,9 +2,7 @@ The purpose and correct usage of the logic items. (Work in progress)
 
 - Triggers 
 
-      ![](http://i.imgur.com/TvyYPgR.jpg)
-
-There are three types of triggers: Trigger Once (Weighted), Trigger Multiple (Cube), and Trigger Autosave (Sphere). They can be toggled between uing the Button Type property on the item. Trigger Once will activate when a player walks into it. It is now turned on permanently, and can only be turned off by restarting the map. Trigger Multiple is still activated by walking into it, but will turn off when walked out of. Trigger Autosave will not activate anything connected to it, but will save the game, making the player re-spawn there on death. All three trigger items can be resized by connecting two triggers of the same type in opposite corners.
+Moved to [[Triggers]]
 
 - Logic Gates 
 
