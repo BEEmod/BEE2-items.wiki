@@ -9,7 +9,7 @@ Clean is a style in the BEE2. Clean chambers are new chambers which have recentl
 - Skybox: Clean
 - Elevator Video: Aperture Logo
 
-## Available Stylevars
+## Stylevars
 
 - Show Triggers In-Game
 - Door Cameras
