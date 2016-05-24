@@ -1,6 +1,6 @@
 *This article is about the style which is meant to resemble the standard PeTI appearance. For the custom style which is the "main" style for the BEE2, see [[Clean Style]].*
 
-**Original Clean** is a style in the BEE2. Walls, floors, and cielings in this style are identical in appearance to the standard PeTI. These are chambers created in alternate Earths in the "multiverse". Most items look exactly like on Clean.
+**Original Clean** is a style in the BEE2. Walls, floors, and ceilings in this style are identical in appearance to the standard PeTI. These are chambers created in alternate Earths in the "multiverse". Most items look exactly like on Clean.
 
 ## Recommended Settings
 
