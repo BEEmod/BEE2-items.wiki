@@ -12,3 +12,7 @@
 ## Stylevars
 
 - Show Triggers In-Game
+
+## Known Bugs
+
+- Non-portalable ceilings and the non-portalable side of flip panels will appear completely white and will be portalable.
