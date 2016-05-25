@@ -1,0 +1,20 @@
+**Input A/B** is a set of items in the BEE2. They allow you to send two inputs into an item, which will activate different things on the same item. These items share their Button Type property with the SR Latch. Input A and Input B each have an entity cost of 3.
+
+## Usage
+
+Input A and Input B are invisible in-game, meaning that you can place them wherever you want without them getting in the way. They work best when used with None connection visibility, but can be used with antilines.
+
+One example of an item with two inputs is the Death Fizzler. Input A controls the fizzler part and Input B controls the laser field part. This means that if you have a death fizzler set to start the fizzler and laser field enabled, and you activate input A, it will become a laser field (because the fizzler is being turned off), and vice-versa.
+
+## Properties
+
+- Connect to... \- Standard connection property. Allows you to connect the item to a button etc. using antilines, signage, or no connection at all. Also has Connection Visibility and Remove Connections.
+- Button type \- Allows you to choose between Input A, Input B and SR Latch.
+- Start Enabled \- Only used for the SR Latch.
+
+## Gallery
+
+![input_a](https://cloud.githubusercontent.com/assets/19228201/15558356/4422da76-228e-11e6-9129-c2c39a92b2fe.png)
+![input_b](https://cloud.githubusercontent.com/assets/19228201/15558357/465aedec-228e-11e6-85ac-26ac295c762f.png)
+
+Input A/B items in the pallette
