@@ -1,4 +1,4 @@
-**Triggers** are an item in the BEE2 created by BenVlodgi and Rantis. They will detect players walking into them. There are currently three main types of triggers.
+**Triggers** are an item in the BEE2 created by BenVlodgi and Rantis. They will detect players walking into them. There are currently three main types of triggers. Triggers have an entity cost of 2.
 
 ## Usage
 
@@ -15,6 +15,11 @@ Triggers can be placed in a chamber to trigger events to ouccur when the player 
 #### Trigger Autosave
 
 **Trigger Autosave** is not like the other two triggers because it does not activate things it is connected to. Instead, it will save the game where the trigger is. This trigger type can be selected using the "Sphere" Button Type option.
+
+## Properties
+
+- Connect to... \- Standard connection property. Allows you to connect the item to a button etc. using antilines, signage, or no connection at all. Also has Connection Visibility and Remove Connections.
+- Button Type \- Allows you to choose between three variations of this item.
 
 ##Gallery
 
