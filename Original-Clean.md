@@ -17,6 +17,13 @@ This style does not have any special stylevars.
 
 *A version of Clean style which uses the original wall textures. Items still use the BEE2-enhanced versions.*
 
+## Gallery
+
+
+![image](https://cloud.githubusercontent.com/assets/19228201/15556840/ced643d8-2284-11e6-804c-806dabc045cc.png)
+
+Original Clean icon in the style chooser window
+
 ## Known Bugs
 
 - [#512](https://github.com/TeamSpen210/BEE2-items/issues/512) Original Clean Style roof bug
