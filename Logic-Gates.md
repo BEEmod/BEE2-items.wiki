@@ -16,7 +16,7 @@ The OR Gate is useful when you need an "Item" to become enabled by any of the in
 
 **NOT Gate:**
 
-The NOT Gate are supposed to meet the funtion of deactivates when any input activates. It is unsure how this Gate works, sometimes they acts very buggy, not meeting the funtion it was supposed to meet. But TeamSpen210 has maded a definitive item called ***"SR Latch"*** that meets this funtion with a 100% of efficience. If you want a complex system in where a "Light Bridge" needs to be activated when the player falls into an "X" zone, and then deactivates when the player cross around the end of the light bridge, then ***SR Latch*** will meet this funtion.
+The NOT Gate is supposed to meet the funtion of deactivates when any input activates. It is unsure how this Gate works, sometimes they acts very buggy, not meeting the funtion it was supposed to meet. But TeamSpen210 has maded a definitive item called ***"SR Latch"*** that meets this funtion with a 100% of efficience. If you want a complex system in where a "Light Bridge" needs to be activated when the player falls into an "X" zone, and then deactivates when the player cross around the end of the light bridge, then ***SR Latch*** will meet this funtion.
 
 ________________________________________________________________________________________
 
