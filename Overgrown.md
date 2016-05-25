@@ -1,4 +1,4 @@
-**Overgrown** is a style that was created by Valve, and ported to the BEE2 by TeamSpen210 with some enhancements. Overgrown chambers are heavily damaged like in the beginning of Portal 2. Many items are broken or damaged, and panels are covered in moss/plants. The large observation room will turn on and off randomly, and the lights in entry/exit corridors will flicker.
+**Overgrown** is a style from Portal 2 that was created by Valve, and ported to the BEE2 by TeamSpen210 with some enhancements. Overgrown chambers are heavily damaged like in the beginning of Portal 2. Many items are broken or damaged, and panels are covered in moss/plants. The large observation room will turn on and off randomly, and the lights in entry/exit corridors will flicker.
 
 ## Recommended Settings
 
