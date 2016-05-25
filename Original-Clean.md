@@ -11,7 +11,7 @@
 
 ## Stylevars
 
-- Show Triggers In-Game
+This style does not have any special stylevars.
 
 ## Description in BEE2 Program
 
