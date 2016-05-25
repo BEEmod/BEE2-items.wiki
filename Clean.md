@@ -14,6 +14,13 @@ Clean is a style in the BEE2, created by Valve, Carl Kenner, and TeamSpen210. Cl
 - Show Triggers In-Game
 - Door Cameras
 
-## Description in BEE2 Program
+## Description in BEE2
 
 *Portal 2 Clean style, like after GLaDOS has been awoken and finished cleaning the facility, or in a parallel world where it was never destroyed. Similar to the default PeTI style but with more variety of wall panels and automatic security cameras.*
+
+## Gallery
+
+
+![image](https://cloud.githubusercontent.com/assets/19228201/15556693/160379a2-2284-11e6-9e95-ff70657a9256.png)
+
+Clean icon in the style chooser window.
