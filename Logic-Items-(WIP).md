@@ -6,7 +6,7 @@ Moved to [[Triggers]]
 
 - Logic Gates 
 
- Moved to [[Logic Gates]]
+Moved to [[Logic Gates]]
 
 - Latches
 
