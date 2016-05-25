@@ -1,4 +1,4 @@
-**Logic Gates** are an item in the BEE2 created by Rantis and BenVlodgi. There are currently four main types of Logic Gates: AND, OR, NOT and XOR. These are available in two formats: Visible and invisible versions. The visible one was created by "HMW".
+**Logic Gates** are an item in the BEE2 created by Rantis and BenVlodgi. There are currently four main types of Logic Gates: AND, OR, NOT and XOR. These are available in two standalone formats: Visible and invisible versions. The visible one was created by "HMW".
 
 ## Usage    
 
