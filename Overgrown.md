@@ -16,3 +16,9 @@
 
 *Ruined and heavily damaged Aperture style, like after the events of Portal 1.Features rubble and plenty of plants.
 A lot of items are broken/damaged in various ways, the changes can affect the puzzle (eg portal surfaces being collapsed.) They have options to turn off the damage if this could cause an issue.*
+
+## Gallery
+
+![overgrown](https://cloud.githubusercontent.com/assets/19228201/15556923/3c372410-2285-11e6-8f91-3d61cfd23fc3.png)
+
+The Overgrown icon in-game
