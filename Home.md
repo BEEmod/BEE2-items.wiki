@@ -10,8 +10,8 @@ Welcome to the BEE2-items wiki! The BEE2 is a Portal 2 tool which allows you to 
 **To-do:** Create pages for all items.
 
 - [[Triggers]]
-- [[Logic Items (WIP)]]
 - [[Logic Gates]]
+- [[Large Faith Plate]]
 - [[Vactubes]]
 
 ## Styles
