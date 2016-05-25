@@ -1,3 +1,5 @@
+*This article is about the Portal 1 style in the BEE2. For the first game in the series, see [Portal 1 on the Portal Wiki](http://theportalwiki.com/wiki/Portal)*
+
 **Portal 1** is a style in the BEE2 created by Carl Kenner, TeamSpen210, and Valve. The style is modeled off the original Portal 1. In this style, old elevators, doors, fizzlers, etc are used. Old security cameras appear above doors if door cameras are enabled. Piston platforms are replaced with Victory Lifts, and Unstationary Scaffolds look like the Portal 1 version. Metal and concrete walls are used, as well as Vital Apparatus Vents.
 
 ## Recommended Settings
