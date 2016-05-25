@@ -40,5 +40,5 @@ The XOR Gate is activated when an odd number of its inputs are activated, most o
 
 **The Visible HMW Logic Gates:**
 
-![HMW](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/hmw/resources/bee2/items/logic/hmw/logic_gate_all.png)
+![](http://i.imgur.com/Uqxk2Gg.png)
 
