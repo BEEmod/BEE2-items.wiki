@@ -32,7 +32,7 @@ The XOR Gate is activated when an odd number of its inputs are activated, most o
 
 ##Gallery:
 
-**The Inisible Logic Gates:**
+**The Invisible Logic Gates:**
 
 ![BEE AND](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/logic_and.png)
     ![BEE OR](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/logic_or.png)
