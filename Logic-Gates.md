@@ -1,4 +1,4 @@
-**Logic Gates** are an item in the BEE2 created by Rantis and BenVlodgi. There are currently four main types of Logic Gates: AND, OR, NOT and XOR. There are also: Visible and invisible versions. The visible one was created by "HMW".
+**Logic Gates** are an item in the BEE2 created by Rantis and BenVlodgi. There are currently four main types of Logic Gates: AND, OR, NOT and XOR. These are available in two formats: Visible and invisible versions. The visible one was created by "HMW".
 
 ## Usage    
 
@@ -22,7 +22,7 @@ ________________________________________________________________________________
 
 **The Visible HMW Logic Gates:**
 
-They meets the same funtion of the Vlodgi´s ones, but with the difference that these are visible In-game. They re useful when you need to place an AND // OR Gate, and a visible puzzle connection is a priority.
+They meets almost the same funtion of the Vlodgi´s ones, but with the difference that these are visible In-game. They re useful when you need to place an AND // OR Gate, and a visible puzzle connection is a priority. This version has the "XOR Gate" instead of the buggy "NOT Gate". AND, OR and XOR Gates can be "Inverted" by setting its menu to "Start reserved".
 
 ----------------------------------------------------------------------------------------
 
