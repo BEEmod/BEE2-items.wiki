@@ -6,15 +6,7 @@ Moved to [[Triggers]]
 
 - Logic Gates 
 
-    ![BEE AND](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/logic_and.png)
-    ![BEE OR](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/logic_or.png)
-    ![BEE NOT](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/logic_not.png)
-     
-    ![HMW](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/hmw/resources/bee2/items/logic/hmw/logic_gate_all.png)
-	* AND
-	* OR
-	* XOR
-**To-do:** finish this section
+ Moved to [[Logic Gates]]
 
 - Latches
 
