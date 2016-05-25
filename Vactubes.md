@@ -1,0 +1,1 @@
+Vactubes blow cubes and players through a tube to a certain location. To use it, place the orientation in the direction you want air to be blown through. There are 3 types, small corners, medium corners, and large corners. To make a corner, place 2 vactubes and connect them with an antline.
