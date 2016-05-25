@@ -1,0 +1,23 @@
+**BTS**, also known as **Behind the Scenes**, is a style in the BEE2 created by TeamSpen210. This style has the player outside of the tests, in factory-style areas like in the chapter *The Escape* in Portal 2. Players will need to operate various equipment to escape.
+
+## Recommended Settings
+
+- Music: Robot Ghost Story
+- Voice: BTS Announcer
+- Skybox: 3D Factory
+- Elevator Video: *Not present*
+
+## Stylevars
+
+This style does not have any special stylevars.
+
+## Description in BEE2 Program
+
+*Factory style levels, where the player has escaped the testing tracks.
+These aren't really tests, but players must manipulate various bits of equipment in order to escape.*
+
+## Gallery
+
+![image](https://cloud.githubusercontent.com/assets/19228201/15547178/87a70f06-2257-11e6-8e5f-c8bf74a76b9a.png)
+
+BTS icon in the style chooser window.
