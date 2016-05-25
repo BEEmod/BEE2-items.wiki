@@ -20,15 +20,15 @@ Welcome to the BEE2-items wiki! The BEE2 is a Portal 2 tool which allows you to 
 - [[Clean]]
 - [[Original Clean]]
 - [[Overgrown]]
-- Behind the Scenes (BTS)
-- Portal 1 (P1)
+- [[Behind the Scenes (BTS)|BTS]]
+- [[Portal 1]]
 
 ####Old Aperture
 
 - [[1950s]]
-- 1960s
-- 1970s
-- 1980s
+- [[1960s]]
+- [[1970s]]
+- [[1980s]]
 
 ##Other
 
