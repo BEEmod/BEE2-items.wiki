@@ -22,7 +22,7 @@ ________________________________________________________________________________
 
 **The Visible HMW Logic Gates**
 
-They meets the same funtion of the Vlodgi´s ones, but with the difference that these are visible In-game. They re useful when you need to place an AND // OR Gate, and a visible puzzle objetive is a priority.
+They meets the same funtion of the Vlodgi´s ones, but with the difference that these are visible In-game. They re useful when you need to place an AND // OR Gate, and a visible puzzle connection is a priority.
 
 ----------------------------------------------------------------------------------------
 
