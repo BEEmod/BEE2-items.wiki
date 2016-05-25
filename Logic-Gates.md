@@ -23,3 +23,18 @@ ________________________________________________________________________________
 **The Visible HMW Logic Gates**
 
 They meets the same funtion of the Vlodgi´s ones, but with the difference that these are visible In-game. They re useful when you need to place an AND // OR Gate, and a visible puzzle objetive is a priority.
+
+----------------------------------------------------------------------------------------
+
+##Gallery:
+
+**The Visible Logic Gates:**
+
+![BEE AND](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/logic_and.png)
+    ![BEE OR](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/logic_or.png)
+    ![BEE NOT](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/logic_not.png)
+
+**The Visible HMW Logic Gates:**
+
+![HMW](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/hmw/resources/bee2/items/logic/hmw/logic_gate_all.png)
+
