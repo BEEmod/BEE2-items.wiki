@@ -17,6 +17,7 @@ Welcome to the BEE2-items wiki! The BEE2 is a Portal 2 tool which allows you to 
 - [[Input A and B]]
 - [[SR Latch]]
 - [[Crushers (Mashy Spike Plates)]]
+- [[Retractable Pedestal Button]]
 
 ## [[Styles]]
 
