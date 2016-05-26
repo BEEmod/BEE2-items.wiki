@@ -27,7 +27,7 @@ Crusher Pallete Image
 
 
 ![flamethrower](https://cloud.githubusercontent.com/assets/17834689/15570699/a58be664-2337-11e6-90d0-aeeafbed5d0e.png)
-1960s Flamethrower Crusher
+1960s Flamethrower Crusher Pallete Image
 
 
 # Known Bugs
