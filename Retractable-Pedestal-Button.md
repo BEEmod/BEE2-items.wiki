@@ -22,5 +22,5 @@ Retractable Pedestal Button in the pallette.
 
 ![pedestal_retract](https://cloud.githubusercontent.com/assets/17834689/15583585/b998a568-2376-11e6-8a41-75bb8e975b57.png)
 
-Old Aperture Locked Pedestal Button.
+Old Aperture Locked Pedestal Button Pallete image
 
