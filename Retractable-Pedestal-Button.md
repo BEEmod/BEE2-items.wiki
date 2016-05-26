@@ -22,9 +22,9 @@ They function similar to the Conductive plate, other than it is not activated by
 
 ![pedestal_retract](https://cloud.githubusercontent.com/assets/17834689/15583550/9bda57c4-2376-11e6-971c-341d004e03a0.png)
 
-The Pallete Image For The Retractable Pedestal Button
+The Pallete Image For The Retractable Pedestal Button.
 
 ![pedestal_retract](https://cloud.githubusercontent.com/assets/17834689/15583585/b998a568-2376-11e6-8a41-75bb8e975b57.png)
 
-The Pallete Image For The Locked Pedestal Button
+The Pallete Image For The Locked Pedestal Button.
 
