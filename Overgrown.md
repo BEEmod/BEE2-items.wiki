@@ -19,6 +19,6 @@ A lot of items are broken/damaged in various ways, the changes can affect the pu
 
 ## Gallery
 
-![overgrown](https://cloud.githubusercontent.com/assets/19228201/15556923/3c372410-2285-11e6-8f91-3d61cfd23fc3.png)
+![overgrown](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/styles/overgrown/resources/BEE2/styles/overgrown.png)
 
 The Overgrown icon in-game

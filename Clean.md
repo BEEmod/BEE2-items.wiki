@@ -21,6 +21,6 @@ Clean is a style in the BEE2, created by Valve, Carl Kenner, and TeamSpen210. Cl
 ## Gallery
 
 
-![image](https://cloud.githubusercontent.com/assets/19228201/15556693/160379a2-2284-11e6-9e95-ff70657a9256.png)
+![Clean Wall Tile](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/valve/clean_style/resources/BEE2/styles/clean.png)
 
 Clean icon in the style chooser window.

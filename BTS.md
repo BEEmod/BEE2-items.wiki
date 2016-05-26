@@ -18,6 +18,6 @@ These aren't really tests, but players must manipulate various bits of equipment
 
 ## Gallery
 
-![image](https://cloud.githubusercontent.com/assets/19228201/15547178/87a70f06-2257-11e6-8e5f-c8bf74a76b9a.png)
+![image](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/styles/bts_style/resources/bee2/styles/BTS.png)
 
 BTS icon in the style chooser window.

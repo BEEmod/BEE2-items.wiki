@@ -20,7 +20,7 @@ This style does not have any special stylevars.
 ## Gallery
 
 
-![image](https://cloud.githubusercontent.com/assets/19228201/15556840/ced643d8-2284-11e6-804c-806dabc045cc.png)
+![PeTI Floor Button](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/valve/clean_style/resources/BEE2/music/peti.png)
 
 Original Clean icon in the style chooser window
 

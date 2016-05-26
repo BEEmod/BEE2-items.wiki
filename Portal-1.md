@@ -30,6 +30,6 @@ Includes:*
 
 ## Gallery
 
-![image](https://cloud.githubusercontent.com/assets/19228201/15556508/07921366-2283-11e6-9779-ff3e9a75bc34.png)
+![Portal 1 Metal Wall](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/styles/p1_style/resources/BEE2/styles/portal1.png)
 
 Portal 1 icon in the style chooser window.

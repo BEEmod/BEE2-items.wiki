@@ -13,7 +13,7 @@ Large Faith Plates can be placed on any surface. When placed, the player will al
 
 **To-Do:** Add in-game screenshots of items
 
-![image](https://cloud.githubusercontent.com/assets/19228201/15546356/72331190-2254-11e6-9398-729e217109bd.png)
+![image](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/tspen/large_faith/resources/BEE2/items/clean/tspen/faithplate_128.png)
 
 Large Faith Plate pallette icon
 

@@ -12,6 +12,6 @@ To use vactubes, rotate the handle in the direction you want the things to be su
 ## Gallery
 
 
-![resize_vactubes](https://cloud.githubusercontent.com/assets/19228201/15559148/9787aa9c-2294-11e6-8a50-824441346826.png)
+![resize_vactubes](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/vactubes/resources/BEE2/items/bts/bee2/resize_vactubes.png)
 
 Vactubes icon in the pallette.
