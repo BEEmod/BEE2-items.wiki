@@ -32,9 +32,9 @@ A standard XOR (Exclusive OR) gate. Will activate the output when an odd number 
 
 ##Gallery:
 
-![BEE AND](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/logic_and.png)
-    ![BEE OR](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/logic_or.png)
-    ![BEE NOT](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/logic_not.png)
+![BEE AND](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/logic_and.png) 
+![BEE OR](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/logic_or.png)
+![BEE NOT](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/logic_not.png)
 
 Invisible Logic Gates in the pallette.
 
