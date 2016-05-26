@@ -16,7 +16,7 @@ Welcome to the BEE2-items wiki! The BEE2 is a Portal 2 tool which allows you to 
 - [[Death Fizzler]]
 - [[Input A and B]]
 - [[SR Latch]]
-- [Crushers](https://github.com/TeamSpen210/BEE2-items/wiki/Crushers-(Mashy-Spike-Plates))
+- [[Crushers (Mashy Spike Plates)]]
 
 ## [[Styles]]
 
