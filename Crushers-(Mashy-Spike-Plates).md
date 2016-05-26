@@ -11,7 +11,7 @@ In the 1960s they appear as flamethrowers that work exactly the same as crushers
 
 # Usage
 
-Crushers can be placed on any surface, as long as there is space
+Crushers can be placed on any surface, as long as there is space.
 They can be used as deathtraps, or as a way to destroy turrets.
 
 # Properties
