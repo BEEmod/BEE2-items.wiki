@@ -1,4 +1,4 @@
-The **SR Latch** is an item in the BEE2 created by TeamSpen210. It is a standard Set/Reset latch which is invisible when placed in a chamber. It shares its Button Type property with [[Input A/B]] items. The SR Latch has an entity cost of 3.
+The **SR Latch** is an item in the BEE2 created by TeamSpen210. It is a standard Set/Reset latch which is invisible when placed in a chamber. It shares its Button Type property with [[Input A/B|Input A and B]] items. The SR Latch has an entity cost of 3.
 
 ## Usage
 
