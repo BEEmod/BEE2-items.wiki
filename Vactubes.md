@@ -18,5 +18,5 @@ Vactubes icon in the pallette.
 
 ## Known Bugs
 
-- Players could get stuck inside them during the "Traveling process".
+- Players can get stuck inside them during the "Traveling process".
 - Vactubes are missing its "Tubular Glass".
