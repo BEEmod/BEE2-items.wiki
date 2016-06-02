@@ -3,7 +3,7 @@
 An Auto Portal is an item in the BEE2.4 program, it appears as a frame holding a portal in it.
 Placing an Auto Portal prevents you from firing its type
 e.g. : Place a orange auto portal, and you cant fire orange portals.
-They first appeared in Portal 1 chapter 1.
+They first appeared in Portal 1 in chapter 1 
 
 
 ## Usage ##
