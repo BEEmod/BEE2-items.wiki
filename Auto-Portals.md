@@ -2,7 +2,7 @@ Auto Portals are an item in the BEE2.4 created by BenVlodgi, Rantis, and TeamSpe
 
 ## Usage
 
-Auto portals can be placed on any surface, and will make the tile it's on portalable, if it isn't already. Auto portals will remove that color of the portal gun, and another must be picked up from a Portal Gun Pedestal. In a map, if the player is given a portal gun from a pedestal, auto portals of that same color should not be used for the rest of the map, as this can cause weird effects. If only one of the two Auto Portals is on the palette, it will appear as a Dual Auto Portal (see Gallery), indicating that you can switch between the two.
+Auto portals can be placed on any surface, and will make the tile it's on portalable, if it isn't already. Auto portals will remove that color of the portal gun, and another must be picked up from a Portal Gun Pedestal. In a map, if the player is given a portal gun from a pedestal, auto portals of that same color will be permanently disabled. If only one of the two Auto Portals is on the palette, it will appear as a Dual Auto Portal (see Gallery), indicating that you can switch between the two.
 
 ## Properties
 
