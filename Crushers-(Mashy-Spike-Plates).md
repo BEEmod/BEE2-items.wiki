@@ -2,7 +2,7 @@
 
 # Description
 
-A crusher is an item in the BEE2 program, it appears as a panel with spikes wielded on it.
+A crusher is an item in the BEE2 program created by Rantis, Benvlodgi and Teamspen210, it appears as a panel with spikes wielded on it.
 They appear in Chapter 10 in Portal 2, and appear frequently in coop.
 They are a hazard to the player, and if made contact to an active crusher, will kill the player instantly.
 Though the front side is deadly only when moving outwards, the back side is only deadly when retracting.
