@@ -1,4 +1,6 @@
-**Old Aperture** can refer to any of the following pages:
+**Old Aperture** is a category of styles in the BEE2. It contains all of the 1900s styles. This is when Cave Johnson was CEO of Aperture, and when Testing Spheres were used instead of Test Chambers. Everything looks different from Clean, with green walls, square cube droppers, and gear mechanisms behind Angled Panels.
+
+## Styles
 
 | [[1950s]] | [[1960s]] | [[1970s]] | [[1980s]] |
 | ----- | ----- | ----- | ----- |
