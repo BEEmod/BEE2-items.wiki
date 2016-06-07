@@ -1,4 +1,4 @@
-Auto Portals are an item in the BEE2.4 created by BenVlodgi, Rantis, and TeamSpen210. Auto Portals, when activated, they will generate a portal of their type on their tile. Placing an auto portal will prevent you firing that type of portal, unless it is obtained from a Portal Gun Pedestal.
+Auto Portals are an item in the BEE2.4 created by BenVlodgi, Rantis, and TeamSpen210. Auto Portals, when activated, they will generate a portal of their type on their tile. Placing an auto portal will prevent you firing that type of portal, unless it is obtained from a [[PortalGun Pedestal]]
 
 ## Usage
 
