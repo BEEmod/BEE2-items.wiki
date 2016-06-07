@@ -14,11 +14,8 @@ They can be used for decorative purposes, or to not allow gel on a certain surfa
 
 
 ## Gallery
+Palette:
 
-![cutout_tile](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/decoration/resources/BEE2/items/clean/BEE2/cutout_tile.png)
-
-Clean Cutout Tile Palette Icon
-
-![cutout_tile](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/decoration/resources/BEE2/items/over/BEE2/cutout_tile.png)
-
-Overgrown Cutout Tile Palette Image
+| Clean | Overgrown |
+| :---: | :-------: |
+| ![cutout_tile](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/decoration/resources/BEE2/items/clean/BEE2/cutout_tile.png) | ![cutout_tile](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/decoration/resources/BEE2/items/over/BEE2/cutout_tile.png) |
