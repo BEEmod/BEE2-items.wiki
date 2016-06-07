@@ -15,11 +15,10 @@ They can be used for decorative purposes, or to not allow gel on a certain surfa
 
 ## Gallery
 
-![cutout_tile](https://cloud.githubusercontent.com/assets/17834689/15854500/86ed5ae0-2caa-11e6-862b-9bb06d46a9e6.png)
+![cutout_tile](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/decoration/resources/BEE2/items/clean/BEE2/cutout_tile.png)
 
-A Cutout Tile Pallete Image 
+Clean Cutout Tile Palette Icon
 
-![cutout_tile](https://cloud.githubusercontent.com/assets/17834689/15854515/9f4bff06-2caa-11e6-8ef6-aa6da9afeeb6.png)
+![cutout_tile](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/decoration/resources/BEE2/items/over/BEE2/cutout_tile.png)
 
-An Overgrown Cutout Tile Pallete Image
-
+Overgrown Cutout Tile Palette Image
