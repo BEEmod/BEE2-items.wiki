@@ -1,4 +1,4 @@
-Cutout Tile is an item created by Teamspen210.  When placed on two corners on the floor, and connected, they will generate a bit of broken tiles on the floor, they are always non portable and do not accept much gel.
+Cutout Tile is an item in the BEE2 program created by Teamspen210.  When placed on two corners on the floor, and connected, they will generate a bit of broken tiles on the floor, they are always non portable and do not accept much gel.
 
 In Overgrown, they appear as a partially  removed floor tile.
 
