@@ -1,7 +1,3 @@
-
-
-# Description
-
 **Crushers** are an item in the BEE2 program created by Rantis, Benvlodgi and TeamSpen210. It appears as a panel with spikes wielded on it.
 They appear in Chapter 9, *The Part Where He Kills You*, in Portal 2, and appear frequently in Co-Op.
 They are a hazard to the player, and if made contact to an active crusher, will kill the player instantly.
