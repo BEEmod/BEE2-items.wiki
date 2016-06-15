@@ -52,7 +52,7 @@ Welcome to the BEE2-items wiki! The BEE2 is a Portal 2 tool which allows you to 
 
 ## Contributors
 
-- ellingtonvengaboysmuseum -
-- Lautaro - 
-- The Reviewer - 
+- ellingtonvengaboysmuseum 
+- Lautaro 
+- The Reviewer  
 - Luke18033
