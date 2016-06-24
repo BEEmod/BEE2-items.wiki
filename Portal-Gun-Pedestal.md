@@ -5,7 +5,7 @@ In Aperture Tag, it cannot be picked up.
 
 ## Usage
 
-They occupy a full block and they can be used for giving the player a portal gun, when a map has [[Auto Portals]]
+They occupy a full block and they can be used for giving the player a portal gun, when a map has [[Auto Portals]].
 If only one of the three Portal Gun pedestals is added on the pallete, it will appear as a pedestal with two portal signs on it (See Gallery).
 
 
