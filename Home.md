@@ -20,7 +20,7 @@ Welcome to the BEE2-items wiki! The BEE2 is a Portal 2 tool which allows you to 
 - [[Retractable Pedestal Button]]
 - [[Auto Portals]]
 - [[Cutout Tile]]
-- [[PortalGun Pedestal]]
+- [[Portal Gun Pedestal]]
 - [[Matter Inquisition Field]]
 - [[Force Deflection Field]]
 - [[Compressed Smoke Field]]
