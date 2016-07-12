@@ -1,22 +1,23 @@
-A Matter Inquisition Field is an item in the BEE2 program created by FourthReaper and Teamspen210.
-It appears as a yellow fizzler and it has a different texture (See Gallery)
+The **Matter Inquisition Field** is an item in the BEE2 created by FourthReaper and TeamSpen210. It is a custom fizzler which will fizzle objects but not portals.
 
 
 ## Usage 
 
-The Matter Inquisition Field will fizzle any object that passes through, just like a fizzler but, will not fizzle portals.
-You can use connections to control the fizzler's outputs.
-
+The Matter Inquisition Field will fizzle objects which pass through, but will not fizzle portals. Inputs can be used to turn this item on and off.
 
 ## Properties 
 
-* Connect to... - Standard connection property. Allows you to connect the item to a button etc. using antilines, signage, or no connection at all. Also has Connection Visibility and Remove Connections.
-* Hazard Type - Don't use, this option is needed on fizzler items to prevent crashes.
-* Start Enabled - Chooses whether or not the fizzler starts on.
+* Connect to... - Standard connection property. Allows you to connect the item to a button etc. using antilines, signage, or no connection at all. Also has Connection Visibility and Remove Connections. This item accepts inputs (to turn on/off).
+* Hazard Type - This doesn't do anything, this option is needed on fizzler items to prevent crashes.
+* Start Enabled - Chooses whether or not the fizzler starts on. Defaults to true.
 
 
 ## Gallery 
 
+![image](http://images.akamai.steamusercontent.com/ugc/3370117452459354136/CF0032E19EEE58495B92200C2BE7EC3C86F749D2/?interpolation=lanczos-none&output-format=jpeg&output-quality=95&fit=inside|637:358&composite-to=*,*|637:358&background-color=black)
+
+Matter Inquisition Fields and a Death Fizzler in-game, from [a Portal 2 Workshop map](https://steamcommunity.com/sharedfiles/filedetails/?id=217994509).
+
 ![mif](https://cloud.githubusercontent.com/assets/17834689/15985333/0546885c-2fea-11e6-90d6-6dae154300a5.png)
 
-The pallete image for the Matter Inquisition Field.
+The palette image for the Matter Inquisition Field.
