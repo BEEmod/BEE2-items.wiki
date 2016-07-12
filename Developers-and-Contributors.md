@@ -2,14 +2,18 @@
 
 ## Developers
 
-#### Main Developers
+### Main Developers
+
+These are people who coded the BEE2, and who are able to commit changes to the original project.
 
 - [TeamSpen210](https://github.com/TeamSpen210)
 - [BenVlodgi](https://github.com/BenVlodgi)
 
-#### Item Designers
+### Item Designers
 
-**Possibly:** Create pages for each developer, and list the items they developed.
+These are people who developed items for the BEE2. These people usually made the items as part of another mod, being modified by TeamSpen210 to work in the PeTI.
+
+**Possibly:** Create pages for each developer, and list the items they developed on that page. If not, items should simply be listed here.
 
 - [TeamSpen210](https://github.com/TeamSpen210)
 - [BenVlodgi](https://github.com/BenVlodgi)
@@ -28,9 +32,22 @@
 
 ## Contributors
 
-**To-do:** full list of contributors
+These are people who reported bugs or suggested features for the BEE2.
+
+**To-do:** full list of **all** contributors
 
 - [ellingtonvengaboysmuseum](https://github.com/ellingtonvengaboysmuseum)
 - [LautaroL20](https://github.com/LauratoL20)
 - [TheReviewers](https://github.com/TheReviewers)  
 - [Luke18033](https://github.com/Luke18033)
+- [Hyperosious](https://github.com/Hyperosious)
+- [xDadiKx](https://github.com/Hyperosious)
+- [ZombiePwner1](https://github.com/ZombiePwner1)
+- [QuantiX999](https://github.com/QuantiX999)
+- [Enterpise](https://github.com/Enterpise)
+- [TheDarkBomber](https://github.com/TheDarkBonber)
+- [CrashingScience](https://github.com/CrashingScience)
+- [Konclan](https://github.com/Konclan)
+- [AlexeyZavar](https://github.com/AlexeyZavar)
+- [corrupt21](https://github.com/corrupt21)
+- [ColibriP2](https://github.com/ColibriP2)
