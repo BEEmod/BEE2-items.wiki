@@ -26,6 +26,7 @@ The BEE2 was created by BenVlodgi. See [[Developers and Contributors]] for a ful
 - [[Matter Inquisition Field]]
 - [[Force Deflection Field]]
 - [[Compressed Smoke Field]]
+- [[Default PeTI Items]]
 
 ## [[Styles]]
 
