@@ -24,7 +24,7 @@ This is a list of items in the default PeTI, which link to their respective page
 - [Light Strip](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Light_Strip)
 - [Gel](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Gel)
 
-### Mandatory Items
+### Mandatory "Locked" Items
 
 These items cannot be deleted or duplicated, unless the "Unlock Default Items" [[stylevar]] is enabled.
 
