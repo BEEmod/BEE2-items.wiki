@@ -37,15 +37,15 @@ These are people who reported bugs or suggested features for the BEE2.
 **To-do:** full list of **all** contributors
 
 - [ellingtonvengaboysmuseum](https://github.com/ellingtonvengaboysmuseum)
-- [LautaroL20](https://github.com/LauratoL20)
+- [LautaroL20](https://github.com/LautaroL20)
 - [TheReviewers](https://github.com/TheReviewers)  
 - [Luke18033](https://github.com/Luke18033)
 - [Hyperosious](https://github.com/Hyperosious)
-- [xDadiKx](https://github.com/Hyperosious)
+- [xDadiKx](https://github.com/xDadiKx)
 - [ZombiePwner1](https://github.com/ZombiePwner1)
 - [QuantiX999](https://github.com/QuantiX999)
 - [Enterpise](https://github.com/Enterpise)
-- [TheDarkBomber](https://github.com/TheDarkBonber)
+- [TheDarkBomber](https://github.com/TheDarkBomber)
 - [CrashingScience](https://github.com/CrashingScience)
 - [Konclan](https://github.com/Konclan)
 - [AlexeyZavar](https://github.com/AlexeyZavar)
