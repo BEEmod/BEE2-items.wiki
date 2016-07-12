@@ -16,7 +16,7 @@ The Matter Inquisition Field will fizzle objects which pass through, but will no
 
 ![image](http://images.akamai.steamusercontent.com/ugc/3370117452459354136/CF0032E19EEE58495B92200C2BE7EC3C86F749D2/?interpolation=lanczos-none&output-format=jpeg&output-quality=95&fit=inside|637:358&composite-to=*,*|637:358&background-color=black)
 
-Matter Inquisition Fields and a Death Fizzler in-game, from [a Portal 2 Workshop map](https://steamcommunity.com/sharedfiles/filedetails/?id=217994509).
+Matter Inquisition Fields and a [[Death Fizzler]] in-game, from [a Portal 2 Workshop map](https://steamcommunity.com/sharedfiles/filedetails/?id=217994509).
 
 ![mif](https://cloud.githubusercontent.com/assets/17834689/15985333/0546885c-2fea-11e6-90d6-6dae154300a5.png)
 
