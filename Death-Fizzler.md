@@ -1,4 +1,4 @@
-The **Death Fizzler** is an item in the BEE2 created by LpFreaky90 and TeamSpen210. It is a Laser Field and Fizzler combined into one item: It will fizzle objects and kill the player. In the editor, it is placed like a normal fizzler, allowing you to extend it upwards and downwards.
+The **Death Fizzler** is an item in the BEE2 created by LpFreaky90 and TeamSpen210. It is a Laser Field and Fizzler combined into one item: It will fizzle objects and kill the player. In the editor, it is placed like a normal fizzler, allowing you to extend it upwards and downwards. The entity cost of the Death Fizzler is currently unknown.
 
 ## Usage
 
@@ -7,7 +7,7 @@ The Death Fizzler is actually just a fizzler and laser field in the same place, 
 ## Properties
 
 - Connect to... \- Standard connection property. Allows you to connect the item to a button etc. using antilines, signage, or no connection at all. Also has Connection Visibility and Remove Connections.
-- Hazard Type \- This doesn't do anything, this option is needed on fizzler items to prevent crashes.
+- Hazard Type \- This doesn't do anything, it is needed on fizzler items to prevent crashes.
 - Start Enabled \- Chooses whether or not the fizzler starts on.
 - Start Reversed \- Chooses whether or not the laser field starts on.
 
@@ -15,7 +15,7 @@ The Death Fizzler is actually just a fizzler and laser field in the same place, 
 
 ![image](http://images.akamai.steamusercontent.com/ugc/3370117452459354136/CF0032E19EEE58495B92200C2BE7EC3C86F749D2/?interpolation=lanczos-none&output-format=jpeg&output-quality=95&fit=inside|637:358&composite-to=*,*|637:358&background-color=black)
 
-[[Matter Inquisition Field]]s and a Death Fizzler in-game, from [a Portal 2 Workshop map](https://steamcommunity.com/sharedfiles/filedetails/?id=217994509).
+[[Matter Inquisition Field]]s and a Death Fzzler in-game, from [a Portal 2 Workshop map](https://steamcommunity.com/sharedfiles/filedetails/?id=217994509).
 
 ![image](https://cloud.githubusercontent.com/assets/19228201/15555913/d2a631ee-227f-11e6-8477-3d89b53683f7.png)
 
