@@ -9,7 +9,7 @@
 
 #### Item Designers
 
-**To-do:** Add links to user's GitHub and/or other websites accounts.
+**Possibly:** Create pages for each developer, and list the items they developed.
 
 - [TeamSpen210](https://github.com/TeamSpen210)
 - [BenVlodgi](https://github.com/BenVlodgi)
