@@ -2,7 +2,7 @@
 
 ## Usage
 
-Triggers can be placed in a chamber to trigger events to ouccur when the player walks through them. Triggers are invisible in-game unless "Show Triggers In-Game" stylevar is enabled. Triggers can be resized by connecting two triggers of the same type. The area between them will become one trigger. All triggers will activate when a player walks into them, but the way this is done changes between trigger types. Triggers have a Button Type option to choose which of the three types.
+Triggers can be placed in a chamber to trigger events to ouccur when the player walks through them. Triggers are invisible in-game unless the "Show Triggers In-Game" [[stylevar]] is enabled. Triggers can be resized by connecting two triggers of the same type. The area between them will become one trigger. All triggers will activate when a player walks into them, but the way this is done changes between trigger types. Triggers have a Button Type option to choose which of the three types.
 
 #### Trigger Once
 
@@ -21,7 +21,7 @@ Triggers can be placed in a chamber to trigger events to ouccur when the player 
 - Connect to... \- Standard connection property. Allows you to connect the item to a button etc. using antilines, signage, or no connection at all. Also has Connection Visibility and Remove Connections.
 - Button Type \- Allows you to choose between three variations of this item.
 
-##Gallery
+## Gallery
 
 ![Trigger Once](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/trigger_once.png)
 ![Trigger Multiple](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/trigger_multiple.png)
@@ -29,6 +29,10 @@ Triggers can be placed in a chamber to trigger events to ouccur when the player 
 
 All three types of triggers in the palette.
 
-##Known Bugs
+## Trivia
+
+- In early versions of the original BEEMOD, the Sphere button type was the Anti Trigger, as opposed to the Trigger Autosave (which was a separate item). However, this was later removed and replaced with Logic Gates.
+
+## Known Bugs
 
 [#493](https://github.com/TeamSpen210/BEE2-items/issues/493) Trigger Once do not trigger logic gates
