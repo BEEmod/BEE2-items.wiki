@@ -27,6 +27,7 @@ The BEE2 was created by BenVlodgi. See [[Developers and Contributors]] for a ful
 - [[Force Deflection Field]]
 - [[Compressed Smoke Field]]
 - [[Default PeTI Items]]
+- [[High Energy Pellet]]
 
 ## [[Styles]]
 
