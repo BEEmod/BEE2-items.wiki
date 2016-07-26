@@ -26,6 +26,4 @@ Original Clean icon in the style chooser window
 
 ## Known Bugs
 
-- [#512](https://github.com/TeamSpen210/BEE2-items/issues/512) Original Clean Style roof bug
-- [#516](https://github.com/TeamSpen210/BEE2-items/issues/516) Prl20 Bug: Flip Panel is missing its "Black Metal Surface" when its placed on floor, into the Original Clean Style
-- [#582](https://github.com/TeamSpen210/BEE2-items/issues/582) Original Clean won't compile
+- [#600](https://github.com/TeamSpen210/BEE2-items/issues/600) [PRL21.5 Bug] Original Clean Style Roof: It isn't using the Original PeTi Texture
