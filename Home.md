@@ -37,13 +37,18 @@ The BEE2 was created by BenVlodgi. See [[Developers and Contributors]] for a ful
 - [[Behind the Scenes (BTS)|BTS]]
 - [[Portal 1]]
 
-####[[Old Aperture]]
-
+###[[Old Aperture]]
+ 
 - [[1950s]]
 - [[1960s]]
 - [[1970s]]
 - [[1980s]]
 
-##Other
+### Upcoming
+
+- [[Refurbished]]
+- [[Art Therapy]]
+
+## Other
 
 - [[Stylevar]]
