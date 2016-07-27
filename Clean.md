@@ -1,4 +1,4 @@
-*This article is about the custom style which also serves as the "main" style for the BEE2. For the style which looks like the default PeTI, see [[Original Clean]].*
+**Wrong place?** *This article is about the custom style which also serves as the "main" style for the BEE2. For the style which looks like the default PeTI, see [[Original Clean]].*
 
 Clean is a style in the BEE2, created by Valve, Carl Kenner, and TeamSpen210. Clean chambers are new chambers which have recently been built by GLaDOS. Walls are undamaged, and testing elements look new. Most test elements from the default PeTI have not been modified. This is also the "main" style, meaning that if an item has no variant on the style you are using, and no variant on any other style, the Clean version will be used.
 
