@@ -1,4 +1,4 @@
-*This article is about the style which is meant to resemble the standard PeTI appearance. For the custom style which is the "main" style for the BEE2, see [[Clean]].*
+**Wrong place?** *This article is about the style which is meant to resemble the standard PeTI appearance. For the custom style which is the "main" style for the BEE2, see [[Clean]].*
 
 **Original Clean** is a style in the BEE2 created by Valve. These are chambers created in alternate Earths in the "multiverse". Besides the fact that walls, floors, and ceilings look like the standard PeTI, this style is identical to [[Clean]].
 
