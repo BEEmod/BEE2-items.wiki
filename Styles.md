@@ -17,6 +17,8 @@
 
 ### Upcoming Styles
 
+**To-do:** Add pages for upcoming styles.
+
 #### In Development
 
 - [[Refurbished]] - 1950s tests which have been upgraded by GLaDOS, like in Co-op Course 5.
