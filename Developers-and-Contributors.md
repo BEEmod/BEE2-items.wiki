@@ -51,3 +51,4 @@ These are people who reported bugs or suggested features for the BEE2.
 - [AlexeyZavar](https://github.com/AlexeyZavar)
 - [corrupt21](https://github.com/corrupt21)
 - [ColibriP2](https://github.com/ColibriP2)
+- [Pink Sheep](https://github.com/PinkSheepYT)
