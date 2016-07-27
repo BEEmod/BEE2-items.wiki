@@ -44,11 +44,8 @@ The BEE2 was created by BenVlodgi. See [[Developers and Contributors]] for a ful
 - [[1970s]]
 - [[1980s]]
 
-### Upcoming
-
-- [[Refurbished]]
-- [[Art Therapy]]
-
 ## Other
 
 - [[Stylevar]]
+- [[Upcoming features]]
+- [[Mentioned features]]
