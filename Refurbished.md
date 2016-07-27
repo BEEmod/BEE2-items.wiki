@@ -11,11 +11,7 @@
 
 ## Official Description
 
-This style is a hybrid Old Aperture/Clean style. It uses an old enrichment sphere which has been upgraded by GlaDOS. - Vactubes fill the area above the sphere, and all items invented after 1950 (other than gel and paint fizzlers) use the fully modern versions.
-- Cameras are dotted around the sphere.
-- Modern items are mounted on small sections of clean wall, sticking into the chamber slightly.
-- Panel or piston related items use modern panels/pistons, attached to old walls or grating.
-- Items that were in the original underground maps (like Flip Panels, normal floor buttons, emancipation fields) appear identical to 1950s versions.
+This style is a hybrid Old Aperture/Clean style. It uses an old enrichment sphere which has been upgraded by GlaDOS. - Vactubes fill the area above the sphere, and all items invented after 1950 (other than gel and paint fizzlers) use the fully modern versions.Cameras are dotted around the sphere.Modern items are mounted on small sections of clean wall, sticking into the chamber slightly.Panel or piston related items use modern panels/pistons, attached to old walls or grating.Items that were in the original underground maps (like Flip Panels, normal floor buttons, emancipation fields) appear identical to 1950s versions.
 
 ## Gallery
 
