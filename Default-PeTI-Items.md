@@ -1,4 +1,4 @@
-This is a list of items in the default PeTI, which link to their respective pages on the Valve Developer Wiki. Some items have been modified by TeamSpen210, and these items will be given their own pages on the BEE2-items Wiki, which will be linked here.
+This is a list of items in the default PeTI, which link to their respective pages on the Valve Developer Wiki. Bold items have been functionally modified from their original versions (see the Alterations section.)
 
 ## Items
 
@@ -7,18 +7,18 @@ This is a list of items in the default PeTI, which link to their respective page
 - [Tractor Beam](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Tractor_Beam)
 - [Faith Plate](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Faith_Plate)
 - [Light Bridge](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Light_Bridge)
-- [[Stairs]] - Modified by TeamSpen210
+- [**Stairs**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Stairs)
 - [Fizzler/Laserfield](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Wall_Hazards)
 - [Glass/Grating](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Glass)
-- [[Piston Platform]] - Modified by TeamSpen210
+- [**Piston Platform**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Piston_Platform)
 - [Laser Emitter](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Laser_Emitter)
 - [Laser Catcher](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Laser_Catcher)
 - [Laser Relay](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Laser_Relay)
 - [Reflection Cube](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Reflection_Cube)
-- [[Glass Panel]] - Modified by TeamSpen210
-- [[Angled Panel]] - Modified by TeamSpen210
+- [**Glass Panel**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Glass_Panel)
+- [**Angled Panel**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Angled_Panel)
 - [Flip Panel](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Flip_Panel)
-- [Observation Room](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Observation_Room)
+- [**Observation Room**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Observation_Room)
 - [Turret](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Turret)
 - [Deadly Goo](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Deadly_Goo)
 - [Light Strip](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Light_Strip)
@@ -31,3 +31,25 @@ These items cannot be deleted or duplicated, unless the "Unlock Default Items" [
 - [Large Observation Room](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Observation_Room#Large_Observation_Room)
 - Entry Door - The entrance to the chamber. The entry corridor chosen in the BEE2 program will be used here.
 - Exit Door - The  exit to the chamber. The exit corridor chosen in the BEE2 program will be used here.
+
+### Alterations
+
+# Angled Panel
+Angled Panels now use a special texture instead of the wall surface. On white walls it uses a 'H' shaped pattern, and on floors it uses a checkerboard. Catapult Targets will now be visible if placed on top of the Panel item. 
+
+# Observation Rooms
+Small Observation Rooms can now be placed on the floor or ceiling. If this is done, they will switch to an alternate layout to accommodate. On the floor the glass is placed in the roof of the observation room. On the ceiling the room is replaced by a set of lights behind glass.
+
+# Piston Platforms
+Piston Platforms have a new *Auto-Drop* property, and different operation logic:
+
+|            | Auto-Drop | No Auto-Drop |
+|============|=========|==========|
+| Inputs On | Player toggles | Moves |
+| Inputs Off | No effect | No effect |
+| No Inputs | Player toggles | Static |
+
+If the piston is "Static", it will use very few entities and be cheap to place.
+
+# Stairs
+Stairs now have a _Start Reversed_ option. If enabled, the stair will change to a portalable surface when retracted. If no inputs are connected, the panel-style stair will be replaced with a solid variant.
