@@ -5,3 +5,5 @@
     * [[Old Aperture]]
 * [[Stylevar]]
 * [[Upcoming features]]
+* Development:
+    * [[Editoritems]]
