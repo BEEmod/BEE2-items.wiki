@@ -20,7 +20,7 @@ Palette Icons:
 
 | Clean | 50s |
 | ----- | --- |
-| ![Clean Palette Icon](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/tspen/ret_ped_button/resources/BEE2/items/clean/tspen/pedestal_retract.png) | ![50s Palette Icon](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/tspen/ret_ped_button/resources/BEE2/items/50s/tspen/pedestal_retract.png) |
+| ![Clean Palette Icon](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/tspen/ret_ped_button/resources/BEE2/items/clean/tspen/pedestal_retract.png) | ![50s Palette Icon](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/tspen/ret_ped_button/resources/BEE2/items/50s/tspen/pedestal_locked.png) |
 
 
 ![620_screenshots_20160526214847_1](https://cloud.githubusercontent.com/assets/17834689/15587941/df861a98-238b-11e6-9665-53f0a37c232c.jpg)
