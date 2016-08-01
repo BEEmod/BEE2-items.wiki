@@ -1,4 +1,4 @@
-Editoritems is the config file defining items for the editor. The BEE2 splits this up into seperate files for each item, and style.
+Editoritems is the config file defining items for the editor. The BEE2 splits this up into seperate files for each item, and style. It is located at `Portal 2/portal2_dlc2/scripts/editoritems.txt`.
 
 # Basic Layout
 
@@ -108,6 +108,7 @@ Editoritems is mainly composed of a large number of `Items` blocks. These are co
 	* `DESIRES_UP`: Rotate so `+x` is facing upright, and the rotation handle points down.
 	* `DESIRES_DOWN`: Rotate so `-x` is facing upright, and the rotation handle points up.
 	* `DESIRES_HORIZONTAL`: Rotate so the `y` axis is vertical. Which side is upright varies depending on which wall it is placed on.
+* `Offset`: The offset applied to instances. This should always be set to `64 64 64`, since all items need to rotate around the centre of the cube. 
 
 EmbedFace types: `4x4_checkered`, `4x4`, `2x2`, `2x1`, `1x1`, `Grid_Default`	
 Collision: `COLLIDE_GRATING`, `COLLIDE_GLASS`, `COLLIDE_BRIDGE`, `COLLIDE_FIZZLER`, `COLLIDE_PHYSICS`, `COLLIDE_SOLID`, `COLLIDE_NOTHING`, `COLLIDE_EVERYTHING`.
@@ -151,16 +152,11 @@ Sound Types:
 * `buttontype`
 * `connectioncountpolarity`
 * `coopdoor`
-* `itemfallstraightdown`
-* `oscillate`
 * `painttype`
 * `portalable`
-* `speed`
 * `startingposition`
 * `startlocked`
 * `startopen`
-* `traveldirection`
-* `traveldistance`
 
 ## Unclassed Properties
 These properties are useable in any item class. They generally only have an effect on the $fixup variables passed to an instance.
@@ -364,6 +360,15 @@ Class for Piston Platforms. The positions are saved as a number, where 0 is flus
 
 ## `ItemRailPlatform`
 All items with this class must use a `targetname`of `railLift` to function correctly. `EmbeddedVoxel` is ignored for this type - the area below each track segment is always used.
+
+**Properties:**
+
+* `Oscillate`: Adds a checkbox for the operating mode of the platform.
+* `TravelDirection` (`$travel_direction`): Set to the direction angles that the platform moves in.
+* `TravelDistance` (`$travel_distance`): Set to the distance the platform should move (always multiples of 128).
+* `StartingPosition` (`$starting_position`): For oscillating platforms, set to the fraction from the start to the end that it begins at. 
+* `Speed` (`$speed`): Sets the speed of the platform. Always set to `100`.
+
 ## `ItemStairs`
 ## `ItemTBeam`
 
