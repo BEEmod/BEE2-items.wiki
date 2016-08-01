@@ -43,8 +43,8 @@ Small Observation Rooms can now be placed on the floor or ceiling. If this is do
 # Piston Platforms
 Piston Platforms have a new *Auto-Drop* property, and different operation logic:
 
-|            | Auto-Drop | No Auto-Drop |
-|============|=========|==========|
+|           | Auto-Drop | No Auto-Drop |
+| --------- | --------- | ----------- |
 | Inputs On | Player toggles | Moves |
 | Inputs Off | No effect | No effect |
 | No Inputs | Player toggles | Static |
