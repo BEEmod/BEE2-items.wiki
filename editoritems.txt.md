@@ -1,4 +1,4 @@
-Editoritems is the config file defining items for the editor. The BEE2 splits this up into seperate files for each item, and style. It is located at `Portal 2/portal2_dlc2/scripts/editoritems.txt`.
+**editoritems.txt** is the config file defining items for the editor. The BEE2 splits this up into seperate files for each item, and style. It is located at `Portal 2/portal2_dlc2/scripts/editoritems.txt`.
 
 # Basic Layout
 
@@ -15,7 +15,7 @@ Editoritems is the config file defining items for the editor. The BEE2 splits th
 			}
 		}		
 
-Editoritems is mainly composed of a large number of `Items` blocks. These are contained within a top-level `ItemData` block. This must be included in the Style editoritems files, but not in individual items. `Renderables` defines the model used for the placement-error icon and the connection-heart - this should not need to be altered.
+editoritems.txt is mainly composed of a large number of `Items` blocks. These are contained within a top-level `ItemData` block. This must be included in the Style editoritems.txt files, but not in individual items. `Renderables` defines the model used for the placement-error icon and the connection-heart - this should not need to be altered.
 
 #Item Format
 
