@@ -1,4 +1,4 @@
-This is a list of items in the default PeTI, which link to their respective pages on the Valve Developer Wiki. Bold items have been functionally modified from their original versions (see the Alterations section.)
+This is a list of items in the default PeTI, which link to their respective pages on the Valve Developer Wiki. Bold items have been functionally modified from their original versions (see [Modified Items](https://github.com/TeamSpen210/BEE2-items/wiki/Default-PeTI-Items#Modified-Items) section).
 
 ## Items
 
@@ -32,15 +32,17 @@ These items cannot be deleted or duplicated, unless the "Unlock Default Items" [
 - Entry Door - The entrance to the chamber. The entry corridor chosen in the BEE2 program will be used here.
 - Exit Door - The  exit to the chamber. The exit corridor chosen in the BEE2 program will be used here.
 
-### Alterations
+## Modified Items
 
-# Angled Panel
-Angled Panels now use a special texture instead of the wall surface. On white walls it uses a 'H' shaped pattern, and on floors it uses a checkerboard. Catapult Targets will now be visible if placed on top of the Panel item. 
+These items have been modified by TeamSpen210
 
-# Observation Rooms
+### Angled Panel
+Angled Panels now use a special texture instead of the wall surface. On white walls it uses a 'H' shaped pattern, and on floors it uses a checkerboard. Faith Plate targets will now be visible if placed on top of the Panel item.
+
+### Observation Rooms
 Small Observation Rooms can now be placed on the floor or ceiling. If this is done, they will switch to an alternate layout to accommodate. On the floor the glass is placed in the roof of the observation room. On the ceiling the room is replaced by a set of lights behind glass.
 
-# Piston Platforms
+### Piston Platforms
 Piston Platforms have a new *Auto-Drop* property, and different operation logic:
 
 |           | Auto-Drop | No Auto-Drop |
@@ -51,5 +53,5 @@ Piston Platforms have a new *Auto-Drop* property, and different operation logic:
 
 If the piston is "Static", it will use very few entities and be cheap to place.
 
-# Stairs
+### Stairs
 Stairs now have a _Start Reversed_ option. If enabled, the stair will change to a portalable surface when retracted. If no inputs are connected, the panel-style stair will be replaced with a solid variant.
