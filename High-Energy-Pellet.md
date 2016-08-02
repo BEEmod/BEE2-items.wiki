@@ -1,4 +1,6 @@
-The **High Energy Pellet** is a puzzle element from Portal 1, which has been ported to Portal 2 in the BEE2. It is a small energy ball which is fired from a launcher and moves around the chamber and rebounds off of walls, and must be redirected using portals, cube deflectors, or angled walls/panels, into a pellet catcher. It also acts as a hazard, as any contact with the pellet will instantly kill the player. High Energy Pellets will explode after a short time and have to be re-dispensed from the launcher. However, passing through a portal will reset the pellet's "life".
+**Connection missing!** *This page contains links to non-existent pages. You can help BEE2-items Wiki by [creating them](https://github.com/TeamSpen210/BEE2-items/wiki/_new).*
+
+The **High Energy Pellet** is a puzzle element from Portal 1, which has been ported to Portal 2 in the BEE2. It is a small energy ball which is fired from a launcher and moves around the chamber. It rebounds off of walls, and must be redirected using portals, cube deflectors, or angled walls/panels, into a pellet catcher. It also acts as a hazard, as any contact with the pellet will instantly kill the player. Standard yellow High Energy Pellets will explode after a short time and have to be re-dispensed from the launcher. However, passing through a portal will reset the pellet's "life". Green High Energy Pellets will last until input to their launcher is deactivated, or until they go into a catcher.
 
 The standard High Energy Pellet cannot be placed into a chamber directly, it must be fired from a catcher. Green infinite pellets can be placed into a chamber directly.
 
@@ -20,7 +22,7 @@ The **High Energy Pellet Catcher** is an item which will infinitely activate whe
 
 **Main article:** [[Infinite High Energy Pellet]]
 
-The **Infinite High Energy Pellet** is a green pellet which can be placed directly into the chamber. It can be moved around using portals, but will never explode. However, it will be removed of sent into 
+The **Infinite High Energy Pellet** is a green pellet which can be placed directly into the chamber. It can be moved around using portals, but will never explode. However, it will be removed if sent into 
 a catcher.
 
 ### Rexaura Cube Deflector
