@@ -31,7 +31,7 @@ All three types of triggers in the palette.
 
 ## Trivia
 
-- In early versions of the original BEEMOD, the Sphere button type was the Anti Trigger, as opposed to the Trigger Autosave (which was a separate item). It was a Trigger Multiple with a NOT gate. This was removed when logic gates were added, as you could now just use a Trigger Multiple and a NOT gate.
+- In early versions of the original BEEMOD, the Sphere button type was the **Anti-Trigger**, as opposed to the Trigger Autosave (which was a separate item). It was a Trigger Once with a NOT gate. This was removed when logic gates were added, as you could now just use a Trigger Once and a NOT gate.
 
 ## Known Bugs
 
