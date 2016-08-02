@@ -1,5 +1,9 @@
-Upcoming features: These are all items/styles that have been confirmed or teased.
+**Wrong place?** *This article is a list of items and styles which have been confirmed for a future version or are in development, but not added yet. For a list of teased features, see [[Mentioned Features]].*
 
-A slider for the amount of plants in overgrown.
-A special item item. You can place this is overgrown style for a plant to appear there, or rubble, etc.
-Reconstructing style. 
+**To-do:** Add a full list of upcoming features. remember that features which have not been **confirmed** should go in the Mentioned Features list
+
+## Items
+
+- BEE2.2.5 Alpha
+    - Most items from the old BEE2 and TeamSpen210's Addons will be implemented into BEE2.4. ([#95](https://github.com/TeamSpen210/BEE2-items/issues/95))
+- Standing Fizzler/Laserfield ([#257](https://github.com/TeamSpen210/BEE2-items/issues/257))
