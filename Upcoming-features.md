@@ -8,3 +8,14 @@
     - Most items from the old BEE2 and TeamSpen210's Addons will be implemented into BEE2.4. ([#95](https://github.com/TeamSpen210/BEE2-items/issues/95))
 - Standing Fizzler/Laserfield ([#257](https://github.com/TeamSpen210/BEE2-items/issues/257))
 - Rexaura Pellet Sensor Field ([#490](https://github.com/TeamSpen210/BEE2-items/issues/490))
+
+## Styles
+
+- [[Refurbished]]
+    - This is in development.
+- [[Art Therapy]]
+    - This is in development
+- [[BTS Portal 1]]
+- [[Reconstructing]]
+- [[1950s BTS]]
+- [[Wheatley (style)]]
