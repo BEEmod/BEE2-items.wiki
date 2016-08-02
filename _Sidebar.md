@@ -6,4 +6,4 @@
 * [[Stylevar]]
 * [[Upcoming features]]
 * Development:
-    * [[Editoritems]]
+    * [[editoritems.txt]]
