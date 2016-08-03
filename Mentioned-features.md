@@ -42,6 +42,8 @@
 
 • Laser Mirror ([#576](https://github.com/TeamSpen210/BEE2-items/issues/576))
 
+• Magnet Field ([#656](https://github.com/TeamSpen210/BEE2-items/issues/656))
+
 • Matter Tolerance Grill ([#475](https://github.com/TeamSpen210/BEE2-items/issues/475))
 
 • Piston Mounted Pedestal Button ([#633](https://github.com/TeamSpen210/BEE2-items/issues/633))
