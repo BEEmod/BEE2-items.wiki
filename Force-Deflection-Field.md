@@ -20,4 +20,4 @@ The Force Deflection Field in the palette
 
 ## Trivia
 
-- The behavior of the Force Deflection Field can be re-created by placing two Light Bridges across from each other. However, this will use 2 connections to toggle on/off, so the Force Deflection Field makes most sense.
+- The behavior of the Force Deflection Field can be re-created by placing two Light Bridges across from each other. However, this will use 2 connections to toggle on/off, so the Force Deflection Field should be used.
