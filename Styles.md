@@ -23,6 +23,8 @@
 
 #### In Development
 
+**Main article:** [[Upcoming Features]]
+
 - [[Refurbished]] - 1950s tests which have been upgraded by GLaDOS, like in Co-op Course 5.
 - [[Art Therapy]] - Unfinished test chambers, like in the Co-op bonus course of the same name.
 
@@ -34,6 +36,8 @@
 - [[Wheatley (style)]] - Test chambers Wheatley built while in control of the facility
 
 ### Mentioned Styles
+
+**Main article:** [[Mentioned Features]]
 
 - Overgrown Art Therapy ([#623](https://github.com/TeamSpen210/BEE2-items/issues/623)) - Overgrown Art Therapy levels. This probably won't be implemented.
 - Overgrown BTS ([#623](https://github.com/TeamSpen210/BEE2-items/issues/623)) - Overgrown BTS levels.
