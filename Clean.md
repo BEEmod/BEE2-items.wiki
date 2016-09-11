@@ -11,7 +11,6 @@ Clean is a style in the BEE2, created by Valve, Carl Kenner, and TeamSpen210. Cl
 
 ## Stylevars
 
-- Show Triggers In-Game
 - Door Cameras
 
 ## Description in BEE2
