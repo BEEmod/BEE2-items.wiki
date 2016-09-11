@@ -1,3 +1,5 @@
+**Goodbye...** *This page is going to be deleted as its content is being moved to one or more other pages. If you believe this page should be repurposed, please discuss it on [Gitter](https://gitter.im/BenVlodgi/BEE2.4)*
+
 The purpose and correct usage of the logic items. (Work in progress) 
 
 - Triggers 
