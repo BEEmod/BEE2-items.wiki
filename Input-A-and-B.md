@@ -1,6 +1,6 @@
 **Invalid position!** *Due to limitations of GitHub, it is not possible to have this item's proper name, "Input A/B" displayed in the title.*
 
-**Input A/B** is a set of items in the BEE2 created by TeamSpen210. They allow you to send two inputs into an item, which will activate different things on the same item. These items share their Button Type property with the SR Latch. Input A and Input B each have an entity cost of 3.
+**Input A/B** is a set of items in the BEE2 created by TeamSpen210. They allow you to send two inputs into an item, which will activate different things on the same item. These items share their Button Type property with the [[SR Latch]]. Input A and Input B each have an entity cost of 3.
 
 ## Usage
 
@@ -20,3 +20,7 @@ One example of an item with two inputs is the Death Fizzler. Input A controls th
 ![input_b](https://cloud.githubusercontent.com/assets/19228201/15558357/465aedec-228e-11e6-85ac-26ac295c762f.png)
 
 Input A/B items in the pallette
+
+## See also
+
+- [[SR Latch]]
