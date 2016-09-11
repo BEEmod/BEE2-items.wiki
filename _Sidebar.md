@@ -4,6 +4,8 @@
 * [[Styles]]
     * [[Old Aperture]]
 * [[Stylevar]]
-* [[Upcoming features]]
-* Development:
+* Future content
+    * [[Upcoming Features]]
+    * [[Mentioned Features]]
+* Development
     * [[editoritems.txt]]
