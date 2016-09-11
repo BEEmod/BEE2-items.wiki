@@ -21,4 +21,4 @@ Refurbished Icon in the Style Chooser window.
 
 ## Links
 
-[Refurbished Prototype Download](https://github.com/TeamSpen210/BEE2-items/archive/rebuild.zip)
+[Refurbished Prototype Download](https://github.com/TeamSpen210/BEE2-items/archive/rebuild.zip) (may not work)
