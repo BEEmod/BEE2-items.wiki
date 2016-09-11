@@ -1,3 +1,4 @@
+
 This is a list of items in the default PeTI, which link to their respective pages on the Valve Developer Wiki. Bold items have been functionally modified from their original versions (see [Modified Items](https://github.com/TeamSpen210/BEE2-items/wiki/Default-PeTI-Items#Modified-Items) section).
 
 ## Items
@@ -28,6 +29,8 @@ This is a list of items in the default PeTI, which link to their respective page
 
 These items cannot be deleted or duplicated, unless the "Unlock Default Items" [[stylevar]] is enabled.
 
+**Deleting or duplicating the exit and entry doors can have weird results!** If using Unlock Default Items, only duplicate the large observation room.
+
 - [Large Observation Room](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Observation_Room#Large_Observation_Room)
 - Entry Door - The entrance to the chamber. The entry corridor chosen in the BEE2 program will be used here.
 - Exit Door - The  exit to the chamber. The exit corridor chosen in the BEE2 program will be used here.
@@ -37,6 +40,7 @@ These items cannot be deleted or duplicated, unless the "Unlock Default Items" [
 These items have been modified by TeamSpen210
 
 ### Angled Panel
+
 Angled Panels now use a special texture instead of the wall surface. On white walls it uses a 'H' shaped pattern, and on floors it uses a checkerboard. Faith Plate targets will now be visible if placed on top of the Panel item.
 
 ### Observation Rooms
@@ -54,4 +58,4 @@ Piston Platforms have a new *Auto-Drop* property, and different operation logic:
 If the piston is "Static", it will use very few entities and be cheap to place.
 
 ### Stairs
-Stairs now have a _Start Reversed_ option. If enabled, the stair will change to a portalable surface when retracted. If no inputs are connected, the panel-style stair will be replaced with a solid variant.
+Stairs now have a _Start Reversed_ option. If enabled, the stairs will be portalable. Note that portals can only be placed on the stairs when retracted. If no inputs are connected, the panel-style stair will be replaced with a solid variant.
