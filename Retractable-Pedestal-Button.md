@@ -1,10 +1,12 @@
-The **Retractable Pedestal Button** is an item in the BEE2 program created by TeamSpen210. It appears as a platform mounted button that can retract or withdraw from the floor/wall. In [[Old Aperture]] styles, they appear as buttons that don't move up or down, but stay in position and can be activated or deactivated, they are called the **Locked Pedestal Button**.
+**Connection missing!** *This page contains links to nonexistent pages. You can help BEE2-items Wiki by [creating them](https://github.com/TeamSpen210/BEE2-items/wiki/_new)*
+
+The **Retractable Pedestal Button** is an item in the BEE2 created by TeamSpen210. It appears as a platform mounted button that can retract or withdraw from the floor/wall. In [[Old Aperture]] styles, they appear as buttons that don't move up or down, but stay in position and can be activated or deactivated. It is called the **Locked Pedestal Button** in this style.
 
 
 # Usage
 
 They occupy the center of a block, and cannot be pushed unless fully up.
-They function similar to the Conductive plate, other than it is not activated by cubes/spheres. When retracted, the button is covered by a glass door.
+They function similar to the [[Conductive Plate]], other than it is not activated by cubes/spheres. When retracted, the button is covered by a glass door.
 
 
 # Properties 
