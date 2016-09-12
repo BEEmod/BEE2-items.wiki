@@ -26,5 +26,4 @@ Crusher Palette Image
 
 ## Known Bugs
 
-- [#443](https://github.com/TeamSpen210/BEE2-items/issues/443) Issues with Flamethrower
-- [#355](https://github.com/TeamSpen210/BEE2-items/issues/355) [Bug] Old Aperture "Spike Crusher" is Buggy as Hell
+All bugs have been fixed! :smiley: 
