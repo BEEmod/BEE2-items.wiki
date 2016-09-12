@@ -1,4 +1,4 @@
-The Compressed Smoke Field is an item in the BEE2 program created by FourthReaper and TeamSpen210.
+The Compressed Smoke Field is an item in the BEE2 created by FourthReaper and TeamSpen210.
 It is a purple fizzler which blocks the player and portals.
 
 
