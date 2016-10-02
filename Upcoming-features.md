@@ -1,6 +1,6 @@
 **Wrong place?** *This article is a list of items and styles which have been confirmed for a future version or are in development, but not added yet. For a list of teased features, see [[Mentioned Features]].*
 
-**To-do:** Add a full list of upcoming features. remember that features which have not been **confirmed** should go in the Mentioned Features list
+**To-do:** Add a full list of upcoming features. remember that features which have ***not*** been **confirmed** should go in the Mentioned Features list
 
 ## Items
 
