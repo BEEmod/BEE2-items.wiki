@@ -9,3 +9,5 @@
     * [[Mentioned Features]]
 * Development
     * [[editoritems.txt]]
+* Credits
+    * [[Developers and Contributors]]
