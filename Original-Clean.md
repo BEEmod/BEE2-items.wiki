@@ -24,6 +24,6 @@ This style does not have any special stylevars.
 
 Original Clean icon in the style chooser window
 
-## Known Bugs
+## Issues
 
-- [#600](https://github.com/TeamSpen210/BEE2-items/issues/600) [PRL21.5 Bug] Original Clean Style Roof: It isn't using the Original PeTi Texture
+Issues related to "Original Clean" can be found on the [issues page](https://github.com/TeamSpen210/BEE2-items/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20Original%20Clean). Report issues there.
