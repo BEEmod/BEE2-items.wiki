@@ -4,7 +4,7 @@
 
 ### Main Developers
 
-These are people who coded the BEE2, and who are able to commit changes to the original project.
+These are people who developed the BEE2, or parts of it.
 
 - [TeamSpen210](https://github.com/TeamSpen210)
 - [BenVlodgi](https://github.com/BenVlodgi)
