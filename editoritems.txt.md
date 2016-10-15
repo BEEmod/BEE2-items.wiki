@@ -95,10 +95,10 @@ editoritems.txt is mainly composed of a large number of `Items` blocks. These ar
 * `MovementHandle`: Sets the type of rotation the item will have. The default is `HANDLE_NONE`. The `-x` side of the instance is generally the 'front' of the item.
 	* `HANDLE_NONE`: Does not give a handle. The item can still be rotated in 4 directions by `DesiredFacing`.
 	* `HANDLE_4_DIRECTIONS`: Gives a quarter-circle handle to allow pointing in 4 directions.
-	* `HANDLE_5_POSITIONS`: Allows center-positioning, and 4 side positions. This is done by rotating the centered item, and switching to a different item when centered/offset. For this reason this type only works with `ITEM_LASER_CATCHER`, `ITEM_LASER_RELAY` and `ITEM_LASER_EMITTER` (`_CENTER` / `_OFFSET`). 
+	* `HANDLE_5_POSITIONS`: Allows center-positioning, and 4 side positions. This is done by rotating the centered    item, and switching to a different item when centered/offset. For this reason this type only works with `ITEM_LASER_CATCHER`, `ITEM_LASER_RELAY` and `ITEM_LASER_EMITTER` (`_CENTER` / `_OFFSET`). 
 	* `HANDLE_6_POSITIONS`: Allows centering in two orientations, and offset on the 4 sides. The instance should be centered, with the sides in the `y` axis. When offset, the `+x` side faces toward the center (and won't extend into other voxels).
 	* `HANDLE_8_POSITIONS`: Allows placement on the inner and outer quarter tiles in each direction. Instances should be centered 32 units wide. The `-x` side is placed flush with the voxel border. 
-	*`HANDLE_36_DIRECTIONS`: Allows rotation on the floor in increments of 10°. This does not function properly on wall- or ceiling-placed items. `InvalidSurface` should be used. 
+	* `HANDLE_36_DIRECTIONS`: Allows rotation on the floor in increments of 10°. This does not function properly on wall- or ceiling-placed items. `InvalidSurface` should be used. 
 	* `HANDLE_CATAPULT`: Special rotation handle used for Faith Plate items and their targets. Likely produces the trajectory and item links.
 * `CanAnchorOnGoo`: If enabled, the top surface of goo pits will be treated as a surface to attach to. 
 * `CanAnchorOnBarriers`: If enabled, several surfaces will be treated as attchment points: the side of Glass/Grating, tops of 90° Angled/Glass Panels, the top of Track Platforms, and the surface of Piston Platforms. Eligability for placement is defined by the relavant item classes (`ItemBarrier`, `ItemAngledPanel`, `ItemRailLift` and `ItemPistonPlatform`).
@@ -181,7 +181,7 @@ These properties are useable in any item class. They generally only have an effe
 *  `TimerSound` (`$timersound`): Set to `0` when the item is infinite, and `1` when finite. Always set to `0` when no output is attached.
 
 ## Specialised Properties
-These few properties are used on certain specific items, which aren't placable by users.
+These few properties are used on certain specific items, which aren't placeable by users.
 
 * `IndicatorName`: Used on `ITEM_INDICATOR_TOGGLE`. This adds a `$indicator_name` fixup, which is populated with the overlay's name.
 * `IsTimer`: Used on `ITEM_INDICATOR_PANEL` and `ITEM_INDICATOR_PANEL_TIMER`. Sets the `is_timer` fixup based on the item type. This does not function on Pedestal Buttons.
