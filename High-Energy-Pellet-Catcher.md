@@ -1,0 +1,1 @@
+The pellet catcher is seen frequently in the original portal and it is used to catch high energy pellets. It is seen a few times in portal 2 non-functional rusted and ruined. It is first seen in test chamber 6 in the original portal, test chamber 7 in portal 2. It was bought back in bee2.4 by TeamSpen.
