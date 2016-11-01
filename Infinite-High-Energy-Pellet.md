@@ -1,0 +1,1 @@
+The infinite high energy pellet is a green energy pellet that is only seen once in portal 1 It functions like a normal energy pellet however it will never explode the only way to get rid of this pellet is sending it through a catcher. This item along with it's normal counter part was bought back in bee2.4 by TeamSpen.
