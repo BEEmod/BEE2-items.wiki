@@ -244,6 +244,7 @@ Used for Glass/Grating items. Custom items will not be generated with any frame 
 **Properties:**
 
 * `BarrierType`: allows choosing between the "Glass" and "Grating" subtypes. 
+
 ------
 
 ## `ItemButtonFloor`
