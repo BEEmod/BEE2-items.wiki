@@ -309,6 +309,7 @@ Item class used for droppers.
 **Properties:**
 
 * `ItemFallStraightDown` (`$item_fall_straight_down`): Appears non-functional, and always set to `0`. In Valve's instance, this will cause the clips in the iris to be killed, so the cube directly sits on the model and interacts with the iris collision sections.
+
 ## `ItemCube`
 Item class used for Cubes.
 
@@ -323,13 +324,21 @@ The third item is always set to `HANDLE_36_DIRECTIONS`, for the Reflection Cube.
 * `DropperEnabled`: adds a "Dropper Enabled" checkbox. When enabled the attached dropper will be visible, and will export. When disabled the cube will export. 
 
 ## `ItemEntranceDoor`
+
 ## `ItemExitDoor`
+
 ## `ItemGoo`
 Item class for Goo. Only model options are available to be chosen, no instances are used for Goo at all. For this reason this class is not suitable for custom items.
+
 ## `ItemLaserEmitter`
 Item class used for Laser Emitters, to generate the laser preview in the editor.
+
 ## `ItemLightBridge`
 Item class for Light Bridges. A field preview is generated in the editor. Additionally, items with the `CanAnchorOnBarriers` setting can be attached to the bridge surface (moving off-grid depending on the exact rotation position).
+
+## `ItemLightStrip`
+This is used for the Light Strip item. This class produces the proper collisions for items with the `HANDLE_8_POSITIONS` rotation type.
+
 ## `ItemPaintDropper`
 
 **Properties:**
@@ -346,12 +355,16 @@ Item class for Light Bridges. A field preview is generated in the editor. Additi
 
 * `AllowStreaks`: Adds an "Allow Streaks" checkbox, which sets the `$streak_time` fixup to either `0` or `0.35`. 
 * `PaintExportType`: Possibly has to do with the bomb-type instance switching. Does not have visible functionality.
+
 ## `ItemPaintSplat`
+
 ## `ItemPanelFlip`
+
 Item class used for Flip Panels. When exported, a `func_door_rotating` brush is generated automatically. The instance recieves a `$start_deployed` fixup variable, set to `0` for white, and `1` for black. The brush is named `instance_name123-flipping_panel` , so entities in the instance can refer to it directly.
 
 ## `ItemPedestalButton`
-This class is used for Pedestal Buttons. It causes the 3-tile wide platform brush to be generated.
+This class is used for Pedestal Buttons. The 3-tile wide base brush is automatically generated, meaning that this cannot be used for base-less pedestal buttons.
+
 ## `ItemPistonPlatform`
 Class for Piston Platforms. The positions are saved as a number, where 0 is flush with the floor and 4 is fully extended (`512` units). `OccupiedVoxel` is altered based on the maximum position for the platform, taking up the full cube for each piston square and the square in front of the platform.
 **Properties:**
@@ -371,12 +384,11 @@ All items with this class must use a `targetname`of `railLift` to function corre
 * `Speed` (`$speed`): Sets the speed of the platform. Always set to `100`.
 
 ## `ItemStairs`
+
 ## `ItemTBeam`
 
 ## `ItemTurret`
 Used for turret items. This adds the laser and line of sight overlay.
-## `ItemLightStrip`
-This is used for the Light Strip item. This class produces the proper collisions for items with the `HANDLE_8_POSITIONS` rotation type.
 
 #"Extent" Item Classes
 The item classes `ItemRailPlatformExtent`, `ItemPistonPlatformExtent`,  `ItemBarrierHazardExtent`,  `ItemBarrierExtent`  are used for the items comprising the additional selection handles. These do not usually need to be modified (since all instance and model settings are set in the original item), unless replacing the grey arrow widgets is desired. Custom items will reuse the original exent objects without any issues.
