@@ -1,1 +1,3 @@
-Wheatley style is a planned style for bee2.4 Like portal 2's campaign it will take place during wheatley's control over the facility some panels will be missing and vacuume tubes will be poking out from the broken panels. It is unknown when development on this style will begin.
+**Coming soon!** *This article is about an unreleased feature.*
+
+**Wheatley Style** is an upcoming style in the BEE2. It is test chambers created during Wheatley's control over the facility. This style is not in development yet, and not much is known about how it will be implemented.
