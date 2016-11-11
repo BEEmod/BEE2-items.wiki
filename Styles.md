@@ -1,5 +1,3 @@
-**Connection missing!** *This page contains links to nonexistent pages. You can help BEE2-items wiki by [creating them](https://github.com/TeamSpen210/BEE2-items/wiki/_new).*
-
 **Styles** are an option in the BEE2 which allows you to change the appearance of your test chambers to match a certain part of the Portal series. There are currently 9 styles in the BEE2.
 
 ## Styles
