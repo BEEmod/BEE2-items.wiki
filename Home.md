@@ -11,23 +11,41 @@ BEE2-items were created by TeamSpen210. See [[Developers and Contributors]] for 
 
 **To-do:** Create pages for all items.
 
+### Logic
+
 - [[Triggers]]
 - [[Logic Gates]]
-- [[Large Faith Plate]]
-- [[Vactubes]]
-- [[Death Fizzler]]
 - [[Input A and B]]
 - [[SR Latch]]
-- [[Crushers (Mashy Spike Plates)]]
-- [[Retractable Pedestal Button]]
-- [[Auto Portals]]
-- [[Cutout Tile]]
-- [[Portal Gun Pedestal]]
+
+### Custom Fizzlers
+
+- [[Death Fizzler]]
 - [[Matter Inquisition Field]]
 - [[Force Deflection Field]]
 - [[Compressed Smoke Field]]
+
+### [[High Energy Pellet]]
+
+- [[High Energy Pellet Launcher]]
+- [[High Energy Pellet Catcher]]
+- [[Infinite High Energy Pellet]]
+- [[Cube Deflector]]
+- [[Positronic Energy Orb]]
+
+### Decorative
+
+- [[Cutout Tile]]
+
+### Other
+
+- [[Vactubes]]
 - [[Default PeTI Items]]
-- [[High Energy Pellet]]
+- [[Large Faith Plate]]
+- [[Portal Gun Pedestal]]
+- [[Retractable Pedestal Button]]
+- [[Auto Portals]]
+- [[Crushers (Mashy Spike Plates)]]
 
 ## [[Styles]]
 
