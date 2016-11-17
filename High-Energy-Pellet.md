@@ -35,7 +35,7 @@ The **Cube Deflector** is a cube holder from the Rexaura mod. Once a cube is bro
 
 **Main article:** [[Positronic Energy Orb]]
 
-The **Positronic Energy Orb** is a purple orb mounted on a piston. It will destroy any High Energy Pellets which come into contact with it. Inputs can be used to extend/retract the piston.
+The **Positronic Energy Orb** is a purple orb mounted on a piston from the Rexaura mod. It will destroy any High Energy Pellets which come into contact with it. Inputs can be used to extend/retract the piston.
 
 ## Mentioned Items
 
