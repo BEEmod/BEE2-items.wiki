@@ -1,7 +1,7 @@
 ![bee2](https://raw.githubusercontent.com/BenVlodgi/BEE2.4/master/bee2.ico)
 
 
-Welcome to the BEE2-items wiki! BEE2.4 is a Portal 2 tool which allows you to change what items are in the fixed-size editor palette, as well as the style, music, and other settings. BEE2-items are the standard BEE2 packages, containing all of the items, styles, and other things.
+Welcome to the BEE2-items wiki! BEE2.4 is a Portal 2 tool which allows you to change what items are in the fixed-size editor palette, as well as the style, music, and other settings. BEE2-items contains all of the packages; these are required to use BEE2.4.
 
 BEE2-items were created by TeamSpen210. See [[Developers and Contributors]] for a full list of developers and contributors.
 
