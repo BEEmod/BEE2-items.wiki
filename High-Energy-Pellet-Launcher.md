@@ -1,1 +1,16 @@
-The high energy pellet launcher is a unique testing element and it is seen quite frequently in the original portal it launchers high energy pellets which the catcher needs to catch to activate a input. The high energy pellet launcher is first seen in test chamber 6 in the original portal, test chamber 7 in portal 2. If set to infinite a green pellet will be fired instead. The high energy pellet launcher and catcher were both bought back in bee2.4 by TeamSpen.
+The **High Energy Pellet Launcher** is an item in BEE2.4. It is one of the [[High Energy Pellet]] items. It will fire High Energy Pellets out of it when active. This item was ported from Portal 1, where it appears commonly. The High Energy Pellet Launcher has an entity cost of 12.
+
+## Usage
+
+The High Energy Pellet Launcher is a key part of High Energy Pellet puzzles, as it is what allows the High Energy Pellet to be generated in the first place. it has a timer property to choose how long the pellet's "life" will be. If set to infinite, it will become a green High Energy Pellet which will last until the launcher is disabled. This behavior is taken from the Rexaura mod for the first game. The auto-respawn property can be used to change pellet respawning behavior - if disabled, pellets will not respawn once a catcher is activated by this pellet.
+
+## Properties
+
+Connect to... - Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
+
+## Gallery
+
+![pellet_launcher](https://cloud.githubusercontent.com/assets/19228201/20372562/ff0c0314-ac20-11e6-9102-70768951a6f2.png)
+
+
+High Energy Pellet Launcher palette icon.
