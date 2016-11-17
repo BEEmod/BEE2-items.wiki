@@ -25,11 +25,11 @@ The **High Energy Pellet Catcher** is an item which will infinitely activate whe
 The **Infinite High Energy Pellet** is a green pellet which can be placed directly into the chamber. It can be moved around using portals, but will never explode. However, it will be removed if sent into 
 a catcher.
 
-### Rexaura Cube Deflector
+### Cube Deflector
 
-**Main article:** [[Rexaura Cube Deflector]]
+**Main article:** [[Cube Deflector]]
 
-The **Rexaura Cube Deflector** is a cube holder from the Rexaura mod. Once a cube is brought to it, it will hold the cube. When a High Energy Pellet hits this from the correct direction, it will reflect the pellet, however, if it hits the deflector from the wrong direction, the pellet will be destroyed.
+The **Cube Deflector** is a cube holder from the Rexaura mod. Once a cube is brought to it, it will hold the cube. When a High Energy Pellet hits this from the correct direction, it will reflect the pellet, however, if it hits the deflector from the wrong direction, the pellet will be destroyed. The *Pellets Destroy Cubes* stylevar is needed for these to work properly.
 
 ### Positronic Energy Orb
 
@@ -39,9 +39,11 @@ The **Positronic Energy Orb** is a purple orb mounted on a piston. It will destr
 
 ## Mentioned Items
 
-- Rexaura Pellet Detector ([#490](https://github.com/TeamSpen210/BEE2-items/issues/490)) \- Custom fizzler which enables/disables outputs when a pellet passes through. Setting this on a timer would also be possible.
+- Pellet Sensor Field ([#490](https://github.com/TeamSpen210/BEE2-items/issues/490)) \- Custom fizzler which enables/disables outputs when a pellet passes through. Setting this on a timer would also be possible. Taken from Rexaura.
 - Piston Mounted Pellet Launcher ([#627](https://github.com/TeamSpen210/BEE2-items/issues/627)) \- A High Energy Pellet Launcher mounted on a piston. It's not sure how this is going to be implemented yet.
 
 ## Gallery
 
-**To-do:** Add Gallery
+![Energy_pellet](http://i1.theportalwiki.net/img/0/05/Energy_Pellet.png)
+
+A High Energy Pellet in-game.
