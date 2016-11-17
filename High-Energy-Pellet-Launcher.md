@@ -6,7 +6,11 @@ The High Energy Pellet Launcher is a key part of High Energy Pellet puzzles, as 
 
 ## Properties
 
-Connect to... - Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
+- Connect to... - Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
+    - This item supports inputs, to enable/disable spawning pellets (timed), or spawn/destroy a pellet (infinite).
+- Start enabled - Whether or not this item should start active.
+- Auto-respawn cube - Whether or not pellets should keep spawning once this launcher's pellet has activated a catcher.
+- Timer delay - A timer widget which allows choosing a value of 3-30 or infinite. Determines how long the pellet's "life" should be. If set to infinite, a green high energy pellet will be fired.
 
 ## Gallery
 
