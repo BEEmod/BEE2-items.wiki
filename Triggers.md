@@ -18,8 +18,9 @@ Triggers can be placed in a chamber to trigger events to ouccur when the player 
 
 ## Properties
 
-- Connect to... \- Standard connection property. Allows you to connect the item to a button etc. using antilines, signage, or no connection at all. Also has Connection Visibility and Remove Connections.
-- Button Type \- Allows you to choose between three variations of this item.
+- Connect to... - Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
+    - This item supports outputs, which activate/deactivate differently depending on the trigger type (see above).
+- Button Type - Allows choosing the trigger type (see above).
 
 ## Gallery
 
