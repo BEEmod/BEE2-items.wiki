@@ -28,7 +28,11 @@ These meet almost the same function as BenVlodgi´s ones, but the difference is 
 
 A standard XOR (Exclusive OR) gate. Will activate the output when an odd number of inputs are active. This logic gate can be selected using the "Sphere" Button Type option on Visible Logic Gates.
 
-----------------------------------------------------------------------------------------
+## Properties
+
+- Connect to... - Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
+    - This item supports inputs, to enable/disable the different inputs for the gate.
+    - This item supports outputs, which will trigger when the required inputs are active.
 
 ##Gallery:
 
@@ -41,3 +45,7 @@ Invisible Logic Gates in the pallette.
 ![](http://i.imgur.com/Uqxk2Gg.png)
 
 Visible HMW Logic Gates in the pallette.
+
+## Trivia
+
+- Logic Gates support both inputs and outputs, a feature which never appears on any of the default PeTI items and rarely appears on BEE2 items.
