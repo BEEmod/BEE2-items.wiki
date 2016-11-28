@@ -2,7 +2,7 @@
 
 ## Usage
 
-Triggers can be placed in a chamber to trigger events to ouccur when the player walks through them. Triggers are invisible in-game. Triggers can be resized by connecting two triggers of the same type. The area between them will become one trigger. All triggers will activate when a player walks into them, but the way this is done changes between trigger types. Triggers have a Button Type option to choose which of the three types. If the "Show Triggers In-Game" [[stylevar]] is enabled, triggers will be visible while playtesting the level (but not when publishing). However, this option doesn't seem to work at the moment.
+Triggers can be placed in a chamber to trigger events to ouccur when the player walks through them. Triggers are invisible in-game. Triggers can be resized by connecting two triggers of the same type. The area between them will become one trigger. All triggers will activate when a player walks into them, but the way this is done changes between trigger types. Triggers have a Button Type option to choose which of the three types. If the "Show Triggers In-Game" [[stylevar]] is enabled, triggers will be visible while playtesting the level (but not when publishing).
 
 #### Trigger Once
 
@@ -33,7 +33,3 @@ All three types of triggers in the palette.
 ## Trivia
 
 - In early versions of the original BEEMOD, the Sphere button type was the **Anti-Trigger**, as opposed to the Trigger Autosave (which was a separate item). It was a Trigger Once with a NOT gate. This was removed when logic gates were added, as you could now just use a Trigger Once and a NOT gate.
-
-## Known Bugs
-
-[#493](https://github.com/TeamSpen210/BEE2-items/issues/493) Trigger Once do not trigger logic gates
