@@ -46,6 +46,7 @@ BEE2-items were created by TeamSpen210. See [[Developers and Contributors]] for 
 - [[Retractable Pedestal Button]]
 - [[Auto Portals]]
 - [[Crushers (Mashy Spike Plates)]]
+- [[Unstationary Scaffold]]
 
 ## [[Styles]]
 
