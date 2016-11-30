@@ -2,11 +2,11 @@
 
 ## Usage
 
-To use vactubes, rotate the handle in the direction you want the things to be sucked through. There are 3 sizes, small, medium, and large corners. To make a corner, place 2 vactubes and connect them with an antline.
+To use vactubes, rotate the handle in the direction you want the things to be sucked through. There are 3 sizes, small, medium, and large corners. To make a corner, place 2 vactubes and connect them with "Connect to..." in the order you want the player to travel.
 
 ## Properties
 
-- Connect to... \- Used to connect vactubes together. Antilines will automatically be made invisible. Also has Connection Visibility and Remove Connections, but Connection Visibility is not needed.
+- Connect to... - This is normally used to connect inputs and outputs between items. However, Vactubes use this for a different purpose, to choose the path for the vactubes. *Connection visibility* has no effect (connections are always invisible), and *Remove connections* will remove an existing connection.
 - Button Type \- Allows you to choose the corner size of the vactubes
 
 ## Gallery
@@ -15,7 +15,3 @@ To use vactubes, rotate the handle in the direction you want the things to be su
 ![resize_vactubes](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/vactubes/resources/BEE2/items/bts/bee2/resize_vactubes.png)
 
 Vactubes icon in the pallette.
-
-## Known Bugs
-
-[#513](https://github.com/TeamSpen210/BEE2-items/issues/513) Prl20 Bug: Vactubes are missing its tubular Glass, this causes player getting stuck inside it
