@@ -22,12 +22,12 @@ A **Stylevar**, or Style Variable, is an option in the BEE2 which can be used to
     - **Available on:** 1980s
 - Use P1 Portal Gun \- Uses the Portal 1 portal gun model and sounds in SP. It is cleaner and has different animations.
     - **Available on:** Portal 1
-- Use Worldportal Light Strips \- Uses worldportals to make the Portal 1 light strip tunnels longer. This looks better, but can break the rendering if there are too many lights on-screen.
-    - **Available on:** Portal 1
 
 ### Removed
 
 - Prevent Portal Bump (glass) - "*It was originally going to help block portal shots across glass, but you really need to remove the portal surface around the glass to make that work properly.*" - TeamSpen210
+
+- Use Worldportal Light Strips \- "*Yep, it wasn't a good idea.* [The rendering was broken almost all the time.] *I'll redo it to actually be holes in the wall, that'll work much better.*" - TeamSpen210
 
 ### Mentioned
 
