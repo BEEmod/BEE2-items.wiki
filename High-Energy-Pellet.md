@@ -22,8 +22,7 @@ The **High Energy Pellet Catcher** is an item which will infinitely activate whe
 
 **Main article:** [[Infinite High Energy Pellet]]
 
-The **Infinite High Energy Pellet** is a green pellet which can be placed directly into the chamber. It can be moved around using portals, but will never explode. However, it will be removed if sent into 
-a catcher.
+The **Infinite High Energy Pellet** is a green pellet which can be placed directly into the chamber. It can be moved around using portals, but will never explode. However, it will be removed if sent into a catcher or it touches a Positronic Energy Orb.
 
 ### Cube Deflector
 
