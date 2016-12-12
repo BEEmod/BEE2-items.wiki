@@ -17,12 +17,9 @@
 
 ### Upcoming Styles
 
-**To-do:** Add pages for upcoming styles.
-
-#### In Development
-
 **Main article:** [[Upcoming Features]]
 
+#### In Development
 - [[Refurbished]] - 1950s tests which have been upgraded by GLaDOS, like in Co-op Course 5.
 - [[Art Therapy]] - Unfinished test chambers, like in the Co-op bonus course of the same name.
 
