@@ -9,11 +9,11 @@ These are people who developed the BEE2, or parts of it.
 - [TeamSpen210](https://github.com/TeamSpen210)
 - [BenVlodgi](https://github.com/BenVlodgi)
 
-### Item Designers
+### Package Developers
 
-These are people who developed items for the BEE2. These people usually made the items as part of another mod, being modified by TeamSpen210 to work in the PeTI.
+These are people who developed items/styles for the **BEE2.4 Default Pack**. These people usually made the items/styles as part of another mod, being modified by TeamSpen210 to work in the PeTI.
 
-**Possibly:** Create pages for each developer, and list the items they developed on that page. If not, items should simply be listed here.
+**Possibly:** Create pages for each developer, and list the packages they developed on that page. If not, packages should simply be listed here.
 
 - [TeamSpen210](https://github.com/TeamSpen210)
 - [BenVlodgi](https://github.com/BenVlodgi)
