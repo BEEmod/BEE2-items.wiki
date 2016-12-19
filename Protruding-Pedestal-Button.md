@@ -1,6 +1,6 @@
 **Development Version** *This item is only available in development versions of BEE2.4. Instructions for how to install this can be found [here](https://github.com/TeamSpen210/BEE2-items/blob/master/README.md).*
 
-**Protruding Pedestal Button** is an item created by Lautaro, it is a pedestal button on a protrusion from the surface it is attached to. It behaves identical to normal pedestal buttons, although some special behaviors (such as locking) are missing. If placed with the voxel behind it open, then the button will turn around to face that direction.
+**Protruding Pedestal Button** is an item in BEE2.4 created by Lautaro. It is a pedestal button on a protrusion from the surface it is attached to. It behaves identical to normal pedestal buttons, although some special behaviors (such as locking) are missing. If placed with the voxel behind it open, then the button will turn around to face that direction.
 
 ## Usage
 
