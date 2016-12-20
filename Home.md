@@ -66,6 +66,7 @@ BEE2-items were created by TeamSpen210. See [[Developers and Contributors]] for 
 ## Developer Resources
 
 - [[editoritems.txt]]
+- [[Package Format]]
 
 ## Other
 
