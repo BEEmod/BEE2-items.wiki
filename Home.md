@@ -37,13 +37,17 @@ BEE2-items were created by TeamSpen210. See [[Developers and Contributors]] for 
 
 - [[Cutout Tile]]
 
+### Buttons
+
+- [[Retractable Pedestal Button]]
+- [[Protruding Pedestal Button]]
+
 ### Other
 
 - [[Vactubes]]
 - [[Default PeTI Items]]
 - [[Large Faith Plate]]
 - [[Portal Gun Pedestal]]
-- [[Retractable Pedestal Button]]
 - [[Auto Portals]]
 - [[Crushers (Mashy Spike Plates)]]
 - [[Unstationary Scaffold]]
