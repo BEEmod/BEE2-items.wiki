@@ -9,3 +9,5 @@
     * [[Mentioned Features]]
 * Development
     * [[editoritems.txt]]
+    * [[Package Format]]
+
