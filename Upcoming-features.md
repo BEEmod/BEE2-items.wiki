@@ -10,7 +10,7 @@
 - Rexaura Pellet Sensor Field ([#490](https://github.com/TeamSpen210/BEE2-items/issues/490))
 - Closed Solid Field ([#776](https://github.com/TeamSpen210/BEE2-items/pull/776))
 - Physics Shield (Physler/Physics Repulsion Field) ([#776](https://github.com/TeamSpen210/BEE2-items/pull/776))
-- [[Protruding Pedestal Buttons]]
+- [[Protruding Pedestal Button]]
 - Cube Cleaner
 
 ## Styles
