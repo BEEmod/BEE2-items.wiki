@@ -1,4 +1,4 @@
-**Development Version:** This item is only available in development versions of BEE2.4, however **It will released for the PRL24**. If you want to try it now, follow the instructions for how to install this [here](https://github.com/TeamSpen210/BEE2-items/blob/master/README.md).
+**Development Version:** This item is only available in development versions of BEE2.4, however **It be will released for the PRL24**. If you want to try it now, follow the instructions for how to install this [here](https://github.com/TeamSpen210/BEE2-items/blob/master/README.md).
 
 **Protruding Pedestal Button** is an item in BEE2.4 created by Lautaro. It is a pedestal button on a protrusion from the surface it is attached to. It behaves identical to the PeTi´s Pedestal Button.
 
