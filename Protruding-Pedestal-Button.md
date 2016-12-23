@@ -6,6 +6,8 @@ The Protruding Pedestal Button is only styled for Clean.
 
 Protruding Pedestal Buttons can be used to make a button attached to the side of a wall that the player must use a light bridge to reach. It can be placed in 3 different positions (Left-Centered-Right) within a block, by using Button Type.  It can also be used to make buttons at edges of platforms, since the button´s face can be rotated to face inwards by using "Start Reversed".
 
+**Recommendation:** Use Antline Router Strips to control antline placements.
+
 ## Properties
 
 - **Connect to...** Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
