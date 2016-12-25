@@ -1,6 +1,6 @@
-**Coming soon!** _This article is about an unreleased feature!_
+**Coming soon!** *This article is about an unreleased feature!*
 
-The **Protruding Pedestal Button:** is an upcoming item for BEE2.4 created by Lautaro. It is a pedestal button on a protrusion from the surface it is attached to. It behaves identical to the PeTi´s Pedestal Button.
+The **Protruding Pedestal Button:** is an upcoming item in BEE2.4 created by Lautaro. It is a pedestal button on a protrusion from the surface it is attached to. It behaves identical to the vanilla Pedestal Button.
 
 The Protruding Pedestal Button is only styled for Clean.
 
@@ -8,14 +8,14 @@ The Protruding Pedestal Button is only styled for Clean.
 
 Protruding Pedestal Buttons can be used to make a button attached to the side of a wall that the player must use a light bridge to reach. It can be placed in 3 different positions (Left-Centered-Right) within a block, by using Button Type.  It can also be used to make buttons at edges of platforms, since the button´s face can be rotated to face inwards by using "Start Reversed".
 
-**Recommendation:** Use Antline Router Strips to control antline placements.
+It is recommended to use Antline Router Strips to control antline placements.
 
 ## Properties
 
 - **Connect to...** Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
     - This item supports outputs, which will activate for a set duration or infinitely when the button is pressed by the player.
 - **Timer Delay:** A timer widget which allows choosing a value of 3-30 or infinite. Determines the amount of time the button should stay pressed, in seconds.
-- **Start Reversed:** Controls the button rotation to face inwards, useful when the block next to the button is empty.
+- **Start Reversed:** Rotates the button to face inwards. Useful when the block next to the button is empty.
 
 ## Gallery
 
