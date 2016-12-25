@@ -1,6 +1,6 @@
-**Coming soon!** *This article is about an unreleased feature!*
+**Development Version** *This article is about a feature which is only included in the `dev` branch. Instructions to install this can be found in the README.*
 
-The **Protruding Pedestal Button:** is an upcoming item in BEE2.4 created by Lautaro. It is a pedestal button on a protrusion from the surface it is attached to. It behaves identical to the vanilla Pedestal Button.
+The **Protruding Pedestal Button** is an upcoming item in BEE2.4 created by Lautaro. It is a pedestal button on a protrusion from the surface it is attached to. It behaves identical to the vanilla Pedestal Button.
 
 The Protruding Pedestal Button is only styled for Clean.
 
@@ -19,13 +19,12 @@ It is recommended to use Antline Router Strips to control antline placements.
 
 ## Gallery
 
-**Palette Icons:**
-
 ![protruding_ped_left](https://cloud.githubusercontent.com/assets/19228201/21331015/3da45f70-c5f5-11e6-89fd-f8d2947fd816.png)
 ![protruding_ped_centered](https://cloud.githubusercontent.com/assets/19228201/21331011/3d9eead6-c5f5-11e6-913d-6de2808c42ec.png)
 ![protruding_ped_right](https://cloud.githubusercontent.com/assets/19228201/21331014/3da1f4e2-c5f5-11e6-9337-7b5e8dca5ec0.png)
 
-**The "all" Icon:**
+Palette icons.
 
 ![protruding_grouped](https://cloud.githubusercontent.com/assets/19228201/21331013/3d9ff002-c5f5-11e6-8fb1-fc3f70f5e44a.png)
 
+Combined palette icon.
