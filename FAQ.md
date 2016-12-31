@@ -1,6 +1,6 @@
 This is a list of answers for questions that have been asked by users. If you are having problems with BEE2.4, check here.
 
-Can't find the answer you're looking for? Ask questions on [Gitter](https://gitter.im/BenVlodgi/BEE2.4), and the answer will be added here.
+Can't find the answer you're looking for? Ask questions on [Gitter](https://gitter.im/BenVlodgi/BEE2.4), or the Issues page, and the answer will be added here.
 
 **Why aren't  tspenAddons in BEE2.4?**
 
