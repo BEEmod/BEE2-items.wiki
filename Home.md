@@ -72,7 +72,7 @@ Most of the BEE2-items were created by TeamSpen210. See [[Developers and Contrib
 - [[editoritems.txt]]
 - [[Package Format]]
 
-## Third-Party
+### Third-Party
 - [[WASP (Third-Party)]]
 
 ## Other
