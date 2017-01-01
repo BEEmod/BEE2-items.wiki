@@ -1,5 +1,7 @@
 **_This is about a third-party application! This is not integrated into BEE2.4, or ever will be. This will have to be downloaded separately._**
 
+![WASP](https://TDBapps.github.io/WASP/img/WASP.ico)
+
 # Information about WASP
 
 [WASP](https://TDBapps.github.io/WASP) is a third-party package creation tool for BEE2.4. It is currently in development and is written in C#. 
@@ -16,9 +18,14 @@ To become a member of the WASP Development Team you must:
 * Know the how BEE2.4 packages work
 
 # Links
+
+[WASP Chatroom on Gitter](https://gitter.im/TDBapps/WASP)
+
 [WASP Repository](https://github.com/TDBapps/WASP)
 
 [WASP Website](https://TDBapps.github.io/WASP)
+
+[TDB Applications Chatroom on Gitter](https://gitter.im/TDBapps/Lobby)
 
 [TDB Applications Organization](https://github.com/TDBapps)
 
