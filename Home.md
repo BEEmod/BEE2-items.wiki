@@ -49,7 +49,7 @@ Most of the BEE2-items were created by TeamSpen210. See [[Developers and Contrib
 - [[Large Faith Plate]]
 - [[Portal Gun Pedestal]]
 - [[Auto Portals]]
-- [[Crusher]]
+- [Crusher](https://github.com/BEEmod/BEE2-items/wiki/Crusher (Mashy Spike Plate))
 - [[Unstationary Scaffold]]
 
 ## [[Styles]]
