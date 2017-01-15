@@ -4,13 +4,13 @@ This is a list of items in the default PeTI, which link to their respective page
 ## Items
 
 - [Buttons](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Button)
-- [Cubes](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Cube)
+- [**Cubes**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Cube)
 - [Tractor Beam](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Tractor_Beam)
 - [Faith Plate](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Faith_Plate)
 - [Light Bridge](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Light_Bridge)
 - [**Stairs**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Stairs)
 - [Fizzler/Laserfield](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Wall_Hazards)
-- [Glass/Grating](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Glass)
+- [**Glass/Grating**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Glass)
 - [**Piston Platform**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Piston_Platform)
 - [Laser Emitter](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Laser_Emitter)
 - [Laser Catcher](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Laser_Catcher)
