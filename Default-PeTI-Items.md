@@ -59,3 +59,9 @@ If the piston is "Static", it will use very few entities and be cheap to place.
 
 ### Stairs
 Stairs now have a _Start Reversed_ option. If enabled, the stairs will be portalable. Note that portals can only be placed on the stairs when retracted. If no inputs are connected, the panel-style stair will be replaced with a solid variant.
+
+### Glass/Grating
+(Development Version only) Glass and Grating are able to anchor on other Glass and Grating.
+
+### Cubes
+Cubes and Droppers have been given a timer property. This will allow you to link a cube to a dropper. When the cube is destroyed, it will respawn from the dropper.
