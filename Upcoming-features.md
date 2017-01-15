@@ -13,6 +13,11 @@
 - [[Protruding Pedestal Button]]
 - Cube Cleaner
 
+### Second-Party
+
+- [Blue Portals Pack](https://github.com/BEEmod/BEE2-items/wiki/Blue_Portals_(Pack))
+    - Most items from Blue Portals will be implemented into BEE2.4, but are being developed separately. ([#12](https://github.com/TheDarkBomber/BEE2-items-TheDarkBomber-Contributions/issues/12))
+
 ## Styles
 
 - [[Refurbished]]
