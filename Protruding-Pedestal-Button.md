@@ -21,11 +21,11 @@ It is recommended to use Antline Router Strips to control antline placements.
 
 Palette icons:
 
-![protruding_ped_left](https://cloud.githubusercontent.com/assets/19228201/21331015/3da45f70-c5f5-11e6-89fd-f8d2947fd816.png)
-![protruding_ped_centered](https://cloud.githubusercontent.com/assets/19228201/21331011/3d9eead6-c5f5-11e6-913d-6de2808c42ec.png)
-![protruding_ped_right](https://cloud.githubusercontent.com/assets/19228201/21331014/3da1f4e2-c5f5-11e6-9337-7b5e8dca5ec0.png)
+![20170118084638_1](https://cloud.githubusercontent.com/assets/12244376/22120597/2697079c-de5f-11e6-9688-f460e5b0c76c.png)
+![20170118084644_1](https://cloud.githubusercontent.com/assets/12244376/22120586/1620170a-de5f-11e6-83cc-a4f5e8594852.png)
+![20170118084626_1](https://cloud.githubusercontent.com/assets/12244376/22120604/310e9a96-de5f-11e6-98e3-4c64aaa9504e.png)
 
 Combined palette icon:
 
-![protruding_grouped](https://cloud.githubusercontent.com/assets/19228201/21331013/3d9ff002-c5f5-11e6-8fb1-fc3f70f5e44a.png)
+![combined](https://cloud.githubusercontent.com/assets/12244376/22120621/3f032aa4-de5f-11e6-9349-243efa5628ae.png)
 
