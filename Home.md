@@ -55,7 +55,6 @@ Most of the BEE2-items were created by TeamSpen210. See [[Developers and Contrib
 ## [[Styles]]
 
 - [[Clean]]
-- [[Original Clean]]
 - [[Overgrown]]
 - [[Behind the Scenes (BTS)|BTS]]
 - [[Portal 1]]
