@@ -5,7 +5,7 @@ Welcome to the BEE2-items wiki! BEE2.4 is a Portal 2 tool which allows you to ch
 
 Most of the BEE2-items were created by TeamSpen210. See [[Developers and Contributors]] for a full list of developers and contributors.
 
-**To-do:** Create sections and pages for **Packages**, Music, Voicelines, etc.
+**To-do:** Create section for Packages, and add pages for Music, Voicelines, and Elevator Videos (they don't really need sections).
 
 ## [[Items]]
 
