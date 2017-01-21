@@ -1,4 +1,4 @@
-**Aperture Tag Items** is a [[package|packages]] in the BEE2.4 Default Pack, known as `tagItems` internally. It contains all Aperture Tag-related items. This superpackage is located inside the epipackage `apTag`.
+**Aperture Tag Items** is a [[package|packages]] in the BEE2.4 Default Pack, known as `tagItems` internally. It contains all Aperture Tag-related items. This package is located inside of the `apTag` folder.
 
 ## Contents
 
