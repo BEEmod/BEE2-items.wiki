@@ -1,4 +1,4 @@
-**Aperture Tag Voicelines** is a package in the BEE2.4 Default Pack, known as `APERTURE_TAG_VOICE` internally. This package contains the Nigel voice pack, which only works in Aperture Tag. It is located inside the `apTag` folder.
+**Aperture Tag Voicelines** is a package in the BEE2.4 Default Pack, known as `APERTURE_TAG_VOICE` internally. This superpackage contains the Nigel voice pack, which only works in Aperture Tag. It is located inside the epipackage `apTag.
 
 ## Contents
 
