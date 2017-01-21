@@ -81,6 +81,7 @@ Things which still need to be done:
 
 ## Other
 
+- [[Packages]]
 - [[Stylevar]]
 - [[Upcoming features]]
 - [[Mentioned features]]
