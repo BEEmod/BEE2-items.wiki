@@ -85,3 +85,4 @@ Things which still need to be done:
 - [[Stylevar]]
 - [[Upcoming features]]
 - [[Mentioned features]]
+- [[Decorations]]
