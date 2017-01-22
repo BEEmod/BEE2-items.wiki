@@ -1,11 +1,16 @@
 ![bee2](https://raw.githubusercontent.com/BenVlodgi/BEE2.4/master/bee2.ico)
 
 
-Welcome to the BEE2-items wiki! BEE2.4 is a Portal 2 tool which allows you to change what items are in the fixed-size editor palette, as well as the style, music, and other settings. BEE2-items contains all of the packages; these are required to use BEE2.4.
+Welcome to the BEE2.4 Default Pack wiki! BEE2.4 is a Portal 2 tool which allows you to change what items are in the fixed-size editor palette, as well as the style, music, and other settings. The BEE2.4 Default Pack contains all of the packages; these are required to use BEE2.4.
 
-Most of the BEE2-items were created by TeamSpen210. See [[Developers and Contributors]] for a full list of developers and contributors.
+Most of the BEE2.4 Default Pack items were created by TeamSpen210. See [[Developers and Contributors]] for a full list of developers and contributors.
 
-**To-do:** Create sections and pages for **Packages**, Music, Voicelines, etc.
+Things which still need to be done:
+- Add Packages page (done), individual package pages (partially done), and possibly a section here as well
+- Add pages for all items (partially done)
+- Add Music page and individual music pages
+- Add Voice Lines page and individual voice pack pages
+- Add Elevator Videos page - they don't need individual pages
 
 ## [[Items]]
 
@@ -55,7 +60,6 @@ Most of the BEE2-items were created by TeamSpen210. See [[Developers and Contrib
 ## [[Styles]]
 
 - [[Clean]]
-- [[Original Clean]]
 - [[Overgrown]]
 - [[Behind the Scenes (BTS)|BTS]]
 - [[Portal 1]]
