@@ -5,7 +5,7 @@
 * [[Aperture Tag Items]] (`APERTURE_TAG_ITEMS`)
 * [[Aperture Tag Voicelines]] (`APERTURE_TAG_VOICE`)
 * [[Block items|Block items (package)]] (`BEE2_BLOCKS`)
-* [[BTS Style]] (`BEE2_BTS`)]]
+* [[BTS Style]] (`BEE2_BTS`)
 * [[Catwalk|Catwalk (package)]] (`BEE2_CATWALK`)
 * [[Clean Style]] (`BEE2_CLEAN_STYLE`)
 * [[Conveyor]] (`BEE2_CONVEYOR`)
