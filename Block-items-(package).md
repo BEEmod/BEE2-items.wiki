@@ -1,5 +1,7 @@
 **Block Items** is a package in the BEE2.4 Default Pack, known internally as `BEE2_BLOCKS`. It contains all of the block items, such as Partial Blocks. All items in this package occupy no space in the editor, unless otherwise specified.
 
+This package was previously known as **Decorations**.
+
 ## Contents
 
 ### Items
