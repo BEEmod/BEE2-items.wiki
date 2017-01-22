@@ -13,8 +13,7 @@ This style does not have any special stylevars.
 
 ## Official Description
 
-> Factory style levels, where the player has escaped the testing tracks.
-> These aren't really tests, but players must manipulate various bits of equipment in order to escape.
+Factory style levels, where the player has escaped the testing tracks. These aren't really tests, but players must manipulate various bits of equipment in order to escape.
 
 ## Gallery
 
