@@ -11,7 +11,7 @@
 
 This style does not have any special stylevars.
 
-## Description in BEE2 Program
+## Official Description
 
 > Factory style levels, where the player has escaped the testing tracks.
 > These aren't really tests, but players must manipulate various bits of equipment in order to escape.
