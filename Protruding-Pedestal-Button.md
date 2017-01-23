@@ -1,7 +1,5 @@
 The **Protruding Pedestal Button** is an item in BEE2.4 created by Lautaro. It is a pedestal button on a protrusion from the surface it is attached to. It behaves identical to the vanilla Pedestal Button.
 
-The Protruding Pedestal Button is only styled for Clean.
-
 ## Usage
 
 Protruding Pedestal Buttons can be used to make a button attached to the side of a wall that the player must use a light bridge to reach. It can be placed in 3 different positions (Left, Centered, and Right) within a block, by using Button Type.  It can also be used to make buttons at edges of platforms, since the button´s face can be rotated to face inwards by using "Start Reversed".
