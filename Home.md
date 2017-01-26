@@ -5,12 +5,7 @@ Welcome to the BEE2.4 Default Pack wiki! BEE2.4 is a Portal 2 tool which allows 
 
 Most of the BEE2.4 Default Pack items were created by TeamSpen210. See [[Developers and Contributors]] for a full list of developers and contributors.
 
-Things which still need to be done:
-- Add Packages page (done), individual package pages (partially done), and possibly a section here as well
-- Add pages for all items (partially done)
-- Add Music page and individual music pages
-- Add Voice Lines page and individual voice pack pages
-- Add Elevator Videos page - they don't need individual pages
+**[To-do](https://github.com/BEEmod/BEE2-items/wiki/Home#To-do):** Create sections and pages for **Packages**, Music, Voicelines, etc.
 
 ## [[Items]]
 
@@ -85,3 +80,12 @@ Things which still need to be done:
 - [[Stylevar]]
 - [[Upcoming features]]
 - [[Mentioned features]]
+
+## To-do
+
+Things which still need to be done:
+- Add Packages page (done), individual package pages (partially done), and possibly a section here as well
+- Add pages for all items (partially done)
+- Add Music page and individual music pages
+- Add Voice Lines page and individual voice pack pages
+- Add Elevator Videos page - they don't need individual pages
