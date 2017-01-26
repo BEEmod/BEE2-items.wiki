@@ -51,3 +51,33 @@
 * [[Hazards]] (`VALVE_HAZARDS`)
 * [[Discouragement Beams]] (`VALVE_LASERS`)
 * [[Test Elements]] (`VALVE_TEST_ELEM`)
+
+## List of Package Folders
+
+This is the list of the folders that the packages are contained in.
+
+* Aperture Tag Packages (`apTag`)
+* Decorations (`blocks`)
+* Styles (`styles`)
+* Catwalk (`catwalk`)
+* Conveyor (`conveyor`)
+* CCube Coloriser (`cube_color`)
+* Elevator Videos, Music, & Voicelines (`extra`)
+* Monitors and Cameras (`monitors`)
+* PS:M Music (`melMusic`)
+* Paint Fizzler (`paintFizzler`)
+* BEE1 Packages (`bee1`)
+* Rocket Turret (`rocketTurret`)
+* Signage (`signage`)
+* Unstationary Scaffold (`scaffold`)
+* Vactubes (`vactubes`)
+* ForthReaper's Fizzlers (`fr_fizzlers`)
+* HMW Packages (`hmw`)
+* Sendificator (`sendificator`)
+* Modified Pedestal Buttons Packages (`modifiedPed`)
+* Death Fizzler (`deathfizzler`)
+* Futbol (`futbol`)
+* Conductive Plates (`wom_plates`)
+* Rexaura Packages (`rexaura`)
+* TSpen Packages (`tspen`)
+* Valve Packages (`valve`)
