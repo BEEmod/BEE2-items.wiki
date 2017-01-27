@@ -5,7 +5,7 @@ Welcome to the BEE2.4 Default Pack wiki! BEE2.4 is a Portal 2 tool which allows 
 
 Most of the BEE2.4 Default Pack items were created by TeamSpen210. See [[Developers and Contributors]] for a full list of developers and contributors.
 
-**[To-do](https://github.com/BEEmod/BEE2-items/wiki/Home#To-do):** Create sections and pages for **Packages**, Music, Voicelines, etc.
+This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/Home#to-do) at the bottom of the page for what still needs to be done.
 
 ## [[Items]]
 
