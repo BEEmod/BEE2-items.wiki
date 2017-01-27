@@ -4,7 +4,7 @@ Can't find the answer you're looking for? Ask questions on [Gitter](https://gitt
 
 **Why aren't  tspenAddons in BEE2.4?**
 
-This is in progress. See [#95](https://github.com/BEEmod/BEE2-items/95).
+This is in progress. See [#95](https://github.com/BEEmod/BEE2-items/issues/95).
 
 **When will the new style *x* be released?**
 
