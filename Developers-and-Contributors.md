@@ -29,6 +29,7 @@ These are people who developed items/styles for the **BEE2.4 Default Pack**. The
 - Felix Griffin
 - jcreszMC
 - Motanum
+- [TheDarkBomber](https://github.com/TheDarkBomber)
 
 ## Contributors
 
