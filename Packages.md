@@ -9,7 +9,7 @@
 * [[Block items|Block items (package)]] (`BEE2_BLOCKS`)
 * [[BTS Style|BTS Style (package)]] (`BEE2_BTS`)
 * [[Catwalk|Catwalk (package)]] (`BEE2_CATWALK`)
-* [[Clean Style]] (`BEE2_CLEAN_STYLE`)
+* [[Clean Style|Clean Style (package)]] (`BEE2_CLEAN_STYLE`)
 * [[Conveyor]] (`BEE2_CONVEYOR`)
 * [[Cube Coloriser|Cube Coloriser (package)]] (`BEE2_CUBE_COLORISER`)
 * [[Elevator Videos|Elevator Videos (package)]] (`BEE2_ELEV_VIDEO`)
