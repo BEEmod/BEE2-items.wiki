@@ -52,6 +52,13 @@
 * [[Discouragement Beams]] (`VALVE_LASERS`)
 * [[Test Elements]] (`VALVE_TEST_ELEM`)
 
+### Upcoming Packages
+
+*Main Article: [[Upcoming Features]]*
+
+* [[Closed Solid Field|Closed Solid Field (package)]] (`TDB_CSFI`)
+* [[Physics Repulsion Field|Physics Repulsion Field (package]] (`PHYS_SHIELD`)
+
 ## List of Package Folders
 
 This is the list of the folders that the packages are contained in.
