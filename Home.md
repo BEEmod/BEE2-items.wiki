@@ -24,6 +24,9 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 - [[Matter Inquisition Field]]
 - [[Force Deflection Field]]
 - [[Compressed Smoke Field]]
+- [[Closed Solid Field]]
+- [[Physics Repulsion Field]]
+- [[Flux Field]]
 
 ### [[High Energy Pellet]]
 
