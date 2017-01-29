@@ -10,11 +10,12 @@ The Closed Solid Field blocks everything, including excursion funnels, lasers, l
 
 - **Connect to...** Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
     - This item accepts inputs to toggle the field on/off.
-* Hazard Type - This doesn't do anything, the option is needed on fizzler items to prevent random crashes.
-* Start Enabled - Chooses whether or not the fizzler starts as active.
+* **Hazard Type** - This doesn't do anything, the option is needed on fizzler items to prevent random crashes.
+* **Start Enabled** - Chooses whether or not the fizzler starts as active.
 
 ## Gallery
 
-![csfi](https://files.gitter.im/TheDarkBomber/MessAround/qya6/csfi.png)
-The palette image for the Closed Solid Field.
+![csfi](https://raw.githubusercontent.com/BEEmod/BEE2-items/dev/packages/tdb_csfi/resources/BEE2/items/clean/tdb/csfi.png)
+
+Closed Solid Field palette icon.
 
