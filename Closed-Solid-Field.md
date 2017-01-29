@@ -1,4 +1,4 @@
-**Coming soon!** *This article is about an upcoming feature. However, it is available in the `tdb_fizz` branch, and is being currently updated on the `fizz` branch of [TheDarkBomber's Fork](https://github.com/TheDarkBomber/BEE2-items-TheDarkBomber-Contributions/tree/fizz).*
+**Coming soon!** *This article is about an upcoming feature. However, it is available on the `dev` branch.*
 
 The Closed Solid Field is an upcoming item in BEE2.4 created by TheDarkBomber. It is a grey fizzler which blocks everything. Closed Solid Field can be shortened to CSFi.
 
