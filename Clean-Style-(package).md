@@ -22,4 +22,4 @@ Modified version of Clean using the original PeTI textures. Nothing else is chan
 
 **Clean GLaDOS**
 
-GLaDOS narrating clean test chambers. Quotes include "Checked an Old Suggestion Box", "Eagle Piloting a Blimp", and lots of "Lump of Coal Failure" lines. Cean GLaDOS is also one of the three voice packs with Co-op death response lines, the other two being Human Vault GLaDOS and Wheatley.
+GLaDOS narrating clean test chambers. Quotes include "Checked an Old Suggestion Box", "Eagle Piloting a Blimp", and lots of "Lump of Coal Failure" lines. Clean GLaDOS is also one of the three voice packs with Co-op death response lines, the other two being Human Vault GLaDOS and Wheatley.
