@@ -1,4 +1,4 @@
-**Coming soon!** *This article is about an unreleased feature.*
+**Coming soon!** *The contents of this page are in development and are yet to be released. However, it is available on the `rebuild` branch.*
 
 **Refurbished** is an upcoming style for the BEE2. It is 1950s chambers which have been upgraded by GLaDOS with modern test elements. Items which appeared in the 1950s section of Portal 2's campaign will keep their old design, however modern items, such as light bridges, are attached to modern panels sticking through the walls. Refurbished maps begin where the player is dropped through a vactube onto the catwalk to the test. The player also leaves by using a vactube.
 
