@@ -12,6 +12,7 @@ Items that have been confirmed are:
 * Freighted Storage Cube (Heavy Cube)
 * Photon Induction Release Cube (Light Cube)
 * Quantum Entanglement Signal Release Cube (Activation Cube)
+* Melodic Emission Cube (Music Cube)
 * Cylindrical Cube Detection Electrical Release Device (Cube Catcher)
 * Electromagnetic Cube Resistance Device (Push Magnet)
 * Electromagnetic Cube Attraction Device (Pull Magnet)
