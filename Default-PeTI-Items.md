@@ -41,7 +41,7 @@ These items have been modified by TeamSpen210
 
 ### Angled Panel
 
-Angled Panels now use a special texture instead of the wall surface. On white walls it uses a 'H' shaped pattern, and on floors it uses a checkerboard. Faith Plate targets will now be visible if placed on top of the Panel item.
+Angled Panels now use a special texture instead of the wall surface. On white walls it uses a 'H' shaped pattern, and on floors it uses a checkerboard. Faith Plate targets will now be visible if placed on top of the Panel item. Angled panels with no connections use a "static" model, saving on entity count.
 
 ### Observation Rooms
 Small Observation Rooms can now be placed on the floor or ceiling. If this is done, they will switch to an alternate layout to accommodate. On the floor the glass is placed in the roof of the observation room. On the ceiling the room is replaced by a set of lights behind glass.
