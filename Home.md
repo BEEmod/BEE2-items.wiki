@@ -26,7 +26,7 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 - [[Compressed Smoke Field]]
 - [[Closed Solid Field]]
 - [[Physics Repulsion Field]]
-- [[Flux Field]]
+- [[Radiative Flux Field]]
 
 ### [[High Energy Pellet]]
 
@@ -35,6 +35,7 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 - [[Infinite High Energy Pellet]]
 - [[Cube Deflector]]
 - [[Positronic Energy Orb]]
+- [[Radiative Flux Field]]
 
 ### Decorative
 
