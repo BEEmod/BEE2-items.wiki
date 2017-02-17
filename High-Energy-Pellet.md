@@ -1,5 +1,3 @@
-**Connection missing!** *This page contains links to non-existent pages. You can help BEE2-items Wiki by [creating them](https://github.com/TeamSpen210/BEE2-items/wiki/_new).*
-
 The **High Energy Pellet** is a puzzle element from Portal 1, which has been ported to Portal 2 in the BEE2. It is a small energy ball which is fired from a launcher and moves around the chamber. It rebounds off of walls, and must be redirected using portals, cube deflectors, or angled walls/panels, into a pellet catcher. It also acts as a hazard, as any contact with the pellet will instantly kill the player. Standard yellow High Energy Pellets will explode after a short time and have to be re-dispensed from the launcher. However, passing through a portal will reset the pellet's "life". Green High Energy Pellets will last until input to their launcher is deactivated, or until they go into a catcher.
 
 The standard High Energy Pellet cannot be placed into a chamber directly, it must be fired from a catcher. Green infinite pellets can be placed into a chamber directly.
@@ -36,9 +34,14 @@ The **Cube Deflector** is a cube holder from the Rexaura mod. Once a cube is bro
 
 The **Positronic Energy Orb** is a purple orb mounted on a piston from the Rexaura mod. It will destroy any High Energy Pellets which come into contact with it. Inputs can be used to extend/retract the piston.
 
+### Radiative Flux Field
+
+**Main article:** [[Radiative Flux Field]]
+
+A custom fizzler which detects High Energy Pellets passing through it. This requires the Fizzler Output Relay to use, and can be either timed or toggle.
+
 ## Mentioned Items
 
-- Pellet Sensor Field ([#490](https://github.com/TeamSpen210/BEE2-items/issues/490)) \- Custom fizzler which enables/disables outputs when a pellet passes through. Setting this on a timer would also be possible. Taken from Rexaura.
 - Piston Mounted Pellet Launcher ([#627](https://github.com/TeamSpen210/BEE2-items/issues/627)) \- A High Energy Pellet Launcher mounted on a piston. It's not sure how this is going to be implemented yet.
 
 ## Gallery
