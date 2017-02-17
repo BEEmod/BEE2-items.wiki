@@ -9,6 +9,6 @@ The **Physics Repulsion Field** is an item in BEE2.4 created by Felix Griffin an
 
 ## Gallery
 
-![prf-icon](https://github.com/BEEmod/BEE2-items/blob/dev/packages/tdb_csfi/resources/BEE2/items/clean/tdb/csfi.png)
+![prf-icon](https://github.com/BEEmod/BEE2-items/blob/dev/packages/phys_shield/resources/BEE2/items/clean/BEE2/phys_shield.png)
 
 Physics Repulsion Field palette icon.
