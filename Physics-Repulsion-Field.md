@@ -1,3 +1,5 @@
+**Coming soon!** *This article is about an upcoming feature. However, it is available on the `dev` branch.*
+
 The **Physics Repulsion Field** is an item in BEE2.4 created by Felix Griffin and added by TheDarkBomber. It is a green field which blocks physics objects (like cubes), but nothing else.
 
 ## Properties
