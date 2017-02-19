@@ -2,7 +2,7 @@
 
 **Second-Party!** _This article is about a second party feature. It will be integrated into BEE2.4, but is being developed separately._
 
-# Items
+## Items
 
 Items that have been confirmed are:
 
@@ -12,7 +12,6 @@ Items that have been confirmed are:
 * Freighted Storage Cube (Heavy Cube)
 * Photon Induction Release Cube (Light Cube)
 * Quantum Entanglement Signal Release Cube (Activation Cube)
-* Melodic Emission Cube (Music Cube)
 * Cylindrical Cube Detection Electrical Release Device (Cube Catcher)
 * Electromagnetic Cube Resistance Device (Push Magnet)
 * Electromagnetic Cube Attraction Device (Pull Magnet)
@@ -24,23 +23,47 @@ Items that have been confirmed are:
 * Cube Emancipation Device (Fizzler Beam)
 * Photon Emission Device (Light)
 * Water
+* Blue Portals Signage
 
-# Styles
+## Styles
 
-There is only 1 style, which will be BPDC style.
+Styles that have been confirmed are:
 
-# Packages
+* Blue Portals Development Center Style (BPDC)
 
-List of packages:
+## Music
 
-* BP Cubes (`bpCubes`)
-* Cube Catcher (`bpCatcher`)
-* Magnets (`bpMagnets`)
-* Light (`bpLight`)
-* Red Flow (`bpFlow`)
-* Fan (`bpFan`)
-* Mirror (`bpMirror`)
-* Fizzler Beam (`bpFizz`)
-* Music (`bpMusic`)
-* BP Styles (`bpStyles`)
-* Water (`bpWater`)
+* Anti Zlocked
+* Chambre One
+* Deep Fix
+* Distant Cry
+* Drifting
+* Empty Chasms
+* Grinding Gears
+* Hello Sucker
+* Hollow Spaces
+* Materializing Cats in Space (Materializing)
+* Metal Bliss
+* Portal Dust
+* Quarter-Mile
+* Simply Think
+* System Error
+* Tea Party
+* The Overseer
+* Where the Nightingale Sings (Nightingale)
+
+
+## Packages
+
+* BPDC Style (`BP_DEV_CENTER`)
+* BP Music (`BP_MUSIC`)
+* BP Cubes (`BP_SPECIALTY_CUBES`)
+* Cube Catcher (`BP_CUBE_CATCHER`)
+* BP Magnets (`BP_MAGNETS`)
+* Light (`BP_LIGHT`)
+* Red Flow (`BP_FLOW`)
+* Fan (`BP_FAN`)
+* Mirror (`BP_MIRROR`)
+* Fizzler Beam (`BP_FIZZ_BEAM`)
+* Water (`BP_WATER`)
+* BP Signage (`BP_SIGNAGE`)
