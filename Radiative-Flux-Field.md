@@ -1,3 +1,5 @@
+**Coming soon!** *This article is about an upcoming feature. However, it is available on the `dev` branch.*
+
 The **Radiative Flux Field**, also known as the **Pellet Sensor Field** or **Radiative Flux Rectangle**, is an item in BEE2.4 created by Mevious, and added by TeamSpen210. It is a custom fizzler which detects High Energy Pellets passing through it, and activates outputs. The [[Fizzler Output Relay]] is needed to connect outputs. The field can be either timed or toggle, based on the setting in the relay.
 
 ## Properties
