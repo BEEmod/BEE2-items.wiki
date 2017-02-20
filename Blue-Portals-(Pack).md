@@ -2,6 +2,11 @@
 
 **Second-Party!** _This article is about a second party feature. It will be integrated into BEE2.4, but is being developed separately._
 
+The Blue Portals Pack includes:
+* Most of the items from the mod!
+* A new style based on the Blue Portals Development Center.
+* The complete soundtrack.
+* Custom elements based on easter eggs from the mod and the cut sequel.
 ## Items
 
 Items that have been confirmed are:
