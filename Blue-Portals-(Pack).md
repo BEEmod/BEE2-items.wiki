@@ -7,6 +7,7 @@ The Blue Portals Pack includes:
 * A new style based on the Blue Portals Development Center.
 * The complete soundtrack.
 * Custom elements based on easter eggs from the mod and the cut sequel.
+
 ## Items
 
 Items that have been confirmed are:
