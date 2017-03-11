@@ -166,14 +166,14 @@ These properties are useable in any item class. They generally only have an effe
     
 	|  Property Name | Editor Text | Fixup |
 	| --------------------- | -------------- | ------- |
-	| `StartActive` | "Start Active" | `$start_active` |
-	| `StartDeployed` | "Start Deployed" | `$start_deployed` |
-	| `StartEnabled` | "Start Enabled" | `$start_enabled` |
-	| `StartLocked` | "Start Locked" | `$start_locked` |
-	| `StartOpen` | "Start Open" | `$start_open` |
-	| `StartReversed` | "Start Reversed" | `$start_reversed` |
-	| `AutoDrop` | "Enable Cube Auto-Drop On Spawn" | `$disable_autodrop` |
-	| `AutoRespawn` | "Enable Cube Auto-Respawn" | `$disable_autorespawn` |
+	| `StartActive` | "Start active" | `$start_active` |
+	| `StartDeployed` | "Start deployed" | `$start_deployed` |
+	| `StartEnabled` | "Start enabled" | `$start_enabled` |
+	| `StartLocked` | "Start locked" | `$start_locked` |
+	| `StartOpen` | "Start open" | `$start_open` |
+	| `StartReversed` | "Start reversed" | `$start_reversed` |
+	| `AutoDrop` | "Auto-drop first cube" | `$disable_autodrop` |
+	| `AutoRespawn` | "Auto-respawn cube" | `$disable_autorespawn` |
 
     *Note:* `AutoDrop` and `AutoRespawn` will not be inverted on non-cube items, despite the $fixup name. On droppers, they behave correctly.
 
