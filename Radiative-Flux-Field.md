@@ -6,7 +6,7 @@ The **Radiative Flux Field**, also known as the **Pellet Sensor Field** or **Rad
 
 - **Hazard Type** - This doesn't do anything, the option is needed on fizzler items to prevent random crashes.
 
-The [[Fizzler Output Relay]] also has a timer property and connection property, which affect this item if they are placed in the same position.
+The Fizzler Output Relay also has a timer property and connection property, which affect this item if they are placed in the same position.
 
 ## Gallery
 
