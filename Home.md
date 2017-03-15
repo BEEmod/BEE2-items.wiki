@@ -55,6 +55,7 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 - [[Auto Portals]]
 - [Crusher](https://github.com/BEEmod/BEE2-items/wiki/Crusher (Mashy Spike Plate))
 - [[Unstationary Scaffold]]
+- [[Cube Coloriser]]
 
 ## [[Styles]]
 
