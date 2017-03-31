@@ -1,4 +1,4 @@
-Cube cleaner is an item in bee2.4 created by teamspen210 it is a small hole in the wall cubes can be placed it to clean them if they are painted.
+Cube cleaner is an item in bee2.4 created by TeamSpen210 it is a small hole in the wall cubes can be placed in to clean them if they are painted.
 
 ## Upcoming features for the cube cleaner.
 
