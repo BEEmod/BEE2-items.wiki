@@ -17,6 +17,4 @@ Large Faith Plates can be placed on any surface. When placed, the player will al
 
 Large Faith Plate pallette icon
 
-## Known Bugs
-
-[545](https://github.com/TeamSpen210/BEE2-items/issues/545) [Bug] Large faithplates have different model when on and off.
+All bugs have been fixed. So far
