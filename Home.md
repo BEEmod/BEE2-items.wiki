@@ -46,6 +46,14 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 - [[Retractable Pedestal Button]]
 - [[Protruding Pedestal Button]]
 
+### Panels
+*The planks of tomorrow!*
+
+- [[Large Glass Panel]]
+- [[Drawbridge]]
+- [[Crusher]]
+- [[Half Panel]]
+
 ### Other
 
 - [[Vactubes]]
@@ -53,7 +61,6 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 - [[Large Faith Plate]]
 - [[Portal Gun Pedestal]]
 - [[Auto Portals]]
-- [Crusher](https://github.com/BEEmod/BEE2-items/wiki/Crusher (Mashy Spike Plate))
 - [[Unstationary Scaffold]]
 - [[Cube Coloriser]]
 
