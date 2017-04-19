@@ -1,1 +1,1 @@
-To do: Make as many definitions as possible from the block formats / configuration lines, etc. This will contribute A LOT to the knowledge for the community creation of these files!
+To do: Make as many definitions as possible from the block formats / configuration lines, etc. This will contribute A LOT to the community knowledge for the creation of these intincate files used to make addons work in some desired way!
