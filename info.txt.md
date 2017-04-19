@@ -1,1 +1,1 @@
-To do: Describe the definitions / conditions / config lines, inside this text file.
+**To do:** Describe the definitions / conditions / config lines, inside this text file. This helps a lot for the community to understand how to perform it for self-creation of addon´s packages.
