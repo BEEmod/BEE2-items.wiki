@@ -13,9 +13,8 @@
 
 - Door Cameras
 - Use P1 Portal Gun
-- Use Worldportal Light Strips
 
-Description in BEE2
+## Official Description
 
 *Portal 1 style test chamber.
 There's an orange glow coming from behind panels.
