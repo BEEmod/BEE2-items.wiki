@@ -10,7 +10,6 @@
 ## Stylevars
 
 - Goo Debris
-- Show Triggers In-Game
 
 ## Description in BEE2 Program
 
