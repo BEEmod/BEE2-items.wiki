@@ -9,7 +9,7 @@ An alternate version of Clean style using the original PeTI surface textures. Be
 - Music: Random PeTI
 - Voice: Clean GLaDOS (None on Original Clean)
 - Skybox: Clean
-- Elevator Video: Aperture Logo
+- Elevator Video: Aperture Logo (Random on Original Clean)
 
 ## Stylevars
 
