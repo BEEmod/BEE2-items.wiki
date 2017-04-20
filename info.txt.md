@@ -1,4 +1,4 @@
-**To do:** Describe the definitions / conditions / config lines, inside this text file. This helps a lot to the community to understand how to perform a self-creation of addon´s package.
+**To do:** Describe the definitions / conditions / blocks, inside this text file. This helps a lot to the community to understand how to perform a self-creation of addon´s package.
 
 ________________________________________________________________________________________
 
