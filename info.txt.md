@@ -1,21 +1,21 @@
-**To do:** Describe the definitions / conditions / blocks, inside this text file. This helps a lot to the community to understand how to perform a self-creation of addon´s package.
+**To do:** Describe the definitions/conditions/blocks inside this text file. This greatly helps to the community to understand how to perform the self-creation of an addon´s package.
 
 ________________________________________________________________________________________
 
-The concept from below is taken from the Half Grate item as an easy way to descrive how info.txt files works...
+The concept below is taken from the Half Grate item as an easy way to describe how info.txt files work.
 
 `"ID" "LAUTARO_HALF_GRATE"` // **This ID can be anything, since it doesn´t affect the package´s function at all.**      
 
-`"Name"  "Half Grate"` // **If the item´s folder doesn´t have a property.txt file with a containing Description / Name of the item, the Beemod palette will be taking the one from the info.txt file. But if properties.txt exist and contains Name / Description, it will overwritte the one from info.txt.**     
+`"Name"  "Half Grate"` // **If an item´s folder doesn´t have a property.txt file containing a description or a name, the Beemod palette will take the data from the info.txt file. But if properties.txt exists and contains Name / Description, it will override the data from info.txt.**     
 
-`"Desc"  "Useful to walk a half block out"` // **The same from adove goes also for this patch.**     	
+`"Desc"  "Useful to walk a half block out"` // **The same from above also goes for this patch.**     	
 ````
 "Item"
 {
-"ID" "ITEM_LAUTARO_HALF_GRATE"` // This ID needs to be the same from the editoritem´s file, located in the item´s folder.
+"ID" "ITEM_LAUTARO_HALF_GRATE"` // This ID needs to be the same from the editoritem file, located in the item´s folder.
 
-"All_conf" "half_grate"  // This patch is for a config file that will take effect in all the styled versions of the Item.    
-"Version"  // I do not have idea what this patch is for, please fill this with the actual function...
+"All_conf" "half_grate"  // This patch is for a config file that will take effect in all of the styled versions of the Item.    
+"Version"  // _This patch's function is unknown. If you know, please help the BEEMod community and add information!_
 {
 "Styles"  // This patch meets the funtion of detecting the whole string of styled items from below.
 {
