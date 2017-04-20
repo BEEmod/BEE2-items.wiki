@@ -26,6 +26,6 @@ The concept from below is taken from the Half Grate item as an easy way to descr
 "BEE2_PORTAL_1" "half_grate_p1" //           ""       ""
 "BEE2_BTS" "half_grate_bts"  //              ""       ""     
 } 
-}    <---- These three closing brackets are required to tell beemod to split between other things such as new items additions.
+}    <---- These three closing brackets are required to split between other things such as new items additions on this file.
 }
 ````
