@@ -5,78 +5,78 @@
 This is a list of all condition flags and results in the current release.
 
 # MetaConditions
-## `"find_panel_locs"` (-1000):
+#### `"find_panel_locs"` (-1000):
 
 >Find the locations of panels, used for FaithBullseye.
 
-## `"find_indicator_panels"` (-1000):
+#### `"find_indicator_panels"` (-1000):
 
 >We need to locate indicator panels, so they aren't overwritten.
 
-## `"add_fizz_borders"` (-250):
+#### `"add_fizz_borders"` (-250):
 
 >Generate overlays at the top and bottom of fizzlers.
 >This is used in 50s and BTS styles.
 
-## `"fix_fizz_models"` (-200):
+#### `"fix_fizz_models"` (-200):
 
 >Fix some bugs with fizzler model instances.
 >This removes extra numbers from model instances, which prevents
 >inputs from being read correctly.
 >It also rotates fizzler models so they are both facing the same way.
 
-## `"fizzler_out_relay"` (-200):
+#### `"fizzler_out_relay"` (-200):
 
 >Link fizzlers with a relay item so they can be given outputs.
 
-## `"res_find_potential_tag_fizzlers"` (-110):
+#### `"res_find_potential_tag_fizzlers"` (-110):
 
 >We need to know which items are 'real' fizzlers.
 >This is used for Aperture Tag paint fizzlers.
 
-## `"static_pan"` (-100):
+#### `"static_pan"` (-100):
 
 >Switches glass angled panels to static instances, if needed.
 
-## `"set_barrier_frame_type"` (-50):
+#### `"set_barrier_frame_type"` (-50):
 
 >Set a $type instvar on glass frame.
 >This allows using different instances on glass and grating.
 
-## `"mon_remove_bullseyes"` (-5):
+#### `"mon_remove_bullseyes"` (-5):
 
 >Remove bullsyes used for cameras.
 
-## `"fix_catapult_targets"` (0):
+#### `"fix_catapult_targets"` (0):
 
 >Set faith plate targets to transmit to clients.
 >This fixes some console spam in coop, and might improve trajectories
 >for faith plates.
 
-## `"set_elev_videos"` (50):
+#### `"set_elev_videos"` (50):
 
 >Add the scripts and options for customisable elevator videos to the map.
 
-## `"add_voice"` (100):
+#### `"add_voice"` (100):
 
 >Add voice lines to the map.
 
-## `"add_fog_ents"` (100):
+#### `"add_fog_ents"` (100):
 
 >Add the tonemap and fog controllers, based on the skybox.
 
-## `"mon_camera_link"` (150):
+#### `"mon_camera_link"` (150):
 
 >Link cameras to monitors.
 
-## `"anti_fizz_bump"` (200):
+#### `"anti_fizz_bump"` (200):
 
 >Create portal_bumpers and noportal_volumes surrounding fizzlers.
 >This makes it more difficult to portal-bump through an active fizzler.
 >It is only applied to trigger_portal_cleansers with the Client flag
 >checked.
 
-## `"ap_tag_modifications"` (200):
+#### `"ap_tag_modifications"` (200):
 
 >Perform modifications for Aperture Tag.
 >* All fizzlers will be combined with a trigger_paint_cleanser
@@ -85,11 +85,11 @@ This is a list of all condition flags and results in the current release.
 >* Override the transition ent instance to have the Gel Gun
 >* Create subdirectories with the user's steam ID
 
-## `"set_player_model"` (400):
+#### `"set_player_model"` (400):
 
 >Set the player model in SinglePlayer.
 
-## `"set_player_portalgun"` (500):
+#### `"set_player_portalgun"` (500):
 
 >Controls which portalgun the player will be given.
 >This does not apply to coop. It checks the 'blueportal' and
@@ -104,11 +104,11 @@ This is a list of all condition flags and results in the current release.
 >- The two relays '@player_has_blue' and '@player_has_oran' will be
 >  triggered OnMapSpawn if the player has those portals.
 
-## `"add_screenshot_logic"` (750):
+#### `"add_screenshot_logic"` (750):
 
 >If the screenshot type is 'auto', add in the needed ents.
 
-## `"remove_blank_inst"` (1000):
+#### `"remove_blank_inst"` (1000):
 
 >Remove instances with a blank file keyvalue.
 >This allows conditions to strip the instances when requested.
@@ -116,11 +116,11 @@ This is a list of all condition flags and results in the current release.
 <!------->
 # Flags
 <!------->
-## `AND`:
+#### `AND`:
 
 >The AND group evaluates True if all sub-flags are True.
 
-## `BlockType`:
+#### `BlockType`:
 
 >Determine the type of a grid position.
 >If the value is single value, that should be the type.
@@ -143,13 +143,13 @@ This is a list of all condition flags and results in the current release.
 >  * GOO_MID
 >  * GOO_BOTTOM (floor)
 
-## `ColoredCube`:
+#### `ColoredCube`:
 
 >Allows coloring a cube or dropper.
 >If this block contains a coloriser, this sets $cube_color to the correct
 >color. The flag value is True if the cube is coloured.
 
-## `Game`:
+#### `Game`:
 
 >Checks which game is being modded.
 >Accepts the following aliases instead of a Steam ID:
@@ -163,82 +163,82 @@ This is a list of all condition flags and results in the current release.
 > - DEST_AP
 > - Destroyed Aperture
 
-## `HasCavePortrait`:
+#### `HasCavePortrait`:
 
 >Checks to see if the Cave Portrait option is set for the given
 >skin pack.
 
-## `ItemConfig`:
+#### `ItemConfig`:
 
 >Check if an item config panel value matches another value.
 >ID is the ID of the group. Name is the name of the widget.
 >If UseTimer is true, it uses $timer_delay to choose the value to use.
 >Value is the value to compare to.
 
-## `LockingIO`:
+#### `LockingIO`:
 
 >Executed on the input item, and evaluates to True if successful.
 >The parameter is an `instance:name;Input` value, which resets the item.
 >This must be executed after the `MarkLocking` results have run.
 
-## `NAND`:
+#### `NAND`:
 
 >The NAND group evaluates True if all sub-flags are False.
 
-## `NOR`:
+#### `NOR`:
 
 >The NOR group evaluates True if any sub-flags are False.
 
-## `NOT`:
+#### `NOT`:
 
 >The NOT group inverts the value of it's one sub-flag.
 
-## `OR`:
+#### `OR`:
 
 >The OR group evaluates True if any sub-flags are True.
 
-## `PosIsGoo`:
+#### `PosIsGoo`:
 
 >Check to see if a given location is submerged in goo.
 >0 0 0 is the origin of the instance, values are in 128 increments.
 
-## `debug`:
+#### `debug`:
 
 >Displays text when executed, for debugging conditions.
 >If the text ends with an '=', the instance will also be displayed.
 >As a flag, this always evaluates as true.
 
-## `has`:
+#### `has`:
 
 >Checks if the given Voice Attribute is present.
 >Use the NOT flag to invert if needed.
 
-## `hasExitSignage`:
+#### `hasExitSignage`:
 
 >Check to see if either exit sign is present.
 
-## `hasInst`:
+#### `hasInst`:
 
 >Checks if the given instance is present anywhere in the map.
 
-## `has_char`:
+#### `has_char`:
 
 >Checks to see if the given charcter is present in the voice pack.
 >"<NONE>" means no voice pack is chosen.
 >This is case-insensitive, and allows partial matches - 'Cave' matches
 >a voice pack with 'Cave Johnson'.
 
-## `has_music`:
+#### `has_music`:
 
 >Checks the selected music ID.
 >Use "<NONE>" for no music.
 
-## `ifMode`:
+#### `ifMode`:
 
 > **Aliases:** `iscoop`, `gamemode`
 >Checks if the game mode is "SP" or "COOP".
 
-## `ifPreview`:
+#### `ifPreview`:
 
 > **Aliases:** `preview`
 >Checks if the preview mode status equals the given value.
@@ -247,12 +247,12 @@ This is a list of all condition flags and results in the current release.
 >they start in the elevator.
 >Preview mode is always False when publishing.
 
-## `instFlag`:
+#### `instFlag`:
 
 > **Aliases:** `InstPart`
 >Evaluates True if the instance contains the given portion.
 
-## `instVar`:
+#### `instVar`:
 
 >Checks if the $replace value matches the given value.
 >The flag value follows the form "$start_enabled == 1", with or without
@@ -260,11 +260,11 @@ This is a list of all condition flags and results in the current release.
 >The operator can be any of '=', '==', '<', '>', '<=', '>=', '!='.
 >If ommitted, the operation is assumed to be ==.
 
-## `instance`:
+#### `instance`:
 
 >Evaluates True if the instance matches the given file.
 
-## `posIsSolid`:
+#### `posIsSolid`:
 
 >Checks to see if a wall is present at the given location.
 >- Pos is the position of the brush, where `0 0 0` is the floor-position
@@ -283,11 +283,11 @@ This is a list of all condition flags and results in the current release.
 >  Only do this to EmbedFace brushes, since it will remove the other
 >  sides as well.
 
-## `random`:
+#### `random`:
 
 >Randomly is either true or false.
 
-## `rotation`:
+#### `rotation`:
 
 > **Aliases:** `angle`, `angles`, `orient`, `orientation`, `dir`, `direction`
 >Check that a instance is pointed in a direction.
@@ -300,7 +300,7 @@ This is a list of all condition flags and results in the current release.
 >- Allow_inverse: If true, this also returns True if the instance is
 >    pointed the opposite direction .
 
-## `styleVar`:
+#### `styleVar`:
 
 >Checks if the given Style Var is true.
 >Use the NOT flag to invert if needed.
@@ -308,13 +308,13 @@ This is a list of all condition flags and results in the current release.
 <!------->
 # Results
 <!------->
-## `ATLAS_SpawnPoint`:
+#### `ATLAS_SpawnPoint`:
 
 >Create the spawn point for ATLAS, in Aperture Tag.
 >This creates an instance with the desired orientation.
 >The two parameters 'origin' and 'angles' must be set.
 
-## `AddBrush`:
+#### `AddBrush`:
 
 >Spawn in a brush at the indicated points.
 >- point1 and point2 are locations local to the instance, with '0 0 0'
@@ -325,7 +325,7 @@ This is a list of all condition flags and results in the current release.
 >The sides will be textured with 1x1, 2x2 or 4x4 wall, ceiling and floor
 >textures as needed.
 
-## `AddOutput`:
+#### `AddOutput`:
 
 >Add an output from an instance to a global or local name.
 >Values:
@@ -338,7 +338,7 @@ This is a list of all condition flags and results in the current release.
 >- only_once: True to make the input last only once (overrides times)
 >- times: The number of times to trigger the input
 
-## `AlterTexture`:
+#### `AlterTexture`:
 
 > **Aliases:** `AlterTex`, `AlterFace`
 >Set the brush face at a location to a particular texture.
@@ -368,7 +368,7 @@ This is a list of all condition flags and results in the current release.
 >will be rotated by the instance angles, and then the face with the same
 >orientation will be applied to the face (with the rotation and texture).
 
-## `BreakableGlass`:
+#### `BreakableGlass`:
 
 >Adds breakable glass to the map.
 >Paramters:
@@ -378,15 +378,15 @@ This is a list of all condition flags and results in the current release.
 >      appear.)
 >    * material: Name of the func_breakable_surf material.
 
-## `Camera`:
+#### `Camera`:
 
 >Result for the camera component.
 
-## `CheckpointTrigger`:
+#### `CheckpointTrigger`:
 
 >Generate a trigger underneath coop checkpoint items
 
-## `ConveyorBelt`:
+#### `ConveyorBelt`:
 
 >Create a conveyor belt.
 >Options:
@@ -402,13 +402,13 @@ This is a list of all condition flags and results in the current release.
 >    RailTemplate: A template for the railings. This is made into a non-solid
 >      func_brush, combining all sections.
 
-## `CustVactube`:
+#### `CustVactube`:
 
 >Speciallised result to generate vactubes from markers.
 >Only runs once, and then quits the condition list.
 >Instances:
 
-## `CutOutTile`:
+#### `CutOutTile`:
 
 >Generate random quarter tiles, like in Destroyed or Retro maps.
 >- "MarkerItem" is the instance to look for.
@@ -424,15 +424,15 @@ This is a list of all condition flags and results in the current release.
 >- "Floor4x4Black", "Ceil2x2White" and other combinations can be used to
 >   override the textures used.
 
-## `FaithBullseye`:
+#### `FaithBullseye`:
 
 >Replace the bullseye instances with textures instead.
 
-## `FunnelLight`:
+#### `FunnelLight`:
 
 >Place a light for Funnel items.
 
-## `GenRotatingEnt`:
+#### `GenRotatingEnt`:
 
 >Generate a `func_rotating`, `func_door_rotating` or any similar entity.
 >This uses the orientation of the instance to detemine the correct
@@ -456,7 +456,7 @@ This is a list of all condition flags and results in the current release.
 > * `func_rot_button`
 > * `func_platrot`
 
-## `GetItemConfig`:
+#### `GetItemConfig`:
 
 >Load a config from the item config panel onto a fixup.
 >ID is the ID of the group. Name is the name of the widget, and resultVar
@@ -464,7 +464,7 @@ This is a list of all condition flags and results in the current release.
 >choose the value to use. Default is the default value, if the config
 >isn't found.
 
-## `GlobalInput`:
+#### `GlobalInput`:
 
 >Trigger an input either on map spawn, or when a relay is triggered.
 >Arguments:
@@ -477,7 +477,7 @@ This is a list of all condition flags and results in the current release.
 >        if Name is not set.
 >    - "Param": The parameter for the output.
 
-## `GooDebris`:
+#### `GooDebris`:
 
 >Add random instances to goo squares.
 >Options:
@@ -490,29 +490,29 @@ This is a list of all condition flags and results in the current release.
 >    - chance: The percentage chance a square will have a debris item
 >    - offset: A random xy offset applied to the instances.
 
-## `HollowBrush`:
+#### `HollowBrush`:
 
 >Hollow out the attached brush, as if EmbeddedVoxel was set.
 >This just removes the surface if it's already an embeddedVoxel. This allows
 >multiple items to embed thinly in the same block without affecting each
 >other.
 
-## `LinkedCubeDropper`:
+#### `LinkedCubeDropper`:
 
 >Link a cube and dropper together, to preplace the cube at a location.
 
-## `MarkLocking`:
+#### `MarkLocking`:
 
 >Marks an output item for locked connections.
 >The parameter is an `instance:name;Output` value, which is fired when the
 >item resets. This must be executed before `LockingIO`.
 >This only applies if `$connectioncount` is 1.
 
-## `Monitor`:
+#### `Monitor`:
 
 >Result for the monitor component.
 
-## `OffsetInst`:
+#### `OffsetInst`:
 
 > **Aliases:** `offsetinstance`
 >Translate the instance locally by the given amount.
@@ -520,7 +520,7 @@ This is a list of all condition flags and results in the current release.
 >used to offset it based on the starting position, bottom or top position
 >of a piston platform.
 
-## `OppositeWallDist`:
+#### `OppositeWallDist`:
 
 >Calculate the distance between this item and the opposing wall.
 >The value is stored in the $var specified by the property value.
@@ -530,33 +530,33 @@ This is a list of all condition flags and results in the current release.
 >`GooAdjust` means additionally if the space is goo, the distance will
 >be modified so that it specifies the surface of the goo.
 
-## `Pack`:
+#### `Pack`:
 
 >Add the files in the given packlist to the map.
 
-## `PackFile`:
+#### `PackFile`:
 
 >Adda single file to the map.
 
-## `PackRename`:
+#### `PackRename`:
 
 >Add a file to the packlist, saved under a new name.
 
-## `PreCacheModel`:
+#### `PreCacheModel`:
 
 >Precache the given model for switching.
 >This places it as a prop_dynamic_override.
 
-## `Python`:
+#### `Python`:
 
 > **Aliases:** `Operation`
 >Apply a function to a fixup.
 
-## `QuoteEvent`:
+#### `QuoteEvent`:
 
 >Enable a quote event. The given file is the default instance.
 
-## `RandomNum`:
+#### `RandomNum`:
 
 >Generate a random number and save in a fixup value.
 >If 'decimal' is true, the value will contain decimals. 'max' and 'min' are
@@ -564,14 +564,14 @@ This is a list of all condition flags and results in the current release.
 >If 'seed' is set, it will be used to keep the value constant across
 >map recompiles. This should be unique.
 
-## `RandomVec`:
+#### `RandomVec`:
 
 >A modification to RandomNum which generates a random vector instead.
 >'decimal', 'seed' and 'ResultVar' work like RandomNum. min/max x/y/z
 >are for each section. If the min and max are equal that number will be used
 >instead.
 
-## `ResizeableTrigger`:
+#### `ResizeableTrigger`:
 
 >Replace two markers with a trigger brush.
 >This is run once to affect all of an item.
@@ -599,31 +599,31 @@ This is a list of all condition flags and results in the current release.
 >'localkeys': The same as above, except values will be changed to use
 >    instance-local names.
 
-## `ScriptVar`:
+#### `ScriptVar`:
 
 >Set a variable on a script, via a logic_auto.
 >Name is the local name for the script entity.
 >Var is the variable name.
 >Value is the value to set.
 
-## `SetAreaTex`:
+#### `SetAreaTex`:
 
 >Force an area to use certain textures.
 >This only works in styles using the clumping texture algorithm.
 
-## `SetBlock`:
+#### `SetBlock`:
 
 >Set a block to the given value.
 >This should be used only if you know what is in the position.
 >The offset is in block increments, with 0 0 0 equal to the mounting surface.
 
-## `TagFizzler`:
+#### `TagFizzler`:
 
 >Add an Aperture Tag Paint Gun activation fizzler.
 >These fizzlers are created via signs, and work very specially.
 >MUST be priority -100 so it runs before fizzlers!
 
-## `TemplateBrush`:
+#### `TemplateBrush`:
 
 >Import a template VMF file, retexturing it to match orientatation.
 >It will be placed overlapping the given instance.
@@ -669,7 +669,7 @@ This is a list of all condition flags and results in the current release.
 >- visgroup_force_var: If set and True, visgroup is ignored and all groups
 >        are added.
 
-## `TemplateOverlay`:
+#### `TemplateOverlay`:
 
 >Use a template to insert one or more overlays on a surface.
 >Options:
@@ -679,12 +679,12 @@ This is a list of all condition flags and results in the current release.
 >    - Normal: The direction of the brush face.
 >    - Offset: An offset to move the overlays by.
 
-## `UnstScaffold`:
+#### `UnstScaffold`:
 
 >The condition to generate Unstationary Scaffolds.
 >This is executed once to modify all instances.
 
-## `WaterSplash`:
+#### `WaterSplash`:
 
 >Creates splashes when something goes in and out of water.
 >Arguments:
@@ -699,23 +699,23 @@ This is a list of all condition flags and results in the current release.
 >    - fast_check: Check faster for movement. Needed for items which
 >      move quickly.
 
-## `_CubeColoriser`:
+#### `_CubeColoriser`:
 
 >Allows recoloring cubes placed at a position.
 
-## `_MarkLinkedCube`:
+#### `_MarkLinkedCube`:
 
 >Marks a cube to link it to a dropper.
 >This assumes some things about the item.
 
-## `addCavePortrait`:
+#### `addCavePortrait`:
 
 >A variant of AddOverlay for adding Cave Portraits.
 >If the set quote pack is not Cave Johnson, this does nothing.
 >Otherwise, this overlays an instance, setting the $skin variable
 >appropriately. Config values match that of addOverlay.
 
-## `addGlobal`:
+#### `addGlobal`:
 
 >Add one instance in a location.
 >Options:
@@ -729,7 +729,7 @@ This is a list of all condition flags and results in the current release.
 >    Fixup_style: The Fixup style for the instance. '0' (default) is
 >        Prefix, '1' is Suffix, and '2' is None.
 
-## `addOverlay`:
+#### `addOverlay`:
 
 > **Aliases:** `overlayinst`
 >Add another instance on top of this one.
@@ -753,7 +753,7 @@ This is a list of all condition flags and results in the current release.
 >        If the value starts with $, the variable will be copied over.
 >        If this is present, copy_fixup will be disabled.
 
-## `changeInputs`:
+#### `changeInputs`:
 
 >Switch the inputs for an instance.
 >Each child is an input to replace. The name is the original input, matching
@@ -763,28 +763,28 @@ This is a list of all condition flags and results in the current release.
 >Use empty quotes instead of a block to indicate it should be deleted.
 >This replaces all outputs which target this instance name.
 
-## `changeOutputs`:
+#### `changeOutputs`:
 
 >Switch the outputs on an instance.
 >Each child is a original -> replace value. These match the values
 >in editoritems.txt. Use a blank value to indicate it should be deleted.
 
-## `clearOutputs`:
+#### `clearOutputs`:
 
 > **Aliases:** `clearOutput`
 >Remove the outputs from an instance.
 
-## `condition`:
+#### `condition`:
 
 >Check a different condition if the outer block is true.
 
-## `createEntity`:
+#### `createEntity`:
 
 >Create an entity.
 >'keys' and 'localkeys' defines the new keyvalues used.
 >'Origin' will be used to offset the given amount from the current location.
 
-## `custAntline`:
+#### `custAntline`:
 
 >Customise the output antline texture, toggle instances.
 >This allows adding extra outputs between the instance and the toggle.
@@ -798,7 +798,7 @@ This is a list of all condition flags and results in the current release.
 >    addOut: A set of additional ouputs to add, pointing at the
 >      toggle instance
 
-## `custFizzler`:
+#### `custFizzler`:
 
 > **Aliases:** `custFizz`, `customFizzler`, `customFizz`
 >Customises the various components of a custom fizzler item.
@@ -836,30 +836,30 @@ This is a list of all condition flags and results in the current release.
 >        * Width is the pixel width of the laser texture, used to
 >          scale it correctly.
 
-## `custOutput`:
+#### `custOutput`:
 
 >Add an additional output to the instance with any values.
 >Always points to the targeted item.
 >If DecConCount is 1, connections
 
-## `debug`:
+#### `debug`:
 
 >Displays text when executed, for debugging conditions.
 >If the text ends with an '=', the instance will also be displayed.
 >As a flag, this always evaluates as true.
 
-## `dummy`:
+#### `dummy`:
 
 > **Aliases:** `nop`, `do_nothing`
 >Dummy result that doesn't do anything.
 
-## `endCondition`:
+#### `endCondition`:
 
 > **Aliases:** `nextCondition`
 >Skip to the next condition.
 >The value will be ignored.
 
-## `faithMods`:
+#### `faithMods`:
 
 >Modify the trigger_catrapult that is created for ItemFaithPlate items.
 >Values:
@@ -874,7 +874,7 @@ This is a list of all condition flags and results in the current release.
 >    - trig_temp: An ID for a template brush to add. This will be offset by
 >        the trigger's position (in the case of the 'helper' trigger).
 
-## `fizzlerModelPair`:
+#### `fizzlerModelPair`:
 
 >Modify the instance of a fizzler to link with its pair.
 >Each pair will be given a name along the lines of "fizz_name-model1334".
@@ -891,33 +891,33 @@ This is a list of all condition flags and results in the current release.
 >    - uniqueName: If true, all pairs get a unique name for themselves.
 >      if False, all instances use the base instance name.
 
-## `forceUpright`:
+#### `forceUpright`:
 
 >Position an instance to orient upwards while keeping the normal.
 >The result angle will have pitch and roll set to 0. Vertical
 >instances are unaffected.
 
-## `has`:
+#### `has`:
 
 >Sets a number of Voice Attributes.
 >Each child property will be set. The value is ignored, but must
 >be present for syntax reasons.
 
-## `instVar`:
+#### `instVar`:
 
 > **Aliases:** `instVarSuffix`
 >Append the value of an instance variable to the filename.
 >Pass either the variable name, or a set of value->suffix pairs for a
 >lookup.
 
-## `localTarget`:
+#### `localTarget`:
 
 >Generate a instvar with an instance-local name.
 >Useful with AddOutput commands, or other values which use
 >targetnames in the parameter.
 >The result takes the form "<prefix><instance name>[-<local>]<suffix>".
 
-## `makeCatwalk`:
+#### `makeCatwalk`:
 
 >Speciallised result to generate catwalks from markers.
 >Only runs once, and then quits the condition list.
@@ -936,17 +936,17 @@ This is a list of all condition flags and results in the current release.
 >    Support_Goo: A floor support, designed for goo pits.
 >    Single_Wall: A section connecting to an East wall.
 
-## `mapInstVar`:
+#### `mapInstVar`:
 
 >Set one instance var based on the value of another.
 >The first value is the in -> out var, and all following are values to map.
 
-## `nextInstance`:
+#### `nextInstance`:
 
 >Skip to the next instance.
 >The value will be ignored.
 
-## `random`:
+#### `random`:
 
 >Randomly choose one of the sub-results to execute.
 >The "chance" value defines the percentage chance for any result to be
@@ -954,22 +954,22 @@ This is a list of all condition flags and results in the current release.
 >results in a "group" property block to treat them as a single result to be
 >executed in order.
 
-## `randomShift`:
+#### `randomShift`:
 
 >Randomly shift a instance by the given amounts.
 >The positions are local to the instance.
 
-## `removeFixup`:
+#### `removeFixup`:
 
 > **Aliases:** `deleteFixup`, `removeInstVar`, `deleteInstVar`
 >Remove a fixup from the instance.
 
-## `rename`:
+#### `rename`:
 
 > **Aliases:** `changeInstance`
 >Set the file to a value.
 
-## `replaceInstance`:
+#### `replaceInstance`:
 
 >Replace an instance with another entity.
 >'keys' and 'localkeys' defines the new keyvalues used.
@@ -978,22 +978,22 @@ This is a list of all condition flags and results in the current release.
 >If 'keep_instance' is true, the instance entity will be kept instead of
 >removed.
 
-## `setAngles`:
+#### `setAngles`:
 
 >Set the orientation of an instance to a certain angle.
 
-## `setInstVar`:
+#### `setInstVar`:
 
 >Set an instance variable to the given value.
 >Values follow the format "$start_enabled 1", with or without the $.
 >"$out $in" will copy the value of $in into $out.
 
-## `setKey`:
+#### `setKey`:
 
 >Set a keyvalue to the given value.
 >The name and value should be separated by a space.
 
-## `staticPiston`:
+#### `staticPiston`:
 
 >Convert a regular piston into a static version.
 >This is done to save entities and improve lighting.
@@ -1005,17 +1005,17 @@ This is a list of all condition flags and results in the current release.
 >Alternatively, specify all instances via editoritems, by setting the value
 >to the item ID optionally followed by a :prefix.
 
-## `styleVar`:
+#### `styleVar`:
 
 >Set Style Vars.
 >The value should be set of "SetTrue" and "SetFalse" keyvalues.
 
-## `suffix`:
+#### `suffix`:
 
 > **Aliases:** `instSuffix`
 >Add the specified suffix to the filename.
 
-## `switch`:
+#### `switch`:
 
 >Run the same flag multiple times with different arguments.
 >'method' is the way the search is done - first, last, random, or all.
@@ -1025,12 +1025,12 @@ This is a list of all condition flags and results in the current release.
 >For 'random' mode, you can omit the flag to choose from all objects. In
 >this case the flag arguments are ignored.
 
-## `timedRelay`:
+#### `timedRelay`:
 
 >Generate a logic_relay with outputs delayed by a certain amount.
 >This allows triggering outputs based $timer_delay values.
 
-## `trackPlatform`:
+#### `trackPlatform`:
 
 >Logic specific to Track Platforms.
 >This allows switching the instances used depending on if the track
@@ -1050,7 +1050,7 @@ This is a list of all condition flags and results in the current release.
 >        bottom of vertical platforms.
 >    - plat_var: If set, save the orientation to the given $fixup variable
 
-## `variant`:
+#### `variant`:
 
 >This allows using a random instance from a weighted group.
 >A suffix will be added in the form "_var4".
