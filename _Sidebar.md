@@ -11,6 +11,7 @@
     * [[Mentioned Features]]
 * Development
     * [[editoritems.txt]]
+    * [[vbsp_config.cfg|vbsp_config.cfg-(Configuration-File)]]
     * [[Package Format]]
 * Third-Party Tools
     * [[WASP (Third-Party)]]
