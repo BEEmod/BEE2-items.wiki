@@ -101,7 +101,6 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 
 Things which still need to be done:
 - Add page for the **info.txt** file contained in a package (partially done).
-- Add page for the configuration file (**vbsp_config.cfg**) // It needs to be completed yet.
 - Add Packages page (done), individual package pages (partially done), and possibly a section here as well
 - Add pages for all items (partially done)
 - Add Music page and individual music pages
