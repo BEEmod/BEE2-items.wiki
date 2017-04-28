@@ -116,9 +116,197 @@ This is a list of all condition flags and results in the current release.
 <!------->
 # Flags
 <!------->
+### Ungrouped Conditions
+
+#### `debug`:
+
+>Displays text when executed, for debugging conditions.
+>If the text ends with an '=', the instance will also be displayed.
+>As a flag, this always evaluates as true.
+
+#### `ColoredCube`:
+
+>Allows coloring a cube or dropper.
+>If this block contains a coloriser, this sets $cube_color to the correct
+>color. The flag value is True if the cube is coloured.
+
+#### `LockingIO`:
+
+>Executed on the input item, and evaluates to True if successful.
+>The parameter is an `instance:name;Input` value, which resets the item.
+>This must be executed after the `MarkLocking` results have run.
+
+#### `random`:
+
+>Randomly is either true or false.
+
+
+---------
+
+### Global Properties
+
+#### `styleVar`:
+
+>Checks if the given Style Var is true.
+>Use the NOT flag to invert if needed.
+
+#### `has`:
+
+>Checks if the given Voice Attribute is present.
+>Use the NOT flag to invert if needed.
+
+#### `has_music`:
+
+>Checks the selected music ID.
+>Use "<NONE>" for no music.
+
+#### `Game`:
+
+>Checks which game is being modded.
+>Accepts the following aliases instead of a Steam ID:
+> - PORTAL2
+> - APTAG
+> - ALATAG
+> - TAG
+> - Aperture Tag
+> - TWTM,
+> - Thinking With Time Machine
+> - DEST_AP
+> - Destroyed Aperture
+
+#### `has_char`:
+
+>Checks to see if the given charcter is present in the voice pack.
+>"<NONE>" means no voice pack is chosen.
+>This is case-insensitive, and allows partial matches - 'Cave' matches
+>a voice pack with 'Cave Johnson'.
+
+#### `HasCavePortrait`:
+
+>Checks to see if the Cave Portrait option is set for the given
+>skin pack.
+
+#### `ifMode`:
+
+> **Aliases:** `iscoop`, `gamemode`  
+
+>Checks if the game mode is "SP" or "COOP".
+
+#### `ifPreview`:
+
+> **Aliases:** `preview`  
+
+>Checks if the preview mode status equals the given value.
+>If preview mode is enabled, the player will start before the entry
+>door, and restart the map after reaching the exit door. If false,
+>they start in the elevator.
+>Preview mode is always False when publishing.
+
+#### `hasExitSignage`:
+
+>Check to see if either exit sign is present.
+
+#### `ItemConfig`:
+
+>Check if an item config panel value matches another value.
+>ID is the ID of the group. Name is the name of the widget.
+>If UseTimer is true, it uses $timer_delay to choose the value to use.
+>Value is the value to compare to.
+
+
+---------
+
+### Instances
+
+#### `instance`:
+
+>Evaluates True if the instance matches the given file.
+
+#### `instFlag`:
+
+> **Aliases:** `InstPart`  
+
+>Evaluates True if the instance contains the given portion.
+
+#### `hasInst`:
+
+>Checks if the given instance is present anywhere in the map.
+
+#### `instVar`:
+
+>Checks if the $replace value matches the given value.
+>The flag value follows the form "$start_enabled == 1", with or without
+>the $.
+>The operator can be any of '=', '==', '<', '>', '<=', '>=', '!='.
+>If ommitted, the operation is assumed to be ==.
+
+
+---------
+
+### Logic
+
 #### `AND`:
 
 >The AND group evaluates True if all sub-flags are True.
+
+#### `OR`:
+
+>The OR group evaluates True if any sub-flags are True.
+
+#### `NOT`:
+
+>The NOT group inverts the value of it's one sub-flag.
+
+#### `NOR`:
+
+>The NOR group evaluates True if any sub-flags are False.
+
+#### `NAND`:
+
+>The NAND group evaluates True if all sub-flags are False.
+
+
+---------
+
+### Positioning
+
+#### `rotation`:
+
+> **Aliases:** `angle`, `angles`, `orient`, `orientation`, `dir`, `direction`  
+
+>Check that a instance is pointed in a direction.
+>The value should be either just the angle to check, or a block of
+>options:
+>- Angle: A unit vector (XYZ value) pointing in a direction, or some
+>    keywords: +z, -y, N/S/E/W, up/down, floor/ceiling, or walls
+>- From_dir: The direction the unrotated instance is pointed in.
+>    This lets the flag check multiple directions
+>- Allow_inverse: If true, this also returns True if the instance is
+>    pointed the opposite direction .
+
+#### `posIsSolid`:
+
+>Checks to see if a wall is present at the given location.
+>- Pos is the position of the brush, where `0 0 0` is the floor-position
+>   of the brush.
+>- Dir is the normal the face is pointing. (0 0 -1) is 'up'.
+>- Type defines the type the brush must be:
+>  - "Any" requires either a black or white brush.
+>  - "None" means that no brush must be present.
+>  - "White" requires a portalable surface.
+>  - "Black" requires a non-portalable surface.
+>- SetVar defines an instvar which will be given a value of "black",
+>  "white" or "none" to allow the result to be reused.
+>- If gridPos is true, the position will be snapped so it aligns with
+>  the 128 brushes (Useful with fizzler/light strip items).
+>- RemoveBrush: If set to 1, the brush will be removed if found.
+>  Only do this to EmbedFace brushes, since it will remove the other
+>  sides as well.
+
+#### `PosIsGoo`:
+
+>Check to see if a given location is submerged in goo.
+>0 0 0 is the origin of the instance, values are in 128 increments.
 
 #### `BlockType`:
 
@@ -143,204 +331,198 @@ This is a list of all condition flags and results in the current release.
 >  * GOO_MID
 >  * GOO_BOTTOM (floor)
 
-#### `ColoredCube`:
-
->Allows coloring a cube or dropper.
->If this block contains a coloriser, this sets $cube_color to the correct
->color. The flag value is True if the cube is coloured.
-
-#### `Game`:
-
->Checks which game is being modded.
->Accepts the following aliases instead of a Steam ID:
-> - PORTAL2
-> - APTAG
-> - ALATAG
-> - TAG
-> - Aperture Tag
-> - TWTM,
-> - Thinking With Time Machine
-> - DEST_AP
-> - Destroyed Aperture
-
-#### `HasCavePortrait`:
-
->Checks to see if the Cave Portrait option is set for the given
->skin pack.
-
-#### `ItemConfig`:
-
->Check if an item config panel value matches another value.
->ID is the ID of the group. Name is the name of the widget.
->If UseTimer is true, it uses $timer_delay to choose the value to use.
->Value is the value to compare to.
-
-#### `LockingIO`:
-
->Executed on the input item, and evaluates to True if successful.
->The parameter is an `instance:name;Input` value, which resets the item.
->This must be executed after the `MarkLocking` results have run.
-
-#### `NAND`:
-
->The NAND group evaluates True if all sub-flags are False.
-
-#### `NOR`:
-
->The NOR group evaluates True if any sub-flags are False.
-
-#### `NOT`:
-
->The NOT group inverts the value of it's one sub-flag.
-
-#### `OR`:
-
->The OR group evaluates True if any sub-flags are True.
-
-#### `PosIsGoo`:
-
->Check to see if a given location is submerged in goo.
->0 0 0 is the origin of the instance, values are in 128 increments.
-
-#### `debug`:
-
->Displays text when executed, for debugging conditions.
->If the text ends with an '=', the instance will also be displayed.
->As a flag, this always evaluates as true.
-
-#### `has`:
-
->Checks if the given Voice Attribute is present.
->Use the NOT flag to invert if needed.
-
-#### `hasExitSignage`:
-
->Check to see if either exit sign is present.
-
-#### `hasInst`:
-
->Checks if the given instance is present anywhere in the map.
-
-#### `has_char`:
-
->Checks to see if the given charcter is present in the voice pack.
->"<NONE>" means no voice pack is chosen.
->This is case-insensitive, and allows partial matches - 'Cave' matches
->a voice pack with 'Cave Johnson'.
-
-#### `has_music`:
-
->Checks the selected music ID.
->Use "<NONE>" for no music.
-
-#### `ifMode`:
-
-> **Aliases:** `iscoop`, `gamemode`
->Checks if the game mode is "SP" or "COOP".
-
-#### `ifPreview`:
-
-> **Aliases:** `preview`
->Checks if the preview mode status equals the given value.
->If preview mode is enabled, the player will start before the entry
->door, and restart the map after reaching the exit door. If false,
->they start in the elevator.
->Preview mode is always False when publishing.
-
-#### `instFlag`:
-
-> **Aliases:** `InstPart`
->Evaluates True if the instance contains the given portion.
-
-#### `instVar`:
-
->Checks if the $replace value matches the given value.
->The flag value follows the form "$start_enabled == 1", with or without
->the $.
->The operator can be any of '=', '==', '<', '>', '<=', '>=', '!='.
->If ommitted, the operation is assumed to be ==.
-
-#### `instance`:
-
->Evaluates True if the instance matches the given file.
-
-#### `posIsSolid`:
-
->Checks to see if a wall is present at the given location.
->- Pos is the position of the brush, where `0 0 0` is the floor-position
->   of the brush.
->- Dir is the normal the face is pointing. (0 0 -1) is 'up'.
->- Type defines the type the brush must be:
->  - "Any" requires either a black or white brush.
->  - "None" means that no brush must be present.
->  - "White" requires a portalable surface.
->  - "Black" requires a non-portalable surface.
->- SetVar defines an instvar which will be given a value of "black",
->  "white" or "none" to allow the result to be reused.
->- If gridPos is true, the position will be snapped so it aligns with
->  the 128 brushes (Useful with fizzler/light strip items).
->- RemoveBrush: If set to 1, the brush will be removed if found.
->  Only do this to EmbedFace brushes, since it will remove the other
->  sides as well.
-
-#### `random`:
-
->Randomly is either true or false.
-
-#### `rotation`:
-
-> **Aliases:** `angle`, `angles`, `orient`, `orientation`, `dir`, `direction`
->Check that a instance is pointed in a direction.
->The value should be either just the angle to check, or a block of
->options:
->- Angle: A unit vector (XYZ value) pointing in a direction, or some
->    keywords: +z, -y, N/S/E/W, up/down, floor/ceiling, or walls
->- From_dir: The direction the unrotated instance is pointed in.
->    This lets the flag check multiple directions
->- Allow_inverse: If true, this also returns True if the instance is
->    pointed the opposite direction .
-
-#### `styleVar`:
-
->Checks if the given Style Var is true.
->Use the NOT flag to invert if needed.
-
 <!------->
 # Results
 <!------->
+### Ungrouped Conditions
+
+#### `QuoteEvent`:
+
+>Enable a quote event. The given file is the default instance.
+
+#### `BreakableGlass`:
+
+>Adds breakable glass to the map.
+>Paramters:
+>    * thickness: Thickness of the collision brushes.
+>    * offset: Distance into the block to place the surface.
+>    * border_size: Distance on borders to inset by (so the shatter effects
+>      appear.)
+>    * material: Name of the func_breakable_surf material.
+
+#### `Python`:
+
+> **Aliases:** `Operation`  
+
+>Apply a function to a fixup.
+
+#### `trackPlatform`:
+
+>Logic specific to Track Platforms.
+>This allows switching the instances used depending on if the track
+>is horizontal or vertical and sets the track
+>targetnames to a useful value.
+>Values:
+>    - Orig_item: The "<ITEM_ID>" for the track platform, with angle brackets
+>    - Single_plat: An instance used for platform with 1 rail
+>    - Track_name: The name to give to the tracks.
+>    - Vert_suffix: Add suffixes to vertical tracks
+>        (_vert)
+>    - Horiz_suffix: Add suffixes to horizontal tracks
+>        (_horiz, _horiz_mirrored)
+>    - plat_suffix: Also add the above _vert or _horiz suffixes to
+>        the platform.
+>    - vert_bottom_suffix: Add '_bottom' / '_vert_bottom' to the track at the
+>        bottom of vertical platforms.
+>    - plat_var: If set, save the orientation to the given $fixup variable
+
+
+---------
+
+### Specialized Conditions
+
+These are used to implement complex items which need their own code.
+They have limited utility otherwise.
+
 #### `ATLAS_SpawnPoint`:
 
 >Create the spawn point for ATLAS, in Aperture Tag.
 >This creates an instance with the desired orientation.
 >The two parameters 'origin' and 'angles' must be set.
 
-#### `AddBrush`:
+#### `TagFizzler`:
 
->Spawn in a brush at the indicated points.
->- point1 and point2 are locations local to the instance, with '0 0 0'
->  as the floor-position.
->- type is either 'black' or 'white'.
->- detail should be set to True/False. If true the brush will be a
->  func_detail instead of a world brush.
->The sides will be textured with 1x1, 2x2 or 4x4 wall, ceiling and floor
->textures as needed.
+>Add an Aperture Tag Paint Gun activation fizzler.
+>These fizzlers are created via signs, and work very specially.
+>MUST be priority -100 so it runs before fizzlers!
 
-#### `AddOutput`:
+#### `makeCatwalk`:
 
->Add an output from an instance to a global or local name.
->Values:
->- output: The output name.Can be <ITEM_ID:activate> or <ITEM_ID:deactivate>
->  to lookup that item type.
->- target: The name of the target entity
->- input: The input to give
->- parm: Parameters for the input
->- delay: Delay for the output
->- only_once: True to make the input last only once (overrides times)
->- times: The number of times to trigger the input
+>Speciallised result to generate catwalks from markers.
+>Only runs once, and then quits the condition list.
+>Instances:
+>    MarkerInst: The instance set in editoritems.
+>    Straight_128/256/512: Straight sections. Extends East
+>    Corner: A corner piece. Connects on N and W sides.
+>    TJunction; A T-piece. Connects on all but the East side.
+>    CrossJunction: A X-piece. Connects on all sides.
+>    End: An end piece. Connects on the East side.
+>    Stair: A stair. Starts East and goes Up and West.
+>    End_wall: Connects a West wall to a East catwalk.
+>    Support_Wall: A support extending from the East wall.
+>    Support_Ceil: A support extending from the ceiling.
+>    Support_Floor: A support extending from the floor.
+>    Support_Goo: A floor support, designed for goo pits.
+>    Single_Wall: A section connecting to an East wall.
+
+#### `_CubeColoriser`:
+
+>Allows recoloring cubes placed at a position.
+
+#### `ConveyorBelt`:
+
+>Create a conveyor belt.
+>Options:
+>    SegmentInst: Generated at each square. ('track' is the name of the path.)
+>    TrackTeleport: Set the track points so they teleport trains to the start.
+>    Speed: The fixup or number for the train speed.
+>    MotionTrig: If set, a trigger_multiple will be spawned that EnableMotions
+>      weighted cubes. The value is the name of the relevant filter.
+>    EndOutput: Adds an output to the last track. The value is the same as
+>      outputs in VMFs.
+>    RotateSegments: If true (default), force segments to face in the
+>      direction of movement
+>    RailTemplate: A template for the railings. This is made into a non-solid
+>      func_brush, combining all sections.
+
+#### `CutOutTile`:
+
+>Generate random quarter tiles, like in Destroyed or Retro maps.
+>- "MarkerItem" is the instance to look for.
+>- "TileSize" can be "2x2" or "4x4".
+>- rotateMax is the amount of degrees to rotate squarebeam models.
+>Materials:
+>- "squarebeams" is the squarebeams variant to use.
+>- "ceilingwalls" are the sides of the ceiling section.
+>- "floorbase" is the texture under floor sections.
+>- "tile_glue" is used on top of a thinner tile segment.
+>- "clip" is the player_clip texture used over floor segments.
+>    (This allows customising the surfaceprop.)
+>- "Floor4x4Black", "Ceil2x2White" and other combinations can be used to
+>   override the textures used.
+
+#### `ResizeableTrigger`:
+
+>Replace two markers with a trigger brush.  
+>This is run once to affect all of an item.  
+>Options:
+>* `markerInst`: <ITEM_ID:1,2> value referencing the marker instances, or a filename.
+>* `markerItem`: The item's ID
+>* `previewConf`: A item config which enables/disables the preview overlay.
+>* `previewinst`: An instance to place at the marker location in preview mode.
+>    This should contain checkmarks to display the value when testing.
+>* `previewMat`: If set, the material to use for an overlay func_brush.
+>    The brush will be parented to the trigger, so it vanishes once killed.
+>    It is also non-solid.
+>* `previewScale`: The scale for the func_brush materials.
+>* `previewActivate`, `previewDeactivate`: The `instance:name;Input` value
+>    to turn the previewInst on and off.
+>* `triggerActivate, triggerDeactivate`: The outputs used when the trigger
+>    turns on or off.
+>* `coopVar`: The instance variable which enables detecting both Coop players.
+>    The trigger will be a trigger_playerteam.
+>* `coopActivate, coopDeactivate`: The outputs used when coopVar is enabled.
+>    These should be suitable for a logic_coop_manager.
+>* `coopOnce`: If true, kill the manager after it first activates.
+>* `keys`: A block of keyvalues for the trigger brush. Origin and targetname
+>    will be set automatically.
+>* `localkeys`: The same as above, except values will be changed to use
+>    instance-local names.
+
+#### `UnstScaffold`:
+
+>The condition to generate Unstationary Scaffolds.
+>This is executed once to modify all instances.
+
+#### `CustVactube`:
+
+>Speciallised result to generate vactubes from markers.
+>Only runs once, and then quits the condition list.
+>Instances:
+
+
+---------
+
+### Brushes
+
+#### `GenRotatingEnt`:
+
+>Generate a `func_rotating`, `func_door_rotating` or any similar entity.
+>This uses the orientation of the instance to detemine the correct
+>spawnflags to make it rotate in the correct direction. The brush
+>will be 2x2x2 units large, and always set to be non-solid.
+>- `Pos` and `name` are local to the
+>  instance, and will set the `origin` and `targetname` respectively.
+>- `Keys` are any other keyvalues to be be set.
+>- `Flags` sets additional spawnflags. Multiple values may be
+>   separated by `+`, and will be added together.
+>- `Classname` specifies which entity will be created, as well as
+>   which other values will be set to specify the correct orientation.
+>- `AddOut` is used to add outputs to the generated entity. It takes
+>   the options `Output`, `Target`, `Input`, `Param` and `Delay`. If
+>   `Inst_targ` is defined, it will be used with the input to construct
+>   an instance proxy input. If `OnceOnly` is set, the output will be
+>   deleted when fired.  
+>Permitted entities:
+>   * `func_rotating`
+>   * `func_door_rotating`
+>   * `func_rot_button`
+>   * `func_platrot`
 
 #### `AlterTexture`:
 
-> **Aliases:** `AlterTex`, `AlterFace`
+> **Aliases:** `AlterTex`, `AlterFace`  
+
 >Set the brush face at a location to a particular texture.
 >pos is the position, relative to the instance
 >  (0 0 0 is the floor-surface).
@@ -368,270 +550,26 @@ This is a list of all condition flags and results in the current release.
 >will be rotated by the instance angles, and then the face with the same
 >orientation will be applied to the face (with the rotation and texture).
 
-#### `BreakableGlass`:
+#### `AddBrush`:
 
->Adds breakable glass to the map.
->Paramters:
->    * thickness: Thickness of the collision brushes.
->    * offset: Distance into the block to place the surface.
->    * border_size: Distance on borders to inset by (so the shatter effects
->      appear.)
->    * material: Name of the func_breakable_surf material.
-
-#### `Camera`:
-
->Result for the camera component.
-
-#### `CheckpointTrigger`:
-
->Generate a trigger underneath coop checkpoint items
-
-#### `ConveyorBelt`:
-
->Create a conveyor belt.
->Options:
->    SegmentInst: Generated at each square. ('track' is the name of the path.)
->    TrackTeleport: Set the track points so they teleport trains to the start.
->    Speed: The fixup or number for the train speed.
->    MotionTrig: If set, a trigger_multiple will be spawned that EnableMotions
->      weighted cubes. The value is the name of the relevant filter.
->    EndOutput: Adds an output to the last track. The value is the same as
->      outputs in VMFs.
->    RotateSegments: If true (default), force segments to face in the
->      direction of movement
->    RailTemplate: A template for the railings. This is made into a non-solid
->      func_brush, combining all sections.
-
-#### `CustVactube`:
-
->Speciallised result to generate vactubes from markers.
->Only runs once, and then quits the condition list.
->Instances:
-
-#### `CutOutTile`:
-
->Generate random quarter tiles, like in Destroyed or Retro maps.
->- "MarkerItem" is the instance to look for.
->- "TileSize" can be "2x2" or "4x4".
->- rotateMax is the amount of degrees to rotate squarebeam models.
->Materials:
->- "squarebeams" is the squarebeams variant to use.
->- "ceilingwalls" are the sides of the ceiling section.
->- "floorbase" is the texture under floor sections.
->- "tile_glue" is used on top of a thinner tile segment.
->- "clip" is the player_clip texture used over floor segments.
->    (This allows customising the surfaceprop.)
->- "Floor4x4Black", "Ceil2x2White" and other combinations can be used to
->   override the textures used.
-
-#### `FaithBullseye`:
-
->Replace the bullseye instances with textures instead.
-
-#### `FunnelLight`:
-
->Place a light for Funnel items.
-
-#### `GenRotatingEnt`:
-
->Generate a `func_rotating`, `func_door_rotating` or any similar entity.
->This uses the orientation of the instance to detemine the correct
->spawnflags to make it rotate in the correct direction. The brush
->will be 2x2x2 units large, and always set to be non-solid.
->- `Pos` and `name` are local to the
->  instance, and will set the `origin` and `targetname` respectively.
->- `Keys` are any other keyvalues to be be set.
->- `Flags` sets additional spawnflags. Multiple values may be
->   separated by '+', and will be added together.
->- `Classname` specifies which entity will be created, as well as
->   which other values will be set to specify the correct orientation.
->- `AddOut` is used to add outputs to the generated entity. It takes
->   the options `Output`, `Target`, `Input`, `Param` and `Delay`. If
->   `Inst_targ` is defined, it will be used with the input to construct
->   an instance proxy input. If `OnceOnly` is set, the output will be
->   deleted when fired.
->Permitted entities:
-> * `func_rotating`
-> * `func_door_rotating`
-> * `func_rot_button`
-> * `func_platrot`
-
-#### `GetItemConfig`:
-
->Load a config from the item config panel onto a fixup.
->ID is the ID of the group. Name is the name of the widget, and resultVar
->is the location to store. If UseTimer is true, it uses $timer_delay to
->choose the value to use. Default is the default value, if the config
->isn't found.
-
-#### `GlobalInput`:
-
->Trigger an input either on map spawn, or when a relay is triggered.
->Arguments:
->    - "Input": the input to use, either a name or an instance: command.
->    - "Target": If set, a local name to send commands to.
->    - "Delay": Number of seconds to delay the input.
->    - "Name": If set the name of the logic_relay which must be triggered.
->        If not set the output will fire OnMapSpawn.
->    - "Output": The name of the output, defaulting to OnTrigger. Ignored
->        if Name is not set.
->    - "Param": The parameter for the output.
-
-#### `GooDebris`:
-
->Add random instances to goo squares.
->Options:
->    - file: The filename for the instance. The variant files should be
->        suffixed with '_1.vmf', '_2.vmf', etc.
->    - space: the number of border squares which must be filled with goo
->             for a square to be eligible - defaults to 1.
->    - weight, number: see the 'Variant' result, a set of weights for the
->            options
->    - chance: The percentage chance a square will have a debris item
->    - offset: A random xy offset applied to the instances.
-
-#### `HollowBrush`:
-
->Hollow out the attached brush, as if EmbeddedVoxel was set.
->This just removes the surface if it's already an embeddedVoxel. This allows
->multiple items to embed thinly in the same block without affecting each
->other.
-
-#### `LinkedCubeDropper`:
-
->Link a cube and dropper together, to preplace the cube at a location.
-
-#### `MarkLocking`:
-
->Marks an output item for locked connections.
->The parameter is an `instance:name;Output` value, which is fired when the
->item resets. This must be executed before `LockingIO`.
->This only applies if `$connectioncount` is 1.
-
-#### `Monitor`:
-
->Result for the monitor component.
-
-#### `OffsetInst`:
-
-> **Aliases:** `offsetinstance`
->Translate the instance locally by the given amount.
->The special values <piston>, <piston_bottom> and <piston_top> can be
->used to offset it based on the starting position, bottom or top position
->of a piston platform.
-
-#### `OppositeWallDist`:
-
->Calculate the distance between this item and the opposing wall.
->The value is stored in the $var specified by the property value.
->Alternately it is set by `ResultVar`, and `offset` adds or subtracts to the value.
->`GooCollide` means that it will stop when goo is found, otherwise it is
->ignored.
->`GooAdjust` means additionally if the space is goo, the distance will
->be modified so that it specifies the surface of the goo.
-
-#### `Pack`:
-
->Add the files in the given packlist to the map.
-
-#### `PackFile`:
-
->Adda single file to the map.
-
-#### `PackRename`:
-
->Add a file to the packlist, saved under a new name.
-
-#### `PreCacheModel`:
-
->Precache the given model for switching.
->This places it as a prop_dynamic_override.
-
-#### `Python`:
-
-> **Aliases:** `Operation`
->Apply a function to a fixup.
-
-#### `QuoteEvent`:
-
->Enable a quote event. The given file is the default instance.
-
-#### `RandomNum`:
-
->Generate a random number and save in a fixup value.
->If 'decimal' is true, the value will contain decimals. 'max' and 'min' are
->inclusive. 'ResultVar' is the variable the result will be saved in.
->If 'seed' is set, it will be used to keep the value constant across
->map recompiles. This should be unique.
-
-#### `RandomVec`:
-
->A modification to RandomNum which generates a random vector instead.
->'decimal', 'seed' and 'ResultVar' work like RandomNum. min/max x/y/z
->are for each section. If the min and max are equal that number will be used
->instead.
-
-#### `ResizeableTrigger`:
-
->Replace two markers with a trigger brush.
->This is run once to affect all of an item.
->Options:
->'markerInst': <ITEM_ID:1,2> value referencing the marker instances, or a filename.
->'markerItem': The item's ID
->'previewConf': A item config which enables/disables the preview overlay.
->'previewinst': An instance to place at the marker location in preview mode.
->    This should contain checkmarks to display the value when testing.
->'previewMat': If set, the material to use for an overlay func_brush.
->    The brush will be parented to the trigger, so it vanishes once killed.
->    It is also non-solid.
->'previewScale': The scale for the func_brush materials.
->'previewActivate', 'previewDeactivate': The 'instance:name;Input' value
->    to turn the previewInst on and off.
->'triggerActivate, triggerDeactivate': The outputs used when the trigger
->    turns on or off.
->'coopVar': The instance variable which enables detecting both Coop players.
->    The trigger will be a trigger_playerteam.
->'coopActivate, coopDeactivate': The outputs used when coopVar is enabled.
->    These should be suitable for a logic_coop_manager.
->'coopOnce': If true, kill the manager after it first activates.
->'keys': A block of keyvalues for the trigger brush. Origin and targetname
->    will be set automatically.
->'localkeys': The same as above, except values will be changed to use
->    instance-local names.
-
-#### `ScriptVar`:
-
->Set a variable on a script, via a logic_auto.
->Name is the local name for the script entity.
->Var is the variable name.
->Value is the value to set.
-
-#### `SetAreaTex`:
-
->Force an area to use certain textures.
->This only works in styles using the clumping texture algorithm.
-
-#### `SetBlock`:
-
->Set a block to the given value.
->This should be used only if you know what is in the position.
->The offset is in block increments, with 0 0 0 equal to the mounting surface.
-
-#### `TagFizzler`:
-
->Add an Aperture Tag Paint Gun activation fizzler.
->These fizzlers are created via signs, and work very specially.
->MUST be priority -100 so it runs before fizzlers!
+>Spawn in a brush at the indicated points.
+>- point1 and point2 are locations local to the instance, with `0 0 0`
+>  as the floor-position.
+>- type is either `black` or `white`.
+>- detail should be set to True/False. If true the brush will be a
+>  func_detail instead of a world brush.
+>The sides will be textured with 1x1, 2x2 or 4x4 wall, ceiling and floor
+>textures as needed.
 
 #### `TemplateBrush`:
 
->Import a template VMF file, retexturing it to match orientatation.
->It will be placed overlapping the given instance.
->Options:
+>Import a template VMF file, retexturing it to match orientation.
+>It will be placed overlapping the given instance.  
+>Options:  
 >- ID: The ID of the template to be inserted. Add visgroups to additionally
 >        add after a colon, comma-seperated (temp_id:vis1,vis2)
 >- force: a space-seperated list of overrides. If 'white' or 'black' is
->         present, the colour of tiles will be overriden. If 'invert' is
+>         present, the colour of tiles will be overridden. If 'invert' is
 >        added, white/black tiles will be swapped. If a tile size
 >        ('2x2', '4x4', 'wall', 'special') is included, all tiles will
 >        be switched to that size (if not a floor/ceiling). If 'world' or
@@ -669,6 +607,78 @@ This is a list of all condition flags and results in the current release.
 >- visgroup_force_var: If set and True, visgroup is ignored and all groups
 >        are added.
 
+#### `HollowBrush`:
+
+>Hollow out the attached brush, as if EmbeddedVoxel was set.
+>This just removes the surface if it's already an embeddedVoxel. This allows
+>multiple items to embed thinly in the same block without affecting each
+>other.
+
+#### `CheckpointTrigger`:
+
+>Generate a trigger underneath coop checkpoint items
+
+
+---------
+
+### Custom Items
+
+#### `custOutput`:
+
+>Add an additional output to the instance with any values.
+>Always points to the targeted item.
+>If DecConCount is 1, connections
+
+#### `custAntline`:
+
+>Customise the output antline texture, toggle instances.
+>This allows adding extra outputs between the instance and the toggle.
+>Values:
+>    straight: The straight overlay texture.
+>    corner: The corner overlay texture.
+>    straightFloor: Alt texture used on straight floor segements (P1 style)
+>    cornerFloor: Alt texture for floor corners (P1 style)
+>      If these aren't set, the wall textures will be used.
+>    instance: Use the given indicator_toggle instance instead
+>    addOut: A set of additional ouputs to add, pointing at the
+>      toggle instance
+
+#### `changeOutputs`:
+
+>Switch the outputs on an instance.
+>Each child is a original -> replace value. These match the values
+>in editoritems.txt. Use a blank value to indicate it should be deleted.
+
+#### `changeInputs`:
+
+>Switch the inputs for an instance.
+>Each child is an input to replace. The name is the original input, matching
+>the values in editoritems.txt. If 'inst_in' is set, this is the local entity
+>to trigger via proxy (otherwise it controls the instance). 'input',
+>'params', 'delay', and 'only_once' match the values in Hammer.
+>Use empty quotes instead of a block to indicate it should be deleted.
+>This replaces all outputs which target this instance name.
+
+#### `faithMods`:
+
+>Modify the trigger_catrapult that is created for ItemFaithPlate items.
+>Values:
+>    - raise_trig: Raise or lower the trigger_catapults by this amount.
+>    - angled_targ, angled_in: Instance entity and input for angled plates
+>    - straight_targ, straight_in: Instance entity and input for
+>        straight plates
+>    - instvar: A $replace value to set to either 'angled' or '
+>        'straight'.
+>    - enabledVar: A $replace value which will be copied to the main
+>        trigger's Start Disabled value (and inverted).
+>    - trig_temp: An ID for a template brush to add. This will be offset by
+>        the trigger's position (in the case of the 'helper' trigger).
+
+
+---------
+
+### Entities
+
 #### `TemplateOverlay`:
 
 >Use a template to insert one or more overlays on a surface.
@@ -679,10 +689,11 @@ This is a list of all condition flags and results in the current release.
 >    - Normal: The direction of the brush face.
 >    - Offset: An offset to move the overlays by.
 
-#### `UnstScaffold`:
+#### `createEntity`:
 
->The condition to generate Unstationary Scaffolds.
->This is executed once to modify all instances.
+>Create an entity.
+>'keys' and 'localkeys' defines the new keyvalues used.
+>'Origin' will be used to offset the given amount from the current location.
 
 #### `WaterSplash`:
 
@@ -699,108 +710,19 @@ This is a list of all condition flags and results in the current release.
 >    - fast_check: Check faster for movement. Needed for items which
 >      move quickly.
 
-#### `_CubeColoriser`:
+#### `FunnelLight`:
 
->Allows recoloring cubes placed at a position.
+>Place a light for Funnel items.
 
-#### `_MarkLinkedCube`:
 
->Marks a cube to link it to a dropper.
->This assumes some things about the item.
+---------
 
-#### `addCavePortrait`:
-
->A variant of AddOverlay for adding Cave Portraits.
->If the set quote pack is not Cave Johnson, this does nothing.
->Otherwise, this overlays an instance, setting the $skin variable
->appropriately. Config values match that of addOverlay.
-
-#### `addGlobal`:
-
->Add one instance in a location.
->Options:
->    allow_multiple: Allow multiple copies of this instance. If 0, the
->        instance will not be added if it was already added.
->    name: The targetname of the instance. IF blank, the instance will
->          be given a name of the form 'inst_1234'.
->    file: The filename for the instance.
->    Angles: The orientation of the instance (defaults to '0 0 0').
->    Origin: The location of the instance (defaults to '0 0 -10000').
->    Fixup_style: The Fixup style for the instance. '0' (default) is
->        Prefix, '1' is Suffix, and '2' is None.
-
-#### `addOverlay`:
-
-> **Aliases:** `overlayinst`
->Add another instance on top of this one.
->Values:
->    File: The filename.
->    Fixup Style: The Fixup style for the instance. '0' (default) is
->        Prefix, '1' is Suffix, and '2' is None.
->    Copy_Fixup: If true, all the $replace values from the original
->        instance will be copied over.
->    move_outputs: If true, outputs will be moved to this instance.
->    offset: The offset (relative to the base) that the instance
->        will be placed. Can be set to '<piston_top>' and
->        '<piston_bottom>' to offset based on the configuration.
->        '<piston_start>' will set it to the starting position, and
->        '<piston_end>' will set it to the ending position.
->        of piston platform handles.
->    angles: If set, overrides the base instance angles. This does
->        not affect the offset property.
->    fixup/localfixup: Keyvalues in this block will be copied to the
->        overlay entity.
->        If the value starts with $, the variable will be copied over.
->        If this is present, copy_fixup will be disabled.
-
-#### `changeInputs`:
-
->Switch the inputs for an instance.
->Each child is an input to replace. The name is the original input, matching
->the values in editoritems.txt. If 'inst_in' is set, this is the local entity
->to trigger via proxy (otherwise it controls the instance). 'input',
->'params', 'delay', and 'only_once' match the values in Hammer.
->Use empty quotes instead of a block to indicate it should be deleted.
->This replaces all outputs which target this instance name.
-
-#### `changeOutputs`:
-
->Switch the outputs on an instance.
->Each child is a original -> replace value. These match the values
->in editoritems.txt. Use a blank value to indicate it should be deleted.
-
-#### `clearOutputs`:
-
-> **Aliases:** `clearOutput`
->Remove the outputs from an instance.
-
-#### `condition`:
-
->Check a different condition if the outer block is true.
-
-#### `createEntity`:
-
->Create an entity.
->'keys' and 'localkeys' defines the new keyvalues used.
->'Origin' will be used to offset the given amount from the current location.
-
-#### `custAntline`:
-
->Customise the output antline texture, toggle instances.
->This allows adding extra outputs between the instance and the toggle.
->Values:
->    straight: The straight overlay texture.
->    corner: The corner overlay texture.
->    straightFloor: Alt texture used on straight floor segements (P1 style)
->    cornerFloor: Alt texture for floor corners (P1 style)
->      If these aren't set, the wall textures will be used.
->    instance: Use the given indicator_toggle instance instead
->    addOut: A set of additional ouputs to add, pointing at the
->      toggle instance
+### Fizzlers
 
 #### `custFizzler`:
 
-> **Aliases:** `custFizz`, `customFizzler`, `customFizz`
+> **Aliases:** `custFizz`, `customFizzler`, `customFizz`  
+
 >Customises the various components of a custom fizzler item.
 >This should be executed on the base instance. Brush and MakeLaserField
 >are not permitted on laserfield barriers.
@@ -836,44 +758,6 @@ This is a list of all condition flags and results in the current release.
 >        * Width is the pixel width of the laser texture, used to
 >          scale it correctly.
 
-#### `custOutput`:
-
->Add an additional output to the instance with any values.
->Always points to the targeted item.
->If DecConCount is 1, connections
-
-#### `debug`:
-
->Displays text when executed, for debugging conditions.
->If the text ends with an '=', the instance will also be displayed.
->As a flag, this always evaluates as true.
-
-#### `dummy`:
-
-> **Aliases:** `nop`, `do_nothing`
->Dummy result that doesn't do anything.
-
-#### `endCondition`:
-
-> **Aliases:** `nextCondition`
->Skip to the next condition.
->The value will be ignored.
-
-#### `faithMods`:
-
->Modify the trigger_catrapult that is created for ItemFaithPlate items.
->Values:
->    - raise_trig: Raise or lower the trigger_catapults by this amount.
->    - angled_targ, angled_in: Instance entity and input for angled plates
->    - straight_targ, straight_in: Instance entity and input for
->        straight plates
->    - instvar: A $replace value to set to either 'angled' or '
->        'straight'.
->    - enabledVar: A $replace value which will be copied to the main
->        trigger's Start Disabled value (and inverted).
->    - trig_temp: An ID for a template brush to add. This will be offset by
->        the trigger's position (in the case of the 'helper' trigger).
-
 #### `fizzlerModelPair`:
 
 >Modify the instance of a fizzler to link with its pair.
@@ -891,11 +775,15 @@ This is a list of all condition flags and results in the current release.
 >    - uniqueName: If true, all pairs get a unique name for themselves.
 >      if False, all instances use the base instance name.
 
-#### `forceUpright`:
 
->Position an instance to orient upwards while keeping the normal.
->The result angle will have pitch and roll set to 0. Vertical
->instances are unaffected.
+---------
+
+### Global Properties
+
+#### `styleVar`:
+
+>Set Style Vars.
+>The value should be set of "SetTrue" and "SetFalse" keyvalues.
 
 #### `has`:
 
@@ -903,12 +791,156 @@ This is a list of all condition flags and results in the current release.
 >Each child property will be set. The value is ignored, but must
 >be present for syntax reasons.
 
+#### `PreCacheModel`:
+
+>Precache the given model for switching.
+>This places it as a prop_dynamic_override.
+
+#### `GetItemConfig`:
+
+>Load a config from the item config panel onto a fixup.
+>ID is the ID of the group. Name is the name of the widget, and resultVar
+>is the location to store. If UseTimer is true, it uses $timer_delay to
+>choose the value to use. Default is the default value, if the config
+>isn't found.
+
+
+---------
+
+### I/O
+
+#### `AddOutput`:
+
+>Add an output from an instance to a global or local name.
+>Values:
+>- output: The output name.Can be <ITEM_ID:activate> or <ITEM_ID:deactivate>
+>  to lookup that item type.
+>- target: The name of the target entity
+>- input: The input to give
+>- parm: Parameters for the input
+>- delay: Delay for the output
+>- only_once: True to make the input last only once (overrides times)
+>- times: The number of times to trigger the input
+
+#### `MarkLocking`:
+
+>Marks an output item for locked connections.
+>The parameter is an `instance:name;Output` value, which is fired when the
+>item resets. This must be executed before `LockingIO`.
+>This only applies if `$connectioncount` is 1.
+
+#### `_MarkLinkedCube`:
+
+>Marks a cube to link it to a dropper.
+>This assumes some things about the item.
+
+#### `LinkedCubeDropper`:
+
+>Link a cube and dropper together, to preplace the cube at a location.
+
+
+---------
+
+### Instance Generation
+
+#### `addGlobal`:
+
+>Add one instance in a location.
+>Options:
+>    allow_multiple: Allow multiple copies of this instance. If 0, the
+>        instance will not be added if it was already added.
+>    name: The targetname of the instance. IF blank, the instance will
+>          be given a name of the form 'inst_1234'.
+>    file: The filename for the instance.
+>    Angles: The orientation of the instance (defaults to '0 0 0').
+>    Origin: The location of the instance (defaults to '0 0 -10000').
+>    Fixup_style: The Fixup style for the instance. '0' (default) is
+>        Prefix, '1' is Suffix, and '2' is None.
+
+#### `addOverlay`:
+
+> **Aliases:** `overlayinst`  
+
+>Add another instance on top of this one.
+>Values:
+>    File: The filename.
+>    Fixup Style: The Fixup style for the instance. '0' (default) is
+>        Prefix, '1' is Suffix, and '2' is None.
+>    Copy_Fixup: If true, all the $replace values from the original
+>        instance will be copied over.
+>    move_outputs: If true, outputs will be moved to this instance.
+>    offset: The offset (relative to the base) that the instance
+>        will be placed. Can be set to '<piston_top>' and
+>        '<piston_bottom>' to offset based on the configuration.
+>        '<piston_start>' will set it to the starting position, and
+>        '<piston_end>' will set it to the ending position.
+>        of piston platform handles.
+>    angles: If set, overrides the base instance angles. This does
+>        not affect the offset property.
+>    fixup/localfixup: Keyvalues in this block will be copied to the
+>        overlay entity.
+>        If the value starts with $, the variable will be copied over.
+>        If this is present, copy_fixup will be disabled.
+
+#### `addCavePortrait`:
+
+>A variant of AddOverlay for adding Cave Portraits.
+>If the set quote pack is not Cave Johnson, this does nothing.
+>Otherwise, this overlays an instance, setting the $skin variable
+>appropriately. Config values match that of addOverlay.
+
+
+---------
+
+### Instances
+
+#### `rename`:
+
+> **Aliases:** `changeInstance`  
+
+>Set the file to a value.
+
+#### `suffix`:
+
+> **Aliases:** `instSuffix`  
+
+>Add the specified suffix to the filename.
+
+#### `setKey`:
+
+>Set a keyvalue to the given value.
+>The name and value should be separated by a space.
+
 #### `instVar`:
 
-> **Aliases:** `instVarSuffix`
+> **Aliases:** `instVarSuffix`  
+
 >Append the value of an instance variable to the filename.
 >Pass either the variable name, or a set of value->suffix pairs for a
 >lookup.
+
+#### `setInstVar`:
+
+>Set an instance variable to the given value.
+>Values follow the format "$start_enabled 1", with or without the $.
+>"$out $in" will copy the value of $in into $out.
+
+#### `mapInstVar`:
+
+>Set one instance var based on the value of another.
+>The first value is the in -> out var, and all following are values to map.
+
+#### `clearOutputs`:
+
+> **Aliases:** `clearOutput`  
+
+>Remove the outputs from an instance.
+
+#### `removeFixup`:
+
+> **Aliases:** `deleteFixup`, `removeInstVar`, `deleteInstVar`  
+
+>Remove a fixup from the instance.
 
 #### `localTarget`:
 
@@ -916,58 +948,6 @@ This is a list of all condition flags and results in the current release.
 >Useful with AddOutput commands, or other values which use
 >targetnames in the parameter.
 >The result takes the form "<prefix><instance name>[-<local>]<suffix>".
-
-#### `makeCatwalk`:
-
->Speciallised result to generate catwalks from markers.
->Only runs once, and then quits the condition list.
->Instances:
->    MarkerInst: The instance set in editoritems.
->    Straight_128/256/512: Straight sections. Extends East
->    Corner: A corner piece. Connects on N and W sides.
->    TJunction; A T-piece. Connects on all but the East side.
->    CrossJunction: A X-piece. Connects on all sides.
->    End: An end piece. Connects on the East side.
->    Stair: A stair. Starts East and goes Up and West.
->    End_wall: Connects a West wall to a East catwalk.
->    Support_Wall: A support extending from the East wall.
->    Support_Ceil: A support extending from the ceiling.
->    Support_Floor: A support extending from the floor.
->    Support_Goo: A floor support, designed for goo pits.
->    Single_Wall: A section connecting to an East wall.
-
-#### `mapInstVar`:
-
->Set one instance var based on the value of another.
->The first value is the in -> out var, and all following are values to map.
-
-#### `nextInstance`:
-
->Skip to the next instance.
->The value will be ignored.
-
-#### `random`:
-
->Randomly choose one of the sub-results to execute.
->The "chance" value defines the percentage chance for any result to be
->chosen. "weights" defines the weighting for each result. Wrap a set of
->results in a "group" property block to treat them as a single result to be
->executed in order.
-
-#### `randomShift`:
-
->Randomly shift a instance by the given amounts.
->The positions are local to the instance.
-
-#### `removeFixup`:
-
-> **Aliases:** `deleteFixup`, `removeInstVar`, `deleteInstVar`
->Remove a fixup from the instance.
-
-#### `rename`:
-
-> **Aliases:** `changeInstance`
->Set the file to a value.
 
 #### `replaceInstance`:
 
@@ -978,20 +958,73 @@ This is a list of all condition flags and results in the current release.
 >If 'keep_instance' is true, the instance entity will be kept instead of
 >removed.
 
-#### `setAngles`:
+#### `GlobalInput`:
 
->Set the orientation of an instance to a certain angle.
+>Trigger an input either on map spawn, or when a relay is triggered.
+>Arguments:
+>    - "Input": the input to use, either a name or an instance: command.
+>    - "Target": If set, a local name to send commands to.
+>    - "Delay": Number of seconds to delay the input.
+>    - "Name": If set the name of the logic_relay which must be triggered.
+>        If not set the output will fire OnMapSpawn.
+>    - "Output": The name of the output, defaulting to OnTrigger. Ignored
+>        if Name is not set.
+>    - "Param": The parameter for the output.
 
-#### `setInstVar`:
+#### `ScriptVar`:
 
->Set an instance variable to the given value.
->Values follow the format "$start_enabled 1", with or without the $.
->"$out $in" will copy the value of $in into $out.
+>Set a variable on a script, via a logic_auto.
+>Name is the local name for the script entity.
+>Var is the variable name.
+>Value is the value to set.
 
-#### `setKey`:
 
->Set a keyvalue to the given value.
->The name and value should be separated by a space.
+---------
+
+### Main Conditions
+
+#### `debug`:
+
+>Displays text when executed, for debugging conditions.
+>If the text ends with an '=', the instance will also be displayed.
+>As a flag, this always evaluates as true.
+
+#### `dummy`:
+
+> **Aliases:** `nop`, `do_nothing`  
+
+>Dummy result that doesn't do anything.
+
+#### `timedRelay`:
+
+>Generate a logic_relay with outputs delayed by a certain amount.
+>This allows triggering outputs based $timer_delay values.
+
+#### `condition`:
+
+>Check a different condition if the outer block is true.
+
+#### `nextInstance`:
+
+>Skip to the next instance.
+>The value will be ignored.
+
+#### `endCondition`:
+
+> **Aliases:** `nextCondition`  
+
+>Skip to the next condition.
+>The value will be ignored.
+
+#### `switch`:
+
+>Run the same flag multiple times with different arguments.
+>'method' is the way the search is done - first, last, random, or all.
+>'flag' is the name of the flag.
+>Each property group is a case to check - the property name is the flag
+>argument, and the contents are the results to execute in that case.
+>For 'random' mode, you can omit the flag to choose from all objects. In
+>this case the flag arguments are ignored.
 
 #### `staticPiston`:
 
@@ -1005,50 +1038,84 @@ This is a list of all condition flags and results in the current release.
 >Alternatively, specify all instances via editoritems, by setting the value
 >to the item ID optionally followed by a :prefix.
 
-#### `styleVar`:
+#### `GooDebris`:
 
->Set Style Vars.
->The value should be set of "SetTrue" and "SetFalse" keyvalues.
+>Add random instances to goo squares.
+>Options:
+>    - file: The filename for the instance. The variant files should be
+>        suffixed with '_1.vmf', '_2.vmf', etc.
+>    - space: the number of border squares which must be filled with goo
+>             for a square to be eligible - defaults to 1.
+>    - weight, number: see the 'Variant' result, a set of weights for the
+>            options
+>    - chance: The percentage chance a square will have a debris item
+>    - offset: A random xy offset applied to the instances.
 
-#### `suffix`:
 
-> **Aliases:** `instSuffix`
->Add the specified suffix to the filename.
+---------
 
-#### `switch`:
+### Monitors
 
->Run the same flag multiple times with different arguments.
->'method' is the way the search is done - first, last, random, or all.
->'flag' is the name of the flag.
->Each property group is a case to check - the property name is the flag
->argument, and the contents are the results to execute in that case.
->For 'random' mode, you can omit the flag to choose from all objects. In
->this case the flag arguments are ignored.
+#### `Monitor`:
 
-#### `timedRelay`:
+>Result for the monitor component.
 
->Generate a logic_relay with outputs delayed by a certain amount.
->This allows triggering outputs based $timer_delay values.
+#### `Camera`:
 
-#### `trackPlatform`:
+>Result for the camera component.
 
->Logic specific to Track Platforms.
->This allows switching the instances used depending on if the track
->is horizontal or vertical and sets the track
->targetnames to a useful value.
->Values:
->    - Orig_item: The "<ITEM_ID>" for the track platform, with angle brackets
->    - Single_plat: An instance used for platform with 1 rail
->    - Track_name: The name to give to the tracks.
->    - Vert_suffix: Add suffixes to vertical tracks
->        (_vert)
->    - Horiz_suffix: Add suffixes to horizontal tracks
->        (_horiz, _horiz_mirrored)
->    - plat_suffix: Also add the above _vert or _horiz suffixes to
->        the platform.
->    - vert_bottom_suffix: Add '_bottom' / '_vert_bottom' to the track at the
->        bottom of vertical platforms.
->    - plat_var: If set, save the orientation to the given $fixup variable
+
+---------
+
+### Positioning
+
+#### `SetBlock`:
+
+>Set a block to the given value.
+>This should be used only if you know what is in the position.
+>The offset is in block increments, with 0 0 0 equal to the mounting surface.
+
+#### `forceUpright`:
+
+>Position an instance to orient upwards while keeping the normal.
+>The result angle will have pitch and roll set to 0. Vertical
+>instances are unaffected.
+
+#### `setAngles`:
+
+>Set the orientation of an instance to a certain angle.
+
+#### `OffsetInst`:
+
+> **Aliases:** `offsetinstance`  
+
+>Translate the instance locally by the given amount.
+>The special values <piston>, <piston_bottom> and <piston_top> can be
+>used to offset it based on the starting position, bottom or top position
+>of a piston platform.
+
+#### `OppositeWallDist`:
+
+>Calculate the distance between this item and the opposing wall.
+>The value is stored in the $var specified by the property value.
+>Alternately it is set by `ResultVar`, and `offset` adds or subtracts to the value.
+>`GooCollide` means that it will stop when goo is found, otherwise it is
+>ignored.
+>`GooAdjust` means additionally if the space is goo, the distance will
+>be modified so that it specifies the surface of the goo.
+
+
+---------
+
+### Randomisation
+
+#### `random`:
+
+>Randomly choose one of the sub-results to execute.
+>The "chance" value defines the percentage chance for any result to be
+>chosen. "weights" defines the weighting for each result. Wrap a set of
+>results in a "group" property block to treat them as a single result to be
+>executed in order.
 
 #### `variant`:
 
@@ -1059,9 +1126,55 @@ This is a list of all condition flags and results in the current release.
 >    Weights: A comma-separated list of weights for each instance.
 >Any variant has a chance of weight/sum(weights) of being chosen:
 >A weight of "2, 1, 1" means the first instance has a 2/4 chance of
->being chosen, and the other 2 have a 1/4 chance of being chosen.
+>being chosen, and the other 2 have a 1/4 chance of being chosen.  
 >The chosen variant depends on the position, direction and name of
 >the instance.
 >Alternatively, you can use "variant" "number" to choose from equally-weighted
 >options.
+
+#### `RandomNum`:
+
+>Generate a random number and save in a fixup value.
+>If 'decimal' is true, the value will contain decimals. 'max' and 'min' are
+>inclusive. 'ResultVar' is the variable the result will be saved in.
+>If 'seed' is set, it will be used to keep the value constant across
+>map recompiles. This should be unique.
+
+#### `RandomVec`:
+
+>A modification to RandomNum which generates a random vector instead.
+>'decimal', 'seed' and 'ResultVar' work like RandomNum. min/max x/y/z
+>are for each section. If the min and max are equal that number will be used
+>instead.
+
+#### `randomShift`:
+
+>Randomly shift a instance by the given amounts.
+>The positions are local to the instance.
+
+
+---------
+
+### VBSP
+
+#### `FaithBullseye`:
+
+>Replace the bullseye instances with textures instead.
+
+#### `SetAreaTex`:
+
+>Force an area to use certain textures.
+>This only works in styles using the clumping texture algorithm.
+
+#### `Pack`:
+
+>Add the files in the given packlist to the map.
+
+#### `PackFile`:
+
+>Adda single file to the map.
+
+#### `PackRename`:
+
+>Add a file to the packlist, saved under a new name.
 
