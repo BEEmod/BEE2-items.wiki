@@ -9,11 +9,12 @@ Portal Gun Pedestals can be used to give the player the Portal Gun in maps which
 
 ## Properties 
 
-* Connect to... - Standard connection property. Allows you to connect the item to a button etc. using antlines, signage, or no connection at all. Also has Connection Visibility and Remove Connections. This item accepts inputs (to enable/disable rotation) and can output (when the gun is picked up.)
-
+* Connect to... - Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
+    * This item supports inputs, to enable/disable rotations.
+	* This item supports outputs. It's supposed to activate when the gun is picked up, but [this doesn't work](https://github.com/BEEmod/BEE2-items/issues/1311).
 * Button Type - Allows you to choose between three versions of this item. Weighted is a dual gun, Cube is a blue-only gun, and Sphere is an orange-only gun.
-
 * Start Enabled - Whether or not this gun should start rotating. Defaults to on.
+* Start Reversed - Chooses which portal the dual gun fires.
 
 ## Gallery 
 

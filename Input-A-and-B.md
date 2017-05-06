@@ -10,7 +10,8 @@ One example of an item with two inputs is the Death Fizzler. Input A controls th
 
 ## Properties
 
-- Connect to... \- Standard connection property. Allows you to connect the item to a button etc. using antilines, signage, or no connection at all. Also has Connection Visibility and Remove Connections.
+- Connect to... \- Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
+    - This item supports both inputs and outputs. The input will be converted to an A or B input, and then sent through the output.
 - Button type \- Allows you to choose between Input A, Input B and SR Latch.
 - Start Enabled \- Only used for the SR Latch.
 

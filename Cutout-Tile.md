@@ -8,7 +8,7 @@ They can be used for decorative purposes, or to not allow gel on a certain surfa
 
 ## Properties
 
-*  Connect to... - Standard connection property. Allows you to connect the item to a button etc. using antilines, signage, or no connection at all. Also has Connection Visibility and Remove Connections.
+*  Connect to... - This is normally used to connect inputs and outputs, but Cutout Tile uses it for a different purpose - resizing it. Place two items at the corners, and connect them together.
 
 
 ## Gallery

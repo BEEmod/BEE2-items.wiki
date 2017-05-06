@@ -6,10 +6,11 @@ The Death Fizzler is actually just a fizzler and laser field in the same place, 
 
 ## Properties
 
-- Connect to... \- Standard connection property. Allows you to connect the item to a button etc. using antilines, signage, or no connection at all. Also has Connection Visibility and Remove Connections.
-- Hazard Type \- This doesn't do anything, it is needed on fizzler items to prevent crashes.
-- Start Enabled \- Chooses whether or not the fizzler starts on.
-- Start Reversed \- Chooses whether or not the laser field starts on.
+- Connect to... - Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
+    - This item supports inputs, to enable/disable the field.
+- Hazard Type - This doesn't do anything, it is needed on fizzler items to prevent crashes.
+- Start Enabled - Chooses whether or not the fizzler starts on.
+- Start Reversed - Chooses whether or not the laser field starts on.
 
 ## Gallery
 

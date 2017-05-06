@@ -8,8 +8,8 @@ They can be used as death traps, or as a way to destroy turrets.
 
 ## Properties
 
-- Connect to... - Allows you to connect this item to another, via inputs and outputs. *Connection Visibility*
- controls how this connection appears, and *Remove Connections* will remove an existing connection.
+- Connect to... - Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
+    - This item supports inputs, to enable/disable the crusher.
 - Start Enabled - Makes the crusher start on. It will turn off when the input is activated.
 
 ## Gallery

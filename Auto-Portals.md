@@ -7,8 +7,9 @@ Auto portals can be placed on any surface, and will make the tile it's on portal
 ## Properties
 
 
-- Connect to... \- Standard connection property. Allows you to connect the item to a button etc. using antlines, signage, or no connection at all. Also has Connection Visibility and Remove Connections.
-- Button Type \- Allows you to choose between three versions of this item. Weighted is an orange portal, Cube is a blue portal, and Sphere is an unused variant which does nothing when activated.
+- Connect to... - Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
+    - This item supports inputs, to toggle the portal on and off.
+- Button Type - Allows you to choose between three versions of this item. Weighted is an orange portal, Cube is a blue portal, and Sphere is an unused variant which does nothing when activated.
 
 ## Gallery ##
 

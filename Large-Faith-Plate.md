@@ -6,8 +6,9 @@ Large Faith Plates can be placed on any surface. When placed, the player will al
 
 ## Properties
 
-- Connect to... \- Standard connection property. Allows you to connect the item to a button etc. using antilines, signage, or no connection at all. Also has Connection Visibility and Remove Connections.
-- Start Enabled \- Makes the item start on. It will turn off when the input is activated.
+- Connect to... - Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
+    - This item supports inputs, to toggle the plate on/off.
+- Start Enabled - Makes the item start on. It will turn off when the input is activated.
 
 ## Gallery
 

@@ -7,7 +7,8 @@ The Matter Inquisition Field will fizzle objects which pass through, but will no
 
 ## Properties 
 
-* Connect to... - Standard connection property. Allows you to connect the item to a button etc. using antilines, signage, or no connection at all. Also has Connection Visibility and Remove Connections. This item accepts inputs (to turn on/off).
+* Connect to... - Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
+    * This item supports inputs, to enable/disable the field.
 * Hazard Type - This doesn't do anything, this option is needed on fizzler items to prevent crashes.
 * Start Enabled - Chooses whether or not the fizzler starts on. Defaults to true.
 

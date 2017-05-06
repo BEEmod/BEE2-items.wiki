@@ -9,7 +9,8 @@ The Compressed Smoke Field blocks players and portals, however it does not block
 
 ## Properties 
 
-* Connect to... - Standard connection property. Allows you to connect the item to a button etc. using antilines, signage, or no connection at all. Also has Connection Visibility and Remove Connections. This item accepts inputs (to turn on/off)
+* Connect to... - Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
+    * This item supports inputs, to toggle the field on/off.
 * Hazard Type - This doesn't do anything, this option is needed on fizzler items to prevent crashes.
 * Start Enabled - Chooses whether or not the fizzler starts on
 
@@ -18,5 +19,5 @@ The Compressed Smoke Field blocks players and portals, however it does not block
 
 ![csf](https://cloud.githubusercontent.com/assets/17834689/16079551/612a31b0-3304-11e6-82f7-61ed7f279a13.png)
 
-The palette image for the Compressed Smoke Field
+The palette icon for the Compressed Smoke Field
 

@@ -6,9 +6,11 @@ The SR Latch is invisible in-game and appears as an [[Invisible NOT Gate|Logic G
 
 ## Properties
 
-- Connect to... \- Standard connection property. Allows you to connect the item to a button etc. using antilines, signage, or no connection at all. Also has Connection Visibility and Remove Connections.
-- Button Type \- Allows you to choose between Input A/B or the SR Latch
-- Start Enabled \- Makes the SR Latch start on.
+- Connect to... - Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
+    - This item supports inputs, to either set or reset the latch depending on which input is used.
+	- This item supports outputs, which activate when the latch is set on.
+- Button Type - Allows you to choose between Input A/B or the SR Latch
+- Start Enabled - Makes the SR Latch start on.
 
 ## Gallery
 
