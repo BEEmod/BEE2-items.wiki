@@ -1,6 +1,5 @@
-**Coming soon!** *This article is about an upcoming feature. However, it is available on the `dev` branch.*
 
-The Closed Solid Field is an upcoming item in BEE2.4 created by TheDarkBomber. It is a grey fizzler which blocks everything. Closed Solid Field can be shortened to CSFi.
+The Closed Solid Field is an item in BEE2.4 created by TheDarkBomber. It is a grey fizzler which blocks everything. Closed Solid Field can be shortened to CSFi.
 
 ## Usage
 
@@ -18,4 +17,8 @@ The Closed Solid Field blocks everything, including excursion funnels, lasers, l
 ![csfi](https://raw.githubusercontent.com/BEEmod/BEE2-items/dev/packages/tdb_csfi/resources/BEE2/items/clean/tdb/csfi.png)
 
 Closed Solid Field palette icon.
+
+## Bugs
+
+This fizzler displays missing textures when it's more wide.
 
