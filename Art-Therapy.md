@@ -7,7 +7,7 @@
 - Music: Random PeTI
 - Voice: Art Therapy GLaDOS
 - Skybox: 3D - Art Therapy Reservoir
-- Eelvator Video: *Not present*
+- Elevator Video: *Not present*
 
 ## Official Description
 
