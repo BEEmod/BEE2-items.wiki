@@ -340,7 +340,7 @@ Determine the type of a grid position.
 
 If the value is single value, that should be the type.
 Otherwise, the value should be a block with 'offset' and 'type' values.
-The offset is in block incrments, with 0 0 0 equal to the mounting surface.
+The offset is in block increments, with 0 0 0 equal to the mounting surface.
 
 The type should be a space-seperated list of locations:
 * VOID (Outside the map)
@@ -556,7 +556,7 @@ will be 2x2x2 units large, and always set to be non-solid.
    the options `Output`, `Target`, `Input`, `Param` and `Delay`. If
    `Inst_targ` is defined, it will be used with the input to construct
    an instance proxy input. If `OnceOnly` is set, the output will be
-   deleted when fired.  
+   deleted when fired.
 
 Permitted entities:
    * `func_rotating`
@@ -615,8 +615,8 @@ textures as needed.
 
 Import a template VMF file, retexturing it to match orientation.
 
-It will be placed overlapping the given instance.  
-Options:  
+It will be placed overlapping the given instance.
+Options:
 - ID: The ID of the template to be inserted. Add visgroups to additionally
         add after a colon, comma-seperated (temp_id:vis1,vis2)
 - force: a space-seperated list of overrides. If 'white' or 'black' is
@@ -938,6 +938,7 @@ Options:
 
 Add another instance on top of this one.
 
+If a single value, this sets only the filename.
 Values:
     File: The filename.
     Fixup Style: The Fixup style for the instance. '0' (default) is
