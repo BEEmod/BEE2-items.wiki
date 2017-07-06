@@ -14,6 +14,12 @@ Find the locations of panels, used for FaithBullseye.
 We need to locate indicator panels, so they aren't overwritten.
     
 
+#### `"link_cubes"` (-750):
+
+Determine the cubes set based on instance settings.
+
+This sets data, but doesn't implement the changes.
+
 #### `"add_fizz_borders"` (-250):
 
 Generate overlays at the top and bottom of fizzlers.
@@ -112,6 +118,10 @@ This does not apply to coop. It checks the 'blueportal' and
 - The two relays '@player_has_blue' and '@player_has_oran' will be
   triggered OnMapSpawn if the player has those portals.
 
+#### `"generate_cubes"` (750):
+
+After other conditions are run, generate cubes.
+
 #### `"add_screenshot_logic"` (750):
 
 If the screenshot type is 'auto', add in the needed ents.
@@ -134,7 +144,7 @@ Displays text when executed, for debugging conditions.
 If the text ends with an '=', the instance will also be displayed.
 As a flag, this always evaluates as true.
 
-#### `ColoredCube`:
+#### `ColoredCube` (Deprecated): 
 
 Allows coloring a cube or dropper.
 
@@ -151,6 +161,32 @@ This must be executed after the `MarkLocking` results have run.
 #### `random`:
 
 Randomly is either true or false.
+
+
+---------
+
+### Cubes/Droppers
+
+#### `CubeType`:
+
+Check if an instance is/should be a cube.
+
+This is only valid on ITEM_BOX_DROPPER, ITEM_CUBE, and items marked as
+a custom dropperless cube.
+The value should be the ID of a cube type, or the following special values:
+
+* `<any>`: Any kind of cube item
+* `<none>`: Not a cube item
+* `<companion>`: A cube marked as companion-like.
+* `<dropper>`: The dropper half of a pair.
+* `<cube>`: The cube half of a pair.
+
+#### `DropperColor`:
+
+Detect the color of a cube on droppers.
+
+This is True if the cube is coloured. The value should be a $fixup
+which will have the tint copied into it.
 
 
 ---------
@@ -448,7 +484,7 @@ Instances:
     Support_Goo: A floor support, designed for goo pits.
     Single_Wall: A section connecting to an East wall.
 
-#### `_CubeColoriser`:
+#### `_CubeColoriser` (Deprecated):
 
 Allows recoloring cubes placed at a position.
 
@@ -556,7 +592,7 @@ will be 2x2x2 units large, and always set to be non-solid.
    the options `Output`, `Target`, `Input`, `Param` and `Delay`. If
    `Inst_targ` is defined, it will be used with the input to construct
    an instance proxy input. If `OnceOnly` is set, the output will be
-   deleted when fired.
+   deleted when fired.  
 
 Permitted entities:
    * `func_rotating`
@@ -615,8 +651,8 @@ textures as needed.
 
 Import a template VMF file, retexturing it to match orientation.
 
-It will be placed overlapping the given instance.
-Options:
+It will be placed overlapping the given instance.  
+Options:  
 - ID: The ID of the template to be inserted. Add visgroups to additionally
         add after a colon, comma-seperated (temp_id:vis1,vis2)
 - force: a space-seperated list of overrides. If 'white' or 'black' is
@@ -671,6 +707,31 @@ other.
 Generate a trigger underneath coop checkpoint items
 
     
+
+
+---------
+
+### Cubes/Droppers
+
+#### `CubeAddon`:
+
+**Aliases:** `DropperAddon`  
+
+Attach an addon to an item.
+
+#### `CubeFilter`:
+
+Given a set of cube-type IDs, generate a filter for them.
+
+Each cube should be the name of an ID, with '!' before to exclude it.
+It succeeds if a target is any of the included types, and not any of the
+excluded types (exclusions override inclusion).
+The IDs may also be:
+* <any> to detect all cube types (including franken)
+* <companion> to detect 'companion' items.
+* <sphere> to detect sphere-type items.
+
+The 'resultvar' fixup will be set to the name to use.
 
 
 ---------
@@ -745,11 +806,12 @@ Values:
 Use a template to insert one or more overlays on a surface.
 
 Options:
-    - ID: The template ID. Brushes will be ignored.
-    - Replace: old -> new material replacements
-    - Face_pos: The offset of the brush face.
-    - Normal: The direction of the brush face.
-    - Offset: An offset to move the overlays by.
+
+- ID: The template ID. Brushes will be ignored.
+- Replace: old -> new material replacements.
+- Face_pos: The offset of the brush face.
+- Normal: The direction of the brush face.
+- Offset: An offset to move the overlays by.
 
 #### `createEntity`:
 
@@ -919,7 +981,7 @@ Link a cube and dropper together, to preplace the cube at a location.
 
 #### `addGlobal`:
 
-Add one instance in a location.
+Add one instance in a specific location.
 
 Options:
     allow_multiple: Allow multiple copies of this instance. If 0, the
@@ -928,9 +990,11 @@ Options:
           be given a name of the form 'inst_1234'.
     file: The filename for the instance.
     Angles: The orientation of the instance (defaults to '0 0 0').
-    Origin: The location of the instance (defaults to '0 0 -10000').
     Fixup_style: The Fixup style for the instance. '0' (default) is
         Prefix, '1' is Suffix, and '2' is None.
+    Position: The location of the instance. If not set, it will be placed
+        in a 128x128 nodraw room somewhere in the map. Objects which can
+        interact with nearby object should not be placed there.
 
 #### `addOverlay`:
 

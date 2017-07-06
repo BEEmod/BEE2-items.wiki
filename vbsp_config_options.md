@@ -239,6 +239,11 @@ sealed from the void.
 ## `model_changer_loc`(`-2400 -2800 -256`) (Vector)
 Location of the model changer instance (if used).
 
+## `global_ents_loc`(`-2400 0 0`) (Vector)
+Location of global entities.
+
+A 128x128 room is added there, and logic ents are added inside.
+
 ## `bee2_loc` (Text)
 (Automatic) The location of the BEE2 application.
 
