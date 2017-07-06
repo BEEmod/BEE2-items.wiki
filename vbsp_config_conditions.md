@@ -171,7 +171,7 @@ Randomly is either true or false.
 
 Check if an instance is/should be a cube.
 
-This is only valid on ITEM_BOX_DROPPER, ITEM_CUBE, and items marked as
+This is only valid on `ITEM_BOX_DROPPER`, `ITEM_CUBE`, and items marked as
 a custom dropperless cube.
 The value should be the ID of a cube type, or the following special values:
 
@@ -185,7 +185,7 @@ The value should be the ID of a cube type, or the following special values:
 
 Detect the color of a cube on droppers.
 
-This is True if the cube is coloured. The value should be a $fixup
+This is `True` if the cube is coloured. The value should be a `$fixup`
 which will have the tint copied into it.
 
 
@@ -209,28 +209,28 @@ Use the NOT flag to invert if needed.
 
 Checks the selected music ID.
 
-Use "<NONE>" for no music.
+Use `<NONE>` for no music.
 
 #### `Game`:
 
 Checks which game is being modded.
 
 Accepts the following aliases instead of a Steam ID:
- - PORTAL2
- - APTAG
- - ALATAG
- - TAG
- - Aperture Tag
- - TWTM,
- - Thinking With Time Machine
- - DEST_AP
- - Destroyed Aperture
+- PORTAL2
+- APTAG
+- ALATAG
+- TAG
+- Aperture Tag
+- TWTM,
+- Thinking With Time Machine
+- DEST_AP
+- Destroyed Aperture
 
 #### `has_char`:
 
 Checks to see if the given charcter is present in the voice pack.
 
-"<NONE>" means no voice pack is chosen.
+`<NONE>` means no voice pack is chosen.
 This is case-insensitive, and allows partial matches - 'Cave' matches
 a voice pack with 'Cave Johnson'.
 
@@ -238,13 +238,13 @@ a voice pack with 'Cave Johnson'.
 
 Checks to see if the Cave Portrait option is set for the given
 
-skin pack.
+voice pack.
 
 #### `ifMode`:
 
 **Aliases:** `iscoop`, `gamemode`  
 
-Checks if the game mode is "SP" or "COOP".
+Checks if the game mode is `SP` or `COOP`.
     
 
 #### `ifPreview`:
@@ -254,10 +254,10 @@ Checks if the game mode is "SP" or "COOP".
 Checks if the preview mode status equals the given value.
 
 If preview mode is enabled, the player will start before the entry
-door, and restart the map after reaching the exit door. If false,
+door, and restart the map after reaching the exit door. If `False`,
 they start in the elevator.
 
-Preview mode is always False when publishing.
+Preview mode is always `False` when publishing.
 
 #### `hasExitSignage`:
 
@@ -267,9 +267,10 @@ Check to see if either exit sign is present.
 
 Check if an item config panel value matches another value.
 
-ID is the ID of the group. Name is the name of the widget.
-If UseTimer is true, it uses $timer_delay to choose the value to use.
-Value is the value to compare to.
+* `ID` is the ID of the group.
+* `Name` is the name of the widget.
+* If `UseTimer` is true, it uses `$timer_delay` to choose the value to use.
+* `Value` is the value to compare to.
 
 
 ---------
@@ -294,10 +295,10 @@ Checks if the given instance is present anywhere in the map.
 
 Checks if the $replace value matches the given value.
 
-The flag value follows the form "$start_enabled == 1", with or without
-the $.
-The operator can be any of '=', '==', '<', '>', '<=', '>=', '!='.
-If ommitted, the operation is assumed to be ==.
+The flag value follows the form `$start_enabled == 1`, with or without
+the `$`.
+The operator can be any of `=`, `==`, `<`, `>`, `<=`, `>=`, `!=`.
+If omitted, the operation is assumed to be `==`.
 
 
 ---------
@@ -337,38 +338,38 @@ Check that a instance is pointed in a direction.
 
 The value should be either just the angle to check, or a block of
 options:
-- Angle: A unit vector (XYZ value) pointing in a direction, or some
-    keywords: +z, -y, N/S/E/W, up/down, floor/ceiling, or walls
-- From_dir: The direction the unrotated instance is pointed in.
+- `Angle`: A unit vector (XYZ value) pointing in a direction, or some
+    keywords: `+z`, `-y`, `N`/`S`/`E`/`W`, `up`/`down`, `floor`/`ceiling`, or `walls` for any wall side.
+- `From_dir`: The direction the unrotated instance is pointed in.
     This lets the flag check multiple directions
-- Allow_inverse: If true, this also returns True if the instance is
+- `Allow_inverse`: If true, this also returns True if the instance is
     pointed the opposite direction .
 
 #### `posIsSolid`:
 
 Checks to see if a wall is present at the given location.
 
-- Pos is the position of the brush, where `0 0 0` is the floor-position
+- `Pos` is the position of the brush, where `0 0 0` is the floor-position
    of the brush.
-- Dir is the normal the face is pointing. (0 0 -1) is 'up'.
-- Type defines the type the brush must be:
-  - "Any" requires either a black or white brush.
-  - "None" means that no brush must be present.
-  - "White" requires a portalable surface.
-  - "Black" requires a non-portalable surface.
-- SetVar defines an instvar which will be given a value of "black",
-  "white" or "none" to allow the result to be reused.
-- If gridPos is true, the position will be snapped so it aligns with
-  the 128 brushes (Useful with fizzler/light strip items).
-- RemoveBrush: If set to 1, the brush will be removed if found.
-  Only do this to EmbedFace brushes, since it will remove the other
+- `Dir` is the normal the face is pointing. `(0 0 -1)` is up.
+- `Type` defines the type the brush must be:
+  - `Any` requires either a black or white brush.
+  - `None` means that no brush must be present.
+  - `White` requires a portalable surface.
+  - `Black` requires a non-portalable surface.
+- `SetVar` defines an instvar which will be given a value of `black`,
+  `white` or `none` to allow the result to be reused.
+- If `gridPos` is true, the position will be snapped so it aligns with
+  the 128 grid (Useful with fizzler/light strip items).
+- `RemoveBrush`: If set to `1`, the brush will be removed if found.
+  Only do this to `EmbedFace` brushes, since it will remove the other
   sides as well.
 
 #### `PosIsGoo`:
 
 Check to see if a given location is submerged in goo.
 
-0 0 0 is the origin of the instance, values are in 128 increments.
+`0 0 0` is the origin of the instance, values are in `128` increments.
 
 #### `BlockType`:
 
@@ -379,21 +380,21 @@ Otherwise, the value should be a block with 'offset' and 'type' values.
 The offset is in block increments, with 0 0 0 equal to the mounting surface.
 
 The type should be a space-seperated list of locations:
-* VOID (Outside the map)
-* SOLID (Full wall cube)
-* EMBED (Hollow wall cube)
-* AIR (Inside the map, may be occupied by items)
-* OCCUPIED (Known to be occupied by items)
-* PIT (Bottomless pits, any)
-  * PIT_SINGLE (one-high)
-  * PIT_TOP
-  * PIT_MID
-  * PIT_BOTTOM
-* GOO
-  * GOO_SINGLE (one-deep goo)
-  * GOO_TOP (goo surface)
-  * GOO_MID
-  * GOO_BOTTOM (floor)
+* `VOID` (Outside the map)
+* `SOLID` (Full wall cube)
+* `EMBED` (Hollow wall cube)
+* `AIR` (Inside the map, may be occupied by items)
+* `OCCUPIED` (Known to be occupied by items)
+* `PIT` (Bottomless pits, any)
+  * `PIT_SINGLE` (one-high)
+  * `PIT_TOP`
+  * `PIT_MID`
+  * `PIT_BOTTOM`
+* `GOO`
+  * `GOO_SINGLE` (one-deep goo)
+  * `GOO_TOP` (goo surface)
+  * `GOO_MID`
+  * `GOO_BOTTOM` (floor)
 
 <!------->
 # Results
@@ -723,13 +724,13 @@ Attach an addon to an item.
 
 Given a set of cube-type IDs, generate a filter for them.
 
-Each cube should be the name of an ID, with '!' before to exclude it.
+Each cube should be the name of an ID, with `!` before to exclude it.
 It succeeds if a target is any of the included types, and not any of the
 excluded types (exclusions override inclusion).
 The IDs may also be:
-* <any> to detect all cube types (including franken)
-* <companion> to detect 'companion' items.
-* <sphere> to detect sphere-type items.
+* `<any>` to detect all cube types (including franken)
+* `<companion>` to detect 'companion' items.
+* `<sphere>` to detect sphere-type items.
 
 The 'resultvar' fixup will be set to the name to use.
 
@@ -752,13 +753,13 @@ Customise the output antline texture, toggle instances.
 
 This allows adding extra outputs between the instance and the toggle.
 Values:
-    straight: The straight overlay texture.
-    corner: The corner overlay texture.
-    straightFloor: Alt texture used on straight floor segements (P1 style)
-    cornerFloor: Alt texture for floor corners (P1 style)
+    `straight`: The straight overlay texture.
+    `corner`: The corner overlay texture.
+    `straightFloor`: Alt texture used on straight floor segements (P1 style)
+    `cornerFloor`: Alt texture for floor corners (P1 style)
       If these aren't set, the wall textures will be used.
-    instance: Use the given indicator_toggle instance instead
-    addOut: A set of additional ouputs to add, pointing at the
+    `instance`: Use the given `indicator_toggle` instance instead
+    `addOut`: A set of additional outputs to add, pointing at the
       toggle instance
 
 #### `changeOutputs`:
@@ -766,35 +767,35 @@ Values:
 Switch the outputs on an instance.
 
 Each child is a original -> replace value. These match the values
-in editoritems.txt. Use a blank value to indicate it should be deleted.
+in `editoritems.txt`. Use a blank value to indicate it should be deleted.
 
 #### `changeInputs`:
 
 Switch the inputs for an instance.
 
 Each child is an input to replace. The name is the original input, matching
-the values in editoritems.txt. If 'inst_in' is set, this is the local entity
+the values in `editoritems.txt`. If `inst_in` is set, this is the local entity
 to trigger via proxy (otherwise it controls the instance). 'input',
-'params', 'delay', and 'only_once' match the values in Hammer.
+`params`, `delay`, and `only_once` match the values in Hammer.
 
 Use empty quotes instead of a block to indicate it should be deleted.
 This replaces all outputs which target this instance name.
 
 #### `faithMods`:
 
-Modify the trigger_catrapult that is created for ItemFaithPlate items.
+Modify the `trigger_catapult` that is created for `ItemFaithPlate` items.
 
 Values:
-    - raise_trig: Raise or lower the trigger_catapults by this amount.
-    - angled_targ, angled_in: Instance entity and input for angled plates
-    - straight_targ, straight_in: Instance entity and input for
+    - `raise_trig`: Raise or lower the `trigger_catapult`s by this amount.
+    - `angled_targ`, `angled_in`: Instance entity and input for angled plates
+    - `straight_targ`, `straight_in`: Instance entity and input for
         straight plates
-    - instvar: A $replace value to set to either 'angled' or '
+    - `instvar`: A $replace value to set to either 'angled' or '
         'straight'.
-    - enabledVar: A $replace value which will be copied to the main
+    - `enabledVar`: A `$replace` value which will be copied to the main
         trigger's Start Disabled value (and inverted).
-    - trig_temp: An ID for a template brush to add. This will be offset by
-        the trigger's position (in the case of the 'helper' trigger).
+    - `trig_temp`: An ID for a template brush to add. This will be offset by
+        the trigger's position (in the case of the `helper` trigger).
 
 
 ---------
@@ -912,7 +913,7 @@ Values:
 
 Set Style Vars.
 
-The value should be set of "SetTrue" and "SetFalse" keyvalues.
+The value should be a set of `SetTrue` and `SetFalse` keyvalues.
 
 #### `has`:
 
@@ -925,16 +926,17 @@ be present for syntax reasons.
 
 Precache the given model for switching.
 
-This places it as a prop_dynamic_override.
+This places it as a `prop_dynamic_override`.
 
 #### `GetItemConfig`:
 
 Load a config from the item config panel onto a fixup.
 
-ID is the ID of the group. Name is the name of the widget, and resultVar
-is the location to store. If UseTimer is true, it uses $timer_delay to
-choose the value to use. Default is the default value, if the config
-isn't found.
+* `ID` is the ID of the group.
+* `Name` is the name of the widget.
+* `resultVar` is the location to store the value into.
+* If `UseTimer` is true, it uses `$timer_delay` to choose the value to use.
+* `Default` is the default value, if the config isn't found.
 
 
 ---------
@@ -946,14 +948,14 @@ isn't found.
 Add an output from an instance to a global or local name.
 
 Values:
-- output: The output name.Can be <ITEM_ID:activate> or <ITEM_ID:deactivate>
+- `output`: The output name. Can be `<ITEM_ID:activate>` or `<ITEM_ID:deactivate>`
   to lookup that item type.
-- target: The name of the target entity
-- input: The input to give
-- parm: Parameters for the input
-- delay: Delay for the output
-- only_once: True to make the input last only once (overrides times)
-- times: The number of times to trigger the input
+- `target`: The name of the target entity
+- `input`: The input to give
+- `parm`: Parameters for the input
+- `delay`: Delay for the output
+- `only_once`: True to make the input last only once (overrides times)
+- `times`: The number of times to trigger the input
 
 #### `MarkLocking`:
 
@@ -964,13 +966,13 @@ item resets. This must be executed before `LockingIO`.
 
 This only applies if `$connectioncount` is 1.
 
-#### `_MarkLinkedCube`:
+#### `_MarkLinkedCube` (Deprecated):
 
 Marks a cube to link it to a dropper.
 
 This assumes some things about the item.
 
-#### `LinkedCubeDropper`:
+#### `LinkedCubeDropper` (Deprecated):
 
 Link a cube and dropper together, to preplace the cube at a location.
 
@@ -1067,8 +1069,8 @@ lookup.
 
 Set an instance variable to the given value.
 
-Values follow the format "$start_enabled 1", with or without the $.
-"$out $in" will copy the value of $in into $out.
+Values follow the format `$start_enabled 1`, with or without the `$`.
+`$out $in` will copy the value of `$in` into `$out`.
 
 #### `mapInstVar`:
 
@@ -1094,31 +1096,32 @@ Generate a instvar with an instance-local name.
 
 Useful with AddOutput commands, or other values which use
 targetnames in the parameter.
-The result takes the form "<prefix><instance name>[-<local>]<suffix>".
+The result takes the form `<prefix><instance name>[-<local>]<suffix>`.
 
 #### `replaceInstance`:
 
 Replace an instance with another entity.
 
-'keys' and 'localkeys' defines the new keyvalues used.
-'targetname' and 'angles' are preset, and 'origin' will be used to offset
+`keys` and `localkeys` defines the new keyvalues used.
+`targetname` and `angles` are preset, and `origin` will be used to offset
 the given amount from the current location.
-If 'keep_instance' is true, the instance entity will be kept instead of
+If keep_instance` is true, the instance entity will be kept instead of
 removed.
 
 #### `GlobalInput`:
 
 Trigger an input either on map spawn, or when a relay is triggered.
 
-Arguments:
-    - "Input": the input to use, either a name or an instance: command.
-    - "Target": If set, a local name to send commands to.
-    - "Delay": Number of seconds to delay the input.
-    - "Name": If set the name of the logic_relay which must be triggered.
-        If not set the output will fire OnMapSpawn.
-    - "Output": The name of the output, defaulting to OnTrigger. Ignored
-        if Name is not set.
-    - "Param": The parameter for the output.
+Arguments:  
+
+- `Input`: the input to use, either a name or an `instance:` command.
+- `Target`: If set, a local name to send commands to.
+- `Delay`: Number of seconds to delay the input.
+- `Name`: If set the name of the `logic_relay` which must be triggered.
+    If not set the output will fire `OnMapSpawn`.
+- `Output`: The name of the output, defaulting to `OnTrigger`. Ignored
+    if Name is not set.
+- `Param`: The parameter for the output.
 
 #### `ScriptVar`:
 
@@ -1235,7 +1238,7 @@ Result for the camera component.
 Set a block to the given value.
 
 This should be used only if you know what is in the position.
-The offset is in block increments, with 0 0 0 equal to the mounting surface.
+The offset is in block increments, with `0 0 0` equal to the mounting surface.
 
 #### `forceUpright`:
 
@@ -1254,7 +1257,7 @@ Set the orientation of an instance to a certain angle.
 
 Translate the instance locally by the given amount.
 
-The special values <piston>, <piston_bottom> and <piston_top> can be
+The special values `<piston>`, `<piston_bottom>` and `<piston_top>` can be
 used to offset it based on the starting position, bottom or top position
 of a piston platform.
 
@@ -1262,7 +1265,7 @@ of a piston platform.
 
 Calculate the distance between this item and the opposing wall.
 
-The value is stored in the $var specified by the property value.
+The value is stored in the `$var` specified by the property value.
 Alternately it is set by `ResultVar`, and `offset` adds or subtracts to the value.
 `GooCollide` means that it will stop when goo is found, otherwise it is
 ignored.
