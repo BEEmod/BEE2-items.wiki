@@ -1,9 +1,5 @@
 <!-- Don't edit. This is generated from text in the compiler code. -->
 
-# Conditions List
-
-This is a list of all condition flags and results in the current release.
-
 # MetaConditions
 #### `"find_panel_locs"` (-1000):
 
