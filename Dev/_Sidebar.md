@@ -1,7 +1,7 @@
 * [[Home]]
 * [[Package Format]]
 * [[editoritems.txt]]
-* [[vbsp_config.cfg]]
+* [[vbsp_config]]
     * [[Conditions|vbsp_config_conditions]]
     * [[Style Options|vbsp_config_options]]
     * [[Fizzlers|vbsp_config_fizzler]]
