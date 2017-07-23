@@ -21,6 +21,4 @@ Moved to [[SR Latch]]
 
 - Delayer
 
-![Delayer](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/tspen/timers/resources/BEE2/items/logic/tspen/timer/delayer.png)
-
-**To-do:** Create [[Delayer]]
+Moved to [[Delayer]]
