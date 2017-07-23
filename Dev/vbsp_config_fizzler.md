@@ -12,18 +12,38 @@ Fizzlers or Laserfields require a large amount of configuration information, whi
 			"ModelRight" "..."
 			"Base_Inst"  "..."
 			
+			"OutActivate"  "instance:on_rl;OnTrigger"
+			"OutDectivate" "instance:off_rl;OnTrigger"
+			
+			"TemplateBrush"
+				{
+				"Left"   "LEFT_TEMPLATE_ID"
+				"Right"  "RIGHT_TEMPLATE_ID"
+				"Short"  "SHORT_TEMPLATE_ID"
+				
+				"Keys"
+					{
+					...
+					}
+				"LocalKeys"
+					{
+					...
+					}
+				}
+			
 			"Brush"
 				{
 				"Name"          "cleanser"
 				"Side_tint"     "55 100 110"
 				"Side_alpha"    "0.5"
 				
-			    "tex_center"    "effects/fizzler_center"
-			    "tex_left"      "effects/fizzler_l"
-			    "tex_right"     "effects/fizzler_r"
-			    "tex_short"     "effects/fizzler"
-			    "tex_trigger"   "tools/toolstrigger"
-			    "tex_fitted"	"effects/laserplane"
+				"tex_center"    "effects/fizzler_center"
+				"tex_left"      "effects/fizzler_l"
+				"tex_right"     "effects/fizzler_r"
+				"tex_short"     "effects/fizzler"
+				"tex_trigger"   "tools/toolstrigger"
+				"tex_fitted"    "effects/laserplane"
+				
 				
 				"Keys"
 					{
@@ -34,6 +54,11 @@ Fizzlers or Laserfields require a large amount of configuration information, whi
 					{
 					"target" "blah"
 					}
+					
+				"Singular" "1"
+					
+				"Mat_mod_name" "mat_mod"
+				"Mat_Mod_Var"  "$outputintensity"
 				}
 			}
 		}
@@ -52,6 +77,7 @@ Fizzlers or Laserfields require a large amount of configuration information, whi
 	* `PAIRED`: Each pair of emitters gets the same random number suffix, but distinct to all other models. 
 	* `LOCAL`: Use just the suffix. 
 * `Base_Inst`: If set, alters the fizzler base/logic instance. This allows different instances for fizzlers and laserfields.
+* `OutActivate`, `OutDectivate`: Set to values like in editoritems. If set, a Fizzler Output Relay is useable to fire these outputs to other items.
 * `Brush`: For each of these, a brush is generated.
 	* `Name`: The instance-local name to use.
 	* `Singular`: If true, one brush entity is shared among all the emitter pairs. If false, each row gets a different brush entity. This should be true for non-`trigger_portal_cleanser`s, to save on entity costs.
@@ -63,3 +89,9 @@ Fizzlers or Laserfields require a large amount of configuration information, whi
 		* `trigger`: A single brush is used, with all sides textured with this material. This is intended for  triggers and clips, producing a nicer Hammer appearance. The side tint is not permitted or useful with this type.
 	* `Keys`: The keyvalues applied to the brush entity. `classname` is essential to specify the entity class. `origin` and `targetname` are automatically set.
 	* `LocalKeys`: Additional keyvalues, which should have their names fixed up to be local to the base instance.
+	* `Mat_Mod_Name`: Local name for a material_modify_control entity generated to alter vars on the textures. `Singular` must be active for this to work.
+	* `Mat_Mod_Var`: Material modify variable to modify via material_modify_control.
+* `TemplateBrush`: Only one can be present - this generates a single brush ent from several templates.
+	* `Left`, `Right`: Paired templates for each emitter side.
+	* `Short`: If specified, used once for 128x128 items.
+	* `Keys`, `LocalKeys`: Sets the keyvalues used by the entity.
