@@ -2,28 +2,32 @@ This is a list of answers for questions that have been asked by users. If you ar
 
 Can't find the answer you're looking for? Ask questions on [Discord](https://discord.me/beemod), and the answer will be added here.
 
-**Why aren't tspenAddons in BEE2.4?**
+#### Why aren't tspenAddons in BEE2.4?
 
 This is in progress. See [#95](https://github.com/BEEmod/BEE2-items/issues/95).
 
-**When will the new style *x* be released?**
+#### When will the new style *x* be released?
 
 New styles are planned for future versions. See [[Upcoming Features]].
 
-**What's the difference between Regular Faith Plates and Mechanical Faith Plates, or Regular buttons and Non-Embedded buttons?**
+#### What's the difference between Regular Faith Plates and Mechanical Faith Plates, or Regular buttons and Non-Embedded buttons?
 
 These only affect Old Aperture styles. In these styles, Faith Plates are made of gel. Switching to Mechanical will change this to a prototype faith plate. 
 
-Non-Embedded buttons only affect 1950s and 1960s. In these styles, Floor Buttons are embedded in the ground, which may cause placement errors with items below. Non-Embedded disables this, and puts the buttons directly on the floor.
+Non-Embedded buttons only affect 1950s and 1960s. In these styles, Floor Buttons are embedded in the ground, which may cause placement errors with items below. Non-Embedded disables this, and puts the buttons directly on the floor. 1970s and 1980s never have embedded buttons.
 
-**How do I use Catwalks, Vactubes, or Unstationary Scaffolds?**
+#### How do I use Catwalks, Vactubes, or Unstationary Scaffolds?
 
 To use these items, you will need to connect them together with antlines. For catwalks, place an item at each corner, and connect them. For Vactubes and Unstationary Scaffolds, see their wiki pages: [[Vactubes]] and [[Unstationary Scaffold]].
 
-**When is the next update for BEE2.4?**
+#### When is the next update for BEE2.4?
 
 Updates are released every few months. But if you can't wait that long, or you want to test new features before they're released, then you can check the README and install the development version.
 
-**Can you add Adhesion Gel to BEE2.4?**
+#### Can you add Adhesion Gel to BEE2.4?
 
 No. Adhesion Gel was replaced with Reflection Gel in the Peer Review update. Although it is possible to implement, it wouldn't be practical for a PeTI map. See [#426](https://github.com/BEEmod/BEE2-items/issues/426)
+
+#### What are "Gitter archives" (linked on the Discord server)
+
+Gitter is a chat website/program much like Discord, the difference being that Gitter is specifically designed to work with GitHub. We switched to using Discord because it allows you much more control over permissions, channels, etc, and is also just designed better overall. Unfortunately it wasn't possible for us to copy messages over, with Discord and Gitter being completely separate, so we've kept archives of the Gitter chats in case you want to view the old messages.
