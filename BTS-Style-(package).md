@@ -16,9 +16,9 @@ Behind the scenes maps, outside of the test chambers. These maps require you to 
 
 ### Voice Packs
 
-**BTS Announcer**
+**BTS Announcer** (until Pr26)
 
-The Announcer, with lines suitable for BTS levels. This voice pack doesn't actually have any lines yet, so don't use it.
+The Announcer, with lines suitable for BTS levels. This voice pack doesn't actually have any lines, so don't use it.
 
 ### Skyboxes
 
