@@ -17,6 +17,8 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 - [[Logic Gates]]
 - [[Input A and B]]
 - [[SR Latch]]
+- [[Toggle Latch]]
+- [[Delayer]]
 
 ### Custom Fizzlers
 
