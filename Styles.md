@@ -3,7 +3,6 @@
 ## Styles
 
 - [[Clean]] \- Clean chambers after GLaDOS has finished cleaning the facility.
-- [[Original Clean]] \- Multiverse chambers built on alternate Earths.
 - [[Overgrown]] \- Plant-filled chambers like at the beginning of Portal 2, before GLaDOS was reawakened.
 - [[BTS]] \- Behind-the-scenes levels outside the testing tracks.
 - [[Portal 1]] \- Portal 1 style. Looks like the first game.
