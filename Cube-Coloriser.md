@@ -6,7 +6,7 @@ The Cube Coloriser must be placed over a cube or cube dropper to work. The timer
 
 The Cube Coloriser is useful in puzzles where cubes must be fizzled and re-spawned. It allows you to distinguish cubes, and ensure you respawn the correct one.
 
-In the Development Version, it is possible to change the selectable colors using the Item/Style Properties pane.
+The Item/Style Properties pane can be used to configure the colors used.
 
 ## Properties
 
