@@ -31,3 +31,7 @@ No. Adhesion Gel was replaced with Reflection Gel in the Peer Review update. Alt
 #### What are "Gitter archives" (linked on the Discord server)
 
 Gitter is a chat website/program much like Discord, the difference being that Gitter is specifically designed to work with GitHub. We switched to using Discord because it allows you much more control over permissions, channels, etc, and is also just designed better overall. Unfortunately it wasn't possible for us to copy messages over, with Discord and Gitter being completely separate, so we've kept archives of the Gitter chats in case you want to view the old messages.
+
+#### Can you add a bigger palette/add a scroll-bar to the palette?
+
+No. Most of PeTI is hardcoded into Portal 2, which means the palette size is fixed to 4x8 (32 items). We can't make it bigger, or add a scroll-bar. This is the same reason we can't change property names, or add new movement handles - the existing ones are hardcoded into the game.
