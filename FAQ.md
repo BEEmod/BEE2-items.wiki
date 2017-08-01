@@ -2,14 +2,6 @@ This is a list of answers for questions that have been asked by users. If you ar
 
 Can't find the answer you're looking for? Ask questions on [Discord](https://discord.me/beemod), and the answer will be added here.
 
-#### Why aren't tspenAddons in BEE2.4?
-
-This is in progress. See [#95](https://github.com/BEEmod/BEE2-items/issues/95).
-
-#### When will the new style *x* be released?
-
-New styles are planned for future versions. See [[Upcoming Features]].
-
 #### What's the difference between Regular Faith Plates and Mechanical Faith Plates/Regular buttons and Non-Embedded buttons?
 
 These only affect Old Aperture styles. In these styles, Faith Plates are made of gel. Switching to Mechanical will change this to a prototype faith plate. 
@@ -20,22 +12,38 @@ Non-Embedded buttons only affect 1950s and 1960s. In these styles, Floor Buttons
 
 To use these items, you will need to connect them together with antlines. For catwalks, place an item at each corner, and connect them. For Vactubes and Unstationary Scaffolds, see their wiki pages: [[Vactubes]] and [[Unstationary Scaffold]].
 
+## Feature Requests
+
+#### Can you add BEE2.2/tspenAddons items to BEE2.4?
+
+This is in progress. See [#95](https://github.com/BEEmod/BEE2-items/issues/95).
+
+#### When will the new style *x* be released?
+
+New styles are planned for future versions. See [[Upcoming Features]].
+
 #### When is the next update for BEE2.4?
 
 Updates are released every few months. But if you can't wait that long, or you want to test new features before they're released, then you can check the README and install the development version.
 
 #### Can you add Adhesion Gel to BEE2.4?
 
-No. Adhesion Gel was replaced with Reflection Gel in the Peer Review update. Although it is possible to implement, it wouldn't be practical for a PeTI map. See [#426](https://github.com/BEEmod/BEE2-items/issues/426)
+No. Adhesion Gel was replaced with Reflection Gel in the Peer Review update. Although it is possible to re-create it using various entities and scripts, it wouldn't be practical for a PeTI map. See [#426](https://github.com/BEEmod/BEE2-items/issues/426)
 
 #### What about \<insert custom gel type here\> gel?
 
 No, it's not possible to add custom gels.
 
-#### What are "Gitter archives" (linked on the Discord server)
-
-Gitter is a chat website/program much like Discord, the difference being that Gitter is specifically designed to work with GitHub. We switched to using Discord because it allows you much more control over permissions, channels, etc, and is also just designed better overall. Unfortunately it wasn't possible for us to copy messages over, with Discord and Gitter being completely separate, so we've kept archives of the Gitter chats in case you want to view the old messages.
-
 #### Can you add a bigger palette/add a scroll-bar to the palette?
 
 No. Most of PeTI is hardcoded into Portal 2, which means the palette size is fixed to 4x8 (32 items). We can't make it bigger, or add a scroll-bar. This is the same reason we can't change property names, or add new movement handles - the existing ones are hardcoded into the game.
+
+## [Discord](https://discord.me/beemod)
+
+#### What are "Gitter archives"?
+
+Gitter is a chat website/program much like Discord, the difference being that Gitter is specifically designed to work with GitHub. We switched to using Discord because it allows you much more control over permissions, channels, etc, and is also just designed better overall. Unfortunately it wasn't possible for us to copy messages over, with Discord and Gitter being completely separate, so we've kept archives of the Gitter chats in case you want to view the old messages.
+
+#### Why can't I invite people?
+
+To avoid having lots of unnecessary invite codes, we've disabled the ability for normal users to create new Instant Invite codes. To invite people, use our Discord.me link: https://discord.me/beemod.
