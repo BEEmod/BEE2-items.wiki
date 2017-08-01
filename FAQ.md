@@ -10,13 +10,13 @@ This is in progress. See [#95](https://github.com/BEEmod/BEE2-items/issues/95).
 
 New styles are planned for future versions. See [[Upcoming Features]].
 
-#### What's the difference between Regular Faith Plates and Mechanical Faith Plates, or Regular buttons and Non-Embedded buttons?
+#### What's the difference between Regular Faith Plates and Mechanical Faith Plates/Regular buttons and Non-Embedded buttons?
 
 These only affect Old Aperture styles. In these styles, Faith Plates are made of gel. Switching to Mechanical will change this to a prototype faith plate. 
 
 Non-Embedded buttons only affect 1950s and 1960s. In these styles, Floor Buttons are embedded in the ground, which may cause placement errors with items below. Non-Embedded disables this, and puts the buttons directly on the floor. 1970s and 1980s never have embedded buttons.
 
-#### How do I use Catwalks, Vactubes, or Unstationary Scaffolds?
+#### How do I use Catwalks/Vactubes/Unstationary Scaffolds?
 
 To use these items, you will need to connect them together with antlines. For catwalks, place an item at each corner, and connect them. For Vactubes and Unstationary Scaffolds, see their wiki pages: [[Vactubes]] and [[Unstationary Scaffold]].
 
@@ -27,6 +27,10 @@ Updates are released every few months. But if you can't wait that long, or you w
 #### Can you add Adhesion Gel to BEE2.4?
 
 No. Adhesion Gel was replaced with Reflection Gel in the Peer Review update. Although it is possible to implement, it wouldn't be practical for a PeTI map. See [#426](https://github.com/BEEmod/BEE2-items/issues/426)
+
+#### What about \<insert custom gel type here\> gel?
+
+No, it's not possible to add custom gels.
 
 #### What are "Gitter archives" (linked on the Discord server)
 
