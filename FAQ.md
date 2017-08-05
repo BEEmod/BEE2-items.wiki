@@ -12,7 +12,7 @@ Non-Embedded buttons only affect 1950s and 1960s. In these styles, Floor Buttons
 
 To use these items, you will need to connect them together with antlines. For catwalks, place an item at each corner, and connect them. For Vactubes and Unstationary Scaffolds, see their wiki pages: [[Vactubes]] and [[Unstationary Scaffold]].
 
-## Feature Requests
+## New Features
 
 #### Can you add BEE2.2/tspenAddons items to BEE2.4?
 
@@ -46,4 +46,4 @@ Gitter is a chat website/program much like Discord, the difference being that Gi
 
 #### Why can't I invite people?
 
-To avoid having lots of unnecessary invite codes, we've disabled the ability for normal users to create new Instant Invite codes. To invite people, use our Discord.me link: https://discord.me/beemod.
+To avoid having lots of unnecessary invite codes, we've disabled the ability for normal users to create new Instant Invites. To invite people, use our Discord.me link: https://discord.me/beemod.
