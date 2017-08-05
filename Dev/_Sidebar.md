@@ -5,3 +5,4 @@
     * [[Conditions|vbsp_config_conditions]]
     * [[Style Options|vbsp_config_options]]
     * [[Fizzlers|vbsp_config_fizzler]]
+    * [[Dropper Items|vbsp_config_dropperitems]]
