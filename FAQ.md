@@ -2,6 +2,8 @@ This is a list of answers for questions that have been asked by users. If you ar
 
 Can't find the answer you're looking for? Ask questions on [Discord](https://discord.me/beemod), and the answer will be added here.
 
+## Items
+
 #### What's the difference between Regular Faith Plates and Mechanical Faith Plates/Regular buttons and Non-Embedded buttons?
 
 These only affect Old Aperture styles. In these styles, Faith Plates are made of gel. Switching to Mechanical will change this to a prototype faith plate. 
