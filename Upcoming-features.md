@@ -9,7 +9,6 @@
 - [[Standing Fizzler/Laserfield]] ([#257](https://github.com/TeamSpen210/BEE2-items/issues/257))
 - [[Flux Field]] ([#490](https://github.com/TeamSpen210/BEE2-items/issues/490))
 - [[Physics Shield|Physics Repulsion Field]] (Physler/Physics Repulsion Field) ([#776](https://github.com/TeamSpen210/BEE2-items/pull/776))
-- [[Cube Cleaner]]
 
 ### Second-Party
 
