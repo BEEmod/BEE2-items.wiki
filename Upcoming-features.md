@@ -7,8 +7,6 @@
 - BEE2.2.5 Alpha
     - Most items from the old BEE2 and TeamSpen210's Addons will be implemented into BEE2.4. ([#95](https://github.com/TeamSpen210/BEE2-items/issues/95))
 - [[Standing Fizzler/Laserfield]] ([#257](https://github.com/TeamSpen210/BEE2-items/issues/257))
-- [[Flux Field]] ([#490](https://github.com/TeamSpen210/BEE2-items/issues/490))
-- [[Physics Shield|Physics Repulsion Field]] (Physler/Physics Repulsion Field) ([#776](https://github.com/TeamSpen210/BEE2-items/pull/776))
 
 ### Second-Party
 
