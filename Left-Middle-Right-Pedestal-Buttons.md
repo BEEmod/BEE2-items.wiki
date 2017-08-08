@@ -2,14 +2,14 @@ The **Left-Middle-Right Pedestal Buttons** are an upcoming item in BEE2.4 create
 
 ## Usage
 
-TO BE WRITTEN..................
+It is useful for situations where you have to use a pedestal button connected to a Piston / Track platform, having the button at the closest distance from the platform so the player don´t need to press it outside the platform´s area. Or just to use it with items such as Doors / Angled-Glass Panels to match it nicely by using their Left / Right button positions:
 
 ## Properties
 
+- **Start Reversed:** Rotates the button to face outwars / inwards. 
 - **Connect to...** Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
     - This item supports outputs, which will activate for a set duration or infinitely when the button is pressed by the player.
 - **Timer Delay:** A timer widget which allows choosing a value of 3-30 or infinite. Determines the amount of time the button should stay pressed, in seconds.
-- **Start Reversed:** Rotates the button to face inwards. Useful when the block next to the button is empty.
 
 ## Gallery
 
