@@ -85,7 +85,6 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 
 ## Developer Resources
 
-- [[vbsp_config.cfg (Configuration File)]]
 - [[vbsp_config_conditions]]
 - [[vbsp_config_options]]
 - [[info.txt]]
