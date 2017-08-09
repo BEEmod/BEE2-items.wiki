@@ -2,7 +2,11 @@ The **Left-Middle-Right Pedestal Buttons** are an upcoming item in BEE2.4 create
 
 ## Usage
 
-It is useful for situations where you have to use a pedestal button connected to a Piston / Track platform, having the button at the closest distance from the platform so the player don´t need to press it outside the platform´s area. Or just to use it with items such as Doors / Angled-Glass Panels to match it nicely by using their Left / Right button positions:
+It is useful for situations where you have to use a pedestal button connected to items such a Piston / Track platform, having the button at the closest distance from the item´s area so the player don´t need to press it being outside:
+
+![piston platform 3](https://user-images.githubusercontent.com/12244376/29144647-1ac06db2-7d30-11e7-8e04-58e4dec8e8a6.jpg)
+![piston platform 2](https://user-images.githubusercontent.com/12244376/29144841-dee8b622-7d30-11e7-8b30-701b63b98d30.jpg)
+![stairs](https://user-images.githubusercontent.com/12244376/29144657-20cc8ace-7d30-11e7-90fa-944ced49ebdb.jpg)
 
 ## Properties
 
