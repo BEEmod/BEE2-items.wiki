@@ -8,10 +8,8 @@
     - Most items from the old BEE2 and TeamSpen210's Addons will be implemented into BEE2.4. ([#95](https://github.com/TeamSpen210/BEE2-items/issues/95))
 - [[Standing Fizzler/Laserfield]] ([#257](https://github.com/TeamSpen210/BEE2-items/issues/257))
 
-### Second-Party
-
 - [[Blue Portals Pack|Blue Portals (Pack)]]
-    - Most items from Blue Portals will be implemented into BEE2.4, but are being developed separately. ([#12](https://github.com/TheDarkBomber/BEE2-items-TheDarkBomber-Contributions/issues/12))
+    - Most items from Blue Portals will be implemented into BEE2.4, but will need to use the Anniversary Edition assets when they are released.
 
 ## Styles
 
