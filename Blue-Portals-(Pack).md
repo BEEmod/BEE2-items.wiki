@@ -1,39 +1,38 @@
-**Coming Soon!** _This article is about an unreleased feature!_
+_This article is about an unreleased feature._
 
-**Second-Party!** _This article is about a second party feature. It will be integrated into BEE2.4, but is being developed separately._
 
 The Blue Portals Pack includes:
-* Most of the items from the mod!
-* A new style based on the Blue Portals Development Center.
-* The complete soundtrack.
-* Custom elements based on easter eggs from the mod and the cut sequel.
+* Assets from the Anniversary Edition
+* Most of the items from the mod
+* BPDC style
+* The complete soundtrack by The Hamster Alliance
+* Custom elements based on easter eggs from the mod and the cut sequel
 
 ## Items
 
-Items that have been confirmed are:
-
-* Heat Expulsion Release Cube (Fire Cube)
-* Heat Induction Release Cube (Ice Cube)
-* Emancipation Resistance Cube (Fizzle-Proof Cube)
-* Freighted Storage Cube (Heavy Cube)
-* Photon Induction Release Cube (Light Cube)
-* Quantum Entanglement Signal Release Cube (Activation Cube)
-* Cylindrical Cube Detection Electrical Release Device (Cube Catcher)
-* Electromagnetic Cube Resistance Device (Push Magnet)
-* Electromagnetic Cube Attraction Device (Pull Magnet)
-* Electromagnetic Antigravitational Cube Device (Float Magnet)
-* Photon Induction Electrical Release Device (Eye)
-* Gravity Expulsion Water (Red Flow)
-* Aerial Energy Expulsion Device (Fan)
-* Spacial Reflection Device (Mirror)
-* Cube Emancipation Device (Fizzler Beam)
-* Photon Emission Device (Light)
+Items slated for development include:
+* Fire Cube
+* Ice Cube
+* Unfizzlable Cube
+* Activation Cube
+* Light Cube
+* Magnet
+* Repulsor
+* Cube Activator
+* Light
+* Eye/Light Sensor
+* Mirror
+* Cube Catcher
+* Red Flow 
 * Water
-* Blue Portals Signage
+* Electric Panel
+* Frozen Buttons
+* Visible Timer
+* Fan
 
 ## Styles
 
-Styles that have been confirmed are:
+Styles that are slated for development are:
 
 * Blue Portals Development Center Style (BPDC)
 
