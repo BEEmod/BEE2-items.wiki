@@ -9,8 +9,11 @@ Fizzlers or Laserfields require a large amount of configuration information, whi
 			
 			"Model"      "..."
 			"ModelLeft"  "..."
+			"ModelLeft"  "..."
+			"ModelLeft"  "..."
 			"ModelRight" "..."
 			"Base_Inst"  "..."
+			"ModelLeft_Weight" "1, 3, 1"
 			
 			"OutActivate"  "instance:on_rl;OnTrigger"
 			"OutDectivate" "instance:off_rl;OnTrigger"
@@ -70,6 +73,7 @@ Fizzlers or Laserfields require a large amount of configuration information, whi
 	* `ModelLeft`, `ModelRight`: when specified `Model` is not used. For each pair of emitters, one of each instance will be used. This allows setting up `env_beams`, for example.
 	* `ModelSingle`: If set, 128-wide fizzlers will instead use one of these instances centered on the field.
 	* `ModelMid`: If set, one of these instances will be generated every 128 units spanning the field.
+* `Model_Weight`, `ModelMid_Weight`, etc: An option corresponding to the list of models. This applies weights to the randomisation process.
 * `ModelName`: A name local to the base instance used to name all the model instance. This allows inputs to be sent directly to it.
 * `NameType`: Specifies the method used to give names to the models:
 	* `SAME`: Use the same name as the base instance. 
