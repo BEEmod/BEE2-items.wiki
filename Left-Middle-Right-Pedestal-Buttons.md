@@ -20,11 +20,10 @@ It is useful for situations where a pedestal button is connected to an item such
 
 Palette icons:
 
-![pedestal_button_left](https://user-images.githubusercontent.com/12244376/29061697-48fed998-7bf5-11e7-9c66-c27fd7748eef.png)
-![pedestal_button_middle](https://user-images.githubusercontent.com/12244376/29061695-47d66e50-7bf5-11e7-9b3d-814c4d4b8fc9.png)
-![pedestal_button_right](https://user-images.githubusercontent.com/12244376/29061693-4684ffe4-7bf5-11e7-8e16-704724e32c92.png)
+![pedestal_button_left](https://user-images.githubusercontent.com/12244376/29451051-956fb06a-83d7-11e7-8ba2-59c9af505b6d.png)
+![pedestal_button_middle](https://user-images.githubusercontent.com/12244376/29450927-0e68b71a-83d7-11e7-9858-be0e7d585c4a.png)
+![pedestal_button_right](https://user-images.githubusercontent.com/12244376/29450932-131807d4-83d7-11e7-8b52-ff786b307d65.png)
 
 Combined palette icon:
 
-![pedestal_button_combined](https://user-images.githubusercontent.com/12244376/29061698-49e16344-7bf5-11e7-9f95-4f093df45c8e.png)
-
+![pedestal_button_combined](https://user-images.githubusercontent.com/12244376/29450937-1512961c-83d7-11e7-8e52-cb1c09b50e71.png)
