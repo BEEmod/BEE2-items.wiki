@@ -38,7 +38,7 @@ No, it's not possible to add custom gels.
 
 #### Can you add a bigger palette/add a scroll-bar to the palette?
 
-No. Most of PeTI is hardcoded into Portal 2, which means the palette size is fixed to 4x8 (32 items). We can't make it bigger, or add a scroll-bar. This is the same reason we can't change property names, or add new movement handles - the existing ones are hardcoded into the game.
+No. Most of PeTI is hardcoded into Portal 2, which means the palette size is fixed to 4x8 (32 items). We can't make it bigger, or add a scroll-bar. The game also must be reloaded to change items, meaning we can't use any tricks with swapping out items while the game is running. This is the same reason we can't change property names, or add new movement handles - the existing ones are hardcoded into the game.
 
 ## [Discord](https://discord.me/beemod)
 
