@@ -1,6 +1,6 @@
 The **High Energy Pellet** is a puzzle element from Portal 1, which has been ported to Portal 2 in the BEE2. It is a small energy ball which is fired from a launcher and moves around the chamber. It rebounds off of walls, and must be redirected using portals, cube deflectors, or angled walls/panels, into a pellet catcher. It also acts as a hazard, as any contact with the pellet will instantly kill the player. Standard yellow High Energy Pellets will explode after a short time and have to be re-dispensed from the launcher. However, passing through a portal will reset the pellet's "life". Green High Energy Pellets will last until input to their launcher is deactivated, or until they go into a catcher.
 
-The standard High Energy Pellet cannot be placed into a chamber directly, it must be fired from a catcher. Green infinite pellets can be placed into a chamber directly.
+The standard High Energy Pellet cannot be placed into a chamber directly, it must be fired from a catcher (since without a launcher, it will eventually vanish permanently). Green infinite pellets can be placed into a chamber directly.
 
 ## Related Items
 
@@ -14,7 +14,7 @@ The **High Energy Pellet Launcher** is an item which fires a standard High Energ
 
 **Main article:** [[High Energy Pellet Catcher]]
 
-The **High Energy Pellet Catcher** is an item which will infinitely activate when any High Energy Pellet touches it. It has a timer property to create a timered pellet catcher, like in Rexaura. Timered pellet catchers emit a green light, and infinite pellet catchers will emit a red light.
+The **High Energy Pellet Catcher** is an item which will infinitely activate when any High Energy Pellet touches it. It has a timer property to create a timered pellet catcher, like in Rexaura. Timered pellet catchers emit a green light, and infinite pellet catchers will emit an orange light.
 
 ### Infinite High Energy Pellet
 
