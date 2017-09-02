@@ -9,7 +9,7 @@ The Drawbridge can be used to create a bridge to another area in the puzzle. Its
 - Connect to... - Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* can be used to remove existing connections.
     - This item supports inputs, to raise/lower the bridge.
 - Start Enabled - When on, the bridge will start up.
-- Start Reversed (`dev` only) - In Overgrown, forces all tiles to be present.
+- Start Reversed - In Overgrown, forces all tiles to be present.
 
 ## Gallery
 

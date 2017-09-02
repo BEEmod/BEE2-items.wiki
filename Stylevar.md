@@ -7,11 +7,11 @@ A **Stylevar**, or Style Variable, is an option in the BEE2 which can be used to
 - Multiverse Cave - Adds workshop Cave Johnson lines at the start of the map when published. Unlike normal voicelines, Multiverse Cave lines will play on map start, instead of playing when you enter the actual chamber.
 - Prevent Portal Bump (fizzler) - Prevents placing portals across fizzler edges, or in tight spaces near fizzlers.
 - Suppress Mid-Chamber Dialogue - Disables mid-chamber voicelines.
-- Unlock Default Items - Allows you to delete, copy, and place the entry door, exit door, and large observation room. This should only be used for the large observation room, as having multiple or no entry and exit doors can have weird effects and will crash the game if you enable/disable co-op mode.
-- Allow Adding Goo Mist - Adds mist particles above goo. Although this looks good, it can increase the entity count with large amounts of goo.
+- Unlock Default Items - Allows you to delete, copy, and place the entry door, exit door, and large observation room. This should only be used for the large observation room, as having multiple or no entry and exit doors can have weird effects and will crash the game if you enable/disable co-op mode. It is useful if the original doors were duplicated or deleted accidentally for whatever reason.
+- Allow Adding Goo Mist - Adds mist particles above goo in certain styles (Specifically Overgrown and Portal 1). Although this looks good, it can increase the entity count with large amounts of goo.
 - Show Triggers In-Game - Makes triggers render when the map is compiled. Even if this is on, published maps will still have invisible triggers. 
-- Pellets Destroy Cubes - Uses behavior from Rexaura to make [[High Energy Pellets|High Energy Pellet]] destroy cubes when hit. This behavior is needed for Cube Deflectors to work as intended.
-- Restart When Reaching Exit - When enabled, the map will restart when exiting the chamber, like in the default PeTI. Disable this to examine the exit corridor and elevator. This doesn't affect BTS - a restart is instead determined by the spawn location.
+- Pellets Destroy Cubes - Uses behavior from Rexaura to make [[High Energy Pellets|High Energy Pellet]] destroy cubes when hit. This behavior is needed for Cube Deflectors to work as they were in Rexaura.
+- Restart When Reaching Exit - When enabled, the map will restart when exiting the chamber, like in the default PeTI. Disable this to examine the exit corridor and elevator. 
 
 ### Specific Styles Only
 
