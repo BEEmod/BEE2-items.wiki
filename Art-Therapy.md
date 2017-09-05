@@ -21,4 +21,4 @@ Art Therapy icon in the style chooser window.
 
 ## Links
 
-[Art Therapy Prototype Download](https://github.com/TeamSpen210/BEE2-items/archive/artTherapy.zip)
+[Art Therapy Prototype Download](https://github.com/BEEmod/BEE2-items/archive/art_therapy.zip)
