@@ -18,7 +18,7 @@ A standard OR gate. Will activate the output when any number of inputs are activ
 
 ##### NOT Gate
 
-A standard NOT gate. This gate is supposed to activate the output when all inputs are off, but this doesn't usually work. This logic gate can be selected using the "Sphere" Button Type option.
+A standard NOT gate. Will activate the output when all inputs are off. This logic gate can be selected using the "Sphere" Button Type option.
 
 #### Visible HMW Logic Gates
 
