@@ -30,7 +30,7 @@ Updates are released every few months. But if you can't wait that long, or you w
 
 #### Can you add Adhesion Gel to BEE2.4?
 
-No. Adhesion Gel was replaced with Reflection Gel in the Peer Review update. Although it is possible to re-create it using various entities and scripts, it wouldn't be practical for a PeTI map. See [#426](https://github.com/BEEmod/BEE2-items/issues/426)
+No. Adhesion Gel was replaced with Reflection Gel in the Peer Review update. Although it is possible to re-create it using various entities and scripts, it involves tricks with rotating the map and wouldn't work in PeTI. See [#426](https://github.com/BEEmod/BEE2-items/issues/426)
 
 #### What about \<insert custom gel type here\> gel?
 
@@ -39,6 +39,10 @@ No, it's not possible to add custom gels.
 #### Can you add a bigger palette/add a scroll-bar to the palette?
 
 No. Most of PeTI is hardcoded into Portal 2, which means the palette size is fixed to 4x8 (32 items). We can't make it bigger, or add a scroll-bar. The game also must be reloaded to change items, meaning we can't use any tricks with swapping out items while the game is running. This is the same reason we can't change property names, or add new movement handles - the existing ones are hardcoded into the game.
+
+#### Can you make item *x* always show a checkbox?
+
+No. The exit door item type is hard-coded to do that, it can't be added to custom items. However, checkboxes appear on any item when it has multiple connections, meaning you can connect the item to a NOT Gate with Connection Visibility set to None to make it appear.
 
 ## [Discord](https://discord.me/beemod)
 
