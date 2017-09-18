@@ -14,6 +14,10 @@ Non-Embedded buttons only affect 1950s and 1960s. In these styles, Floor Buttons
 
 To use these items, you will need to connect them together with antlines. For catwalks, place an item at each corner, and connect them. For Vactubes and Unstationary Scaffolds, see their wiki pages: [[Vactubes]] and [[Unstationary Scaffold]].
 
+#### If I connect an item like a button to a Trigger Autosave, it'll save the game when that item is activated, right?
+
+No. People always seem to think this for some reason, even though it is not the case, and has never been. However, [a suggestion has been made to include this functionality](https://github.com/BEEmod/BEE2-items/issues/1077).
+
 ## New Features
 
 #### Can you add BEE2.2/tspenAddons items to BEE2.4?
