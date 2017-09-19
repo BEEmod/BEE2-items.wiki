@@ -18,8 +18,6 @@ The Item/Style Properties pane can be used to configure the colors used.
 
 Cube Coloriser palette icon.
 
-## Issues/Bugs
-
-Coloured cubes held in coop appear as white textures this is an issue on valves side with the cubes being viewmodels when held in coop.
+## Issues
 
 [Issues related to Cube Coloriser](https://github.com/BEEmod/BEE2-items/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20cube%20coloriser) are maintained in the Issues section. Report issues there.
