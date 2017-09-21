@@ -50,9 +50,9 @@ No. The exit door item type is hard-coded to do that, it can't be added to custo
 
 ## [Discord](https://discord.me/beemod)
 
-#### What are "Gitter archives"?
+#### What's this "Gitter" thing that's mentioned occasionally and linked in a few places?
 
-Gitter is a chat website/program much like Discord, the difference being that Gitter is specifically designed to work with GitHub. We switched to using Discord because it allows you much more control over permissions, channels, etc, and is also just designed better overall. Unfortunately it wasn't possible for us to copy messages over, with Discord and Gitter being completely separate, so we've kept archives of the Gitter chats in case you want to view the old messages.
+Gitter is a chat website/program much like Discord, the difference being that Gitter is specifically designed to work with GitHub. When we first started using it, we had a single chatroom tied to BenVlodgi's account. After migrating the GitHub repros to the BEEmod organization, a matching Gitter community (the sort-of-equivalent of a Discord server) was created and five new chatrooms were made as part of this community (which have now become the BEEmod Text Chat channels). We then switched to using Discord, as it allows you much more control over permissions, channels, etc, and is also just designed better overall. Unfortunately it wasn't possible for us to copy messages from Gitter to Discord, with the two being completely separate, so we've kept archives of the Gitter chats in case you want to view the old messages. The BEEmod community archives are linked in their respective channels, and the old BenVlodgi archives can be found [here](https://gitter.im/BenVlodgi/BEE2.4/archives/all).
 
 #### Why can't I invite people?
 
