@@ -1,7 +1,13 @@
 This is a list of answers for questions that have been asked by users. If you are having problems with BEE2.4, check here.
 
 Can't find the answer you're looking for? Ask questions on [Discord](https://discord.me/beemod), and the answer will be added here.
+## General
 
+#### How do I uninstall BEE2.4?
+
+The most common answer to this question would be "verify the game files". However, this is **not** the correct way of uninstalling - although the editor items and style will be restored to default, editor textures will not be reverted and many BEE assets will be left in the game files. To fully uninstall BEE2.4, select the game you want to uninstall it from and choose `File > Uninstall from Selected Game`. This will completely remove BEE from the game, including editor textures and custom assets.
+
+To uninstall BEE2.4 itself, simply delete the BEE folder.
 ## Items
 
 #### What's the difference between Regular Faith Plates and Mechanical Faith Plates/Regular buttons and Non-Embedded buttons?
