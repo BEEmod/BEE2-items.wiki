@@ -1,6 +1,7 @@
 This is a list of answers for questions that have been asked by users. If you are having problems with BEE2.4, check here.
 
-Can't find the answer you're looking for? Ask questions on [Discord](https://discord.me/beemod), and the answer will be added here.
+If you can't find the answer to your question, ask on [Discord](https://discord.me/beemod). Do **not** open an issue to ask a question.
+
 ## General
 
 #### How do I uninstall BEE2.4?
