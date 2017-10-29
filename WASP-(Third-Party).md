@@ -1,8 +1,8 @@
-**Third-Party Application** *This page is about a third party add-on or tool for BEE2.4. It is not included in the Default Pack, and likely will never be.*
+**Third-Party Content** *This page is about a third party add-on or tool for BEE2.4. It is not included in the Default Pack, and likely will never be.*
 
 ![WASP](https://TDBapps.github.io/WASP/img/WASP.ico)
 
-[WASP](https://TDBapps.github.io/WASP) is a third-party package creation tool for BEE2.4. It is currently in development and is written in C#. 
+[WASP](https://TDBapps.github.io/WASP) is a package creation tool for BEE2.4. It is currently in development and is written in C#. 
 
 It supports BEE2.4 Pack Files. (.bpk) WASP can extract BEE2.4 Pack Files and import packages, as a `.zip` file, export packages as `.zip` files, and create a package into a `.zip` file. 
 
