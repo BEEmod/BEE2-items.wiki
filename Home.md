@@ -93,7 +93,7 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 
 ### [[Third-Party]]
 - [[WASP (Third-Party)]]
-- [[BEEMOD Music Changer]]
+- [[BEEmod Music Changer]]
 
 ## Other
 
