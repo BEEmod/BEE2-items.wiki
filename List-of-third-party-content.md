@@ -2,11 +2,11 @@
 
 This is a list of third-party Packs and Tools for BEE2.4.
 
-# Packs
+## Packs
 
 *There are currently no known BEE2.4 packs. If you've created one, add it here!*
 
-# Tools
+## Tools
 
 * [[WASP|WASP (Third-party)]]
     * A package creation tool used to compile packages into BPK files, and extract them.
