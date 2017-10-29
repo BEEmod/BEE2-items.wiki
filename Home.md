@@ -91,16 +91,13 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 - [[editoritems.txt]]
 - [[Package Format]]
 
-### [[Third-Party]]
-- [[WASP (Third-Party)]]
-- [[BEEmod Music Changer]]
-
 ## Other
 
 - [[Packages]]
 - [[Stylevar]]
 - [[Upcoming features]]
 - [[Mentioned features]]
+- [[List of third-party content]]
 
 ## To-do
 
@@ -108,6 +105,5 @@ Things which still need to be done:
 - Add page for the **info.txt** file contained in a package (partially done).
 - Add Packages page (done), individual package pages (partially done), and possibly a section here as well
 - Add pages for all items (partially done)
-- Add Music page and individual music pages
-- Add Voice Lines page and individual voice pack pages
-- Add Elevator Videos page - they don't need individual pages
+- Add [[Voice Lines]] page and pages for all voice packs
+- Add [[Music]], [[Elevator Videos]] and [[Skybox]] pages
