@@ -1,0 +1,16 @@
+**Third-Party Content** *This page is about a third party add-on or tool for BEE2.4. It is not included in the Default Pack, and likely will never be.*
+
+This is a list of third-party Packs and Tools for BEE2.4.
+
+# Packs
+
+*There are currently no known BEE2.4 packs. If you've created one, add it here!*
+
+# Tools
+
+* [[WASP|WASP (Third-party)]]
+    * A package creation tool used to compile packages into BPK files, and extract them.
+    * Currently in early alpha, appears to be dead at the moment.
+* [[BEEmod Music Changer]]
+    * A tool which allows easily adding custom music to BEE2.4.
+    * Currently in version 1.5, with occasional updates being released to fix bugs and add new features.
