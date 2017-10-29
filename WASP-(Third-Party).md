@@ -1,4 +1,4 @@
-**Third-Party Application** *This page is about a third party add-on or tool for BEE2.4. It is not included in the Default Pack, and never will be.*
+**Third-Party Application** *This page is about a third party add-on or tool for BEE2.4. It is not included in the Default Pack, and likely will never be.*
 
 ![WASP](https://TDBapps.github.io/WASP/img/WASP.ico)
 
