@@ -8,7 +8,7 @@ This is a list of third-party Packs and Tools for BEE2.4.
 
 ## Tools
 
-* [[WASP|WASP (Third-party)]]
+* [[WASP]]
     * A package creation tool used to compile packages into BPK files, and extract them.
     * Currently in early alpha, appears to be dead at the moment.
 * [[BEEmod Music Changer]]
