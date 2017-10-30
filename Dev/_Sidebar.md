@@ -1,6 +1,7 @@
 * [[Home]]
 * [[Package Format]]
 * [[editoritems.txt]]
+* [[info.txt]]
 * [[vbsp_config]]
     * [[Conditions|vbsp_config_conditions]]
     * [[Style Options|vbsp_config_options]]

@@ -1,6 +1,5 @@
 ![bee2](https://raw.githubusercontent.com/BenVlodgi/BEE2.4/master/bee2.ico)
 
-
 Welcome to the BEE2.4 Default Pack wiki! BEE2.4 is a Portal 2 tool which allows you to change what items are in the fixed-size editor palette, as well as the style, music, and other settings. The BEE2.4 Default Pack contains all of the packages; these are required to use BEE2.4.
 
 Most of the BEE2.4 Default Pack items were created by TeamSpen210. See [[Developers and Contributors]] for a full list of developers and contributors.
@@ -85,11 +84,14 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 
 ## Developer Resources
 
-- [[vbsp_config_conditions]]
-- [[vbsp_config_options]]
+- [[Package Format]]
 - [[info.txt]]
 - [[editoritems.txt]]
-- [[Package Format]]
+- [[vbsp_config]]
+	- [[Conditions|vbsp_config_conditions]]
+	- [[Style Options|vbsp_config_options]]
+	- [[Fizzlers|vbsp_config_fizzler]]
+	- [[Dropper Items|vbsp_config_dropperitems]]
 
 ## Other
 

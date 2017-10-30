@@ -1,3 +1,5 @@
+**Work In Progress** *This page is a work in progress. As such, it is incomplete. You can contribute using the "Edit" button at the top of the page.*
+
 **To do:** Describe the definitions/conditions/blocks inside this text file. This greatly helps to the community to understand how to perform the self-creation of an addon´s package.
 
 ________________________________________________________________________________________
