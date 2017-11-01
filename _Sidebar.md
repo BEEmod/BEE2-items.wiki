@@ -13,5 +13,3 @@
     * [[editoritems.txt]]
     * [[vbsp_config]]
     * [[Package Format]]
-* Third-Party Tools
-    * [[WASP (Third-Party)]]
