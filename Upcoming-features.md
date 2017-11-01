@@ -14,6 +14,9 @@ Things which have been confirmed, but have no set version.
 
 - The ability to change the fizzler type of the Standing and Reclined Fizzlers by connecting the respective fizzler type.
   - This was originally implemented for Prl27, but was removed for the final release because it had a lot of bugs.
+- Large Glass Panel ([#466](https://github.com/BEEmod/BEE2-items/issues/466), [#488](https://github.com/BEEmod/BEE2-items/issues/488), [`glass_pan`](https://github.com/BEEmod/BEE2-items/tree/glass_pan))
+  - A version of the standard Glass Panel with one large tile instead of four smaller ones.
+  - Comes in 1x1 and 1x2 variants.
 
 ### Styles
 - [[Refurbished]]
