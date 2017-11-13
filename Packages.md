@@ -4,6 +4,10 @@
 
 ## List of Packages
 
+**To-do:** This list *really* needs updating.
+
+This is a list of packages in the Default Pack as of Pre-Release 23.
+
 * [[Aperture Tag Items]] (`APERTURE_TAG_ITEMS`)
 * [[Aperture Tag Voicelines]] (`APERTURE_TAG_VOICE`)
 * [[Block items|Block items (package)]] (`BEE2_BLOCKS`)
@@ -52,14 +56,9 @@
 * [[Discouragement Beams]] (`VALVE_LASERS`)
 * [[Test Elements]] (`VALVE_TEST_ELEM`)
 
-### Upcoming Packages
-
-*Main Article: [[Upcoming Features]]*
-
-* [[Closed Solid Field|Closed Solid Field (package)]] (`TDB_CSFI`)
-* [[Physics Repulsion Field|Physics Repulsion Field (package]] (`PHYS_SHIELD`)
-
 ## List of Package Folders
+
+**To-do:** Merge this into the main list.
 
 This is the list of the folders that the packages are contained in.
 
