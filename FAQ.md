@@ -1,29 +1,30 @@
-This is a list of answers for questions that have been asked by users. If you are having problems with BEE2.4, check here.
+This is a list of answers to questions that have been frequently asked by users. If you are having problems with BEE2.4, check here.
 
-If you can't find the answer to your question, ask on [Discord](https://discord.me/beemod). Do **not** open an issue to ask a question.
+If you can't find the answer to your question, ask on [Discord](https://discord.me/beemod). Do not open an issue to ask a question.
 
 ## General
 
 #### How do I uninstall BEE2.4?
 
-The most common answer to this question would be "verify the game files". However, this is **not** the correct way of uninstalling - although the editor items and style will be restored to default, editor textures will not be reverted and many BEE assets will be left in the game files. To fully uninstall BEE2.4, select the game you want to uninstall it from and choose `File > Uninstall from Selected Game`. This will completely remove BEE from the game, including editor textures and custom assets.
+The most common answer to this question would be "verify the game files". However, this is **not** the correct way of uninstalling - although the editor items and style will be restored to default, editor textures will not be reverted and many custom assets added by BEE2.4 will be left in the game files. To fully uninstall BEE2.4, select the game you want to uninstall it from and choose `File > Uninstall from Selected Game`. This will completely remove BEE2.4 from the game, including editor textures and custom assets.
 
-To uninstall BEE2.4 itself, simply delete the BEE folder.
+To uninstall BEE2.4 itself, simply delete the application folder.
+
 ## Items
 
 #### What's the difference between Regular Faith Plates and Mechanical Faith Plates/Regular buttons and Non-Embedded buttons?
 
-These only affect Old Aperture styles. In these styles, Faith Plates are made of gel. Switching to Mechanical will change this to a prototype faith plate. 
+In Old Aperture styles, Faith Plates are replaced with shaped Repulsion Gel. Switching the variant to Mechanical will change this to a prototype faith plate.
 
-Non-Embedded buttons only affect 1950s and 1960s. In these styles, Floor Buttons are embedded in the ground, which may cause placement errors with items below. Non-Embedded disables this, and puts the buttons directly on the floor. 1970s and 1980s never have embedded buttons.
+Non-Embedded buttons are only available on 1950s and 1960s. In these styles, Floor Buttons are embedded in the ground, which may cause placement errors with items below. Non-Embedded disables this, and puts the buttons directly on the floor. 1970s and 1980s never have embedded buttons.
 
 #### How do I use Catwalks/Vactubes/Unstationary Scaffolds?
 
 To use these items, you will need to connect them together with antlines. For catwalks, place an item at each corner, and connect them. For Vactubes and Unstationary Scaffolds, see their wiki pages: [[Vactubes]] and [[Unstationary Scaffold]].
 
-#### If I connect an item like a button to a Trigger Autosave, it'll save the game when that item is activated, right?
+#### If an item like a button is connected to a Trigger Autosave, it'll save the game when that item is activated.
 
-No. People always seem to think this for some reason, even though it is not the case, and has never been. However, [a suggestion has been made to include this functionality](https://github.com/BEEmod/BEE2-items/issues/1077).
+This isn't a question, but since people always seem to think this is the case I put it here anyway. No, the Trigger Autosave has no actual inputs or outputs. Its connections are used only for resizing it. However, [a suggestion has been made to include this functionality](https://github.com/BEEmod/BEE2-items/issues/1077).
 
 ## New Features
 
