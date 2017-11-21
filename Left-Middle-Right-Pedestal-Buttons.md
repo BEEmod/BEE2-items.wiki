@@ -1,4 +1,4 @@
-The **Left/Middle/Right Pedestal Button** is an upcoming item in the BEE2.4 created by Lautaro. It is a pedestal button that can be placed in 3 different positions (Left, Middle, and Right) by using their Button Type property. It behaves identical to the vanilla Pedestal Button in-game.
+The **Left/Middle/Right Pedestal Button** is an item in the BEE2.4 created by Lautaro. It is a pedestal button that can be placed in 3 different positions (Left, Middle, and Right) of a boxel, by using their Button Type property. It behaves identical to the vanilla Pedestal Button in-game.
 
 ## Usage
 
