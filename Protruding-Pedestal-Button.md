@@ -1,4 +1,4 @@
-The **Protruding Pedestal Button** is an item in BEE2.4 created by Lautaro. It is a pedestal button on a protrusion from the surface it is attached to. It behaves identical to the vanilla Pedestal Button.
+The **Protruding Pedestal Button** is an item in BEE2.4 created by [Lautaro](http://steamcommunity.com/profiles/76561198046602127/). It is a pedestal button on a protrusion from the surface it is attached to. It behaves identical to the vanilla Pedestal Button.
 
 ## Usage
 
@@ -23,5 +23,6 @@ Palette icons:
 
 Combined palette icon:
 
-![combined](https://cloud.githubusercontent.com/assets/12244376/22120621/3f032aa4-de5f-11e6-9349-243efa5628ae.png)
+![protruding_ped_combined](https://user-images.githubusercontent.com/12244376/33071785-af6422bc-ce9b-11e7-8af3-712b0a50a3ca.png)
+
 
