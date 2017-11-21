@@ -13,7 +13,7 @@ These are people who developed content for the BEE2.4 Default Pack.
 
 - [TeamSpen210](https://github.com/TeamSpen210) - Main package developer.
 - [BenVlodgi](https://github.com/BenVlodgi) - Implemented the original BEE items, such as [[HEPs|High Energy Pellet]] and [[Crushers|Crusher]].
-- [Lautaro](http://steamcommunity.com/profiles/76561198046602127/) - Author of the implemented items such as: Working Coop Grates, Unexploitable SP Grates and Half-Grate. Also, added variants of existing items such as the Left/Middle/Right Pedestal Button, Protruding Pedestal Button and Standing Fizzler. 
+- [Lautaro](http://steamcommunity.com/profiles/76561198046602127/) - Author of the following items: Working Coop Grates, Unexploitable SP Grates and Half-Grate. Also, added variants of existing items such as the Left/Middle/Right Pedestal Button, Protruding Pedestal Button and Standing Fizzler. 
 
 ### Contributors
 These are people who developed BEE2.4 content and then submitted it to the Default Pack via a pull request.
