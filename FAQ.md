@@ -26,6 +26,10 @@ To use these items, you will need to connect them together with antlines. For ca
 
 This isn't a question, but since people always seem to think this is the case I put it here anyway. No, the Trigger Autosave has no actual inputs or outputs. Its connections are used only for resizing it. However, [a suggestion has been made to include this functionality](https://github.com/BEEmod/BEE2-items/issues/1077).
 
+#### In the Bomb Cube's description it says it can destroy breakable glass, but I don't see the Breakable Glass item anywhere in the BEE2.4. Where is it?
+
+Breakable Glass hasn't been reimplemented yet, it is planned though which is why it's mentioned in the Bomb Cube description.
+
 ## New Features
 
 #### Can you add BEE2.2/tspenAddons items to BEE2.4?
