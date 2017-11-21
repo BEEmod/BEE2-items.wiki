@@ -1,6 +1,6 @@
 **Connection missing!** - *This page contains links to nonexistent pages. You can help BEE2.4 Default Pack Wiki by creating them - click the red links.*
 
-**Packages** are collections of resources combined into a folder, and then used in BEE2.4. All BEE2.4 packs are made up of one or several packages.
+**Packages** are folders or ZIP files containing resources for BEE2.4. All of the files used by an item, style, or whatever are all inside a single package, making it easy to distribute BEE2.4 content.
 
 ## List of Packages
 
