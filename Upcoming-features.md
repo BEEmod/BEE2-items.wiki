@@ -22,6 +22,7 @@ These features have been confirmed, but have no planned version.
   - A version of the standard Glass Panel with one large tile instead of four smaller ones.
   - Comes in 1x1 and 1x2 variants.
 - The ability to extend the Standing Fizzler vertically
+- Auto-generated Decorations ([BEE2.4#414](https://github.com/BEEmod/BEE2.4/issues/414))
 
 ### Styles
 - [[Refurbished]]
