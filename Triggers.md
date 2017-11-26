@@ -2,7 +2,7 @@
 
 ## Usage
 
-Triggers can be placed in a chamber to trigger events to ouccur when the player walks through them. Triggers are invisible in-game. Triggers can be resized by connecting two triggers of the same type. The area between them will become one trigger. All triggers will activate when a player walks into them, but the way this is done changes between trigger types. Triggers have a Button Type option to choose which of the three types. If the "Show Triggers In-Game" [[stylevar]] is enabled, triggers will be visible while playtesting the level (but not when publishing).
+Triggers can be placed in a chamber to trigger events to ouccur when the player walks through them. Triggers are invisible in-game. Triggers can be resized by connecting two triggers of the same type. The area between them will become one trigger. All triggers will activate when a player walks into them, but the way this is done changes between trigger types. Triggers have a Button Type option to choose which of the three types. If the "Show Triggers ingame" [[itemvar|Stylevars and Itemvars]] is enabled, triggers will be visible while playtesting the level (but not when publishing).
 
 #### Trigger Once
 

@@ -96,7 +96,7 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 ## Other
 
 - [[Packages]]
-- [[Stylevar]]
+- [[Stylevars and Itemvars]]
 - [[Upcoming features]]
 - [[List of third-party content]]
 

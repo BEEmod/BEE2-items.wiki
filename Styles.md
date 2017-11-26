@@ -44,9 +44,9 @@
 
 ## Stylevars
 
-**Main article:** [[Stylevar]]
+**Main article:** [[Stylevars and Itemvars]]
 
-Stylevars, or Style Variables, can be used to customize different things on styles.
+Stylevars, or Style Variables, are used to configure styles.
 
 ## Gallery
 

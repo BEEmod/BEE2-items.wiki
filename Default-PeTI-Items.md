@@ -27,7 +27,7 @@ This is a list of items in the default PeTI, which link to their respective page
 
 ### Mandatory "Locked" Items
 
-These items cannot be deleted or duplicated by default. The "Unlock Default Items" [[stylevar]] can be enabled to allow this, but this can have weird results and is not recommended unless [one of them disappeared](https://github.com/BEEmod/BEE2-items/issues/1321) and you are replacing it.
+These items cannot be deleted or duplicated by default. The "Unlock Default Items" [[stylevar|Stylevars and Itemvars]] can be enabled to allow this, but this can have weird results and is not recommended unless [one of them disappeared](https://github.com/BEEmod/BEE2-items/issues/1321) and you are replacing it.
 
 - [Large Observation Room](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Observation_Room#Large_Observation_Room)
 - Entry Door - The entrance to the chamber. The entry corridor chosen in the BEE2 app will be used here.

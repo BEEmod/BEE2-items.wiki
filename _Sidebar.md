@@ -3,7 +3,7 @@
     * [[Items]]
     * [[Styles]]
     * [[Packages]]
-    * [[Stylevar]]
+    * [[Stylevars/Itemvars|Stylevars and Itemvars]]
     * [[Upcoming Features]]
 * Development
     * [[editoritems.txt]]
