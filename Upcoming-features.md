@@ -12,6 +12,9 @@ These features are confirmed to be in the next release. Many of these are alread
   - Overgrown [[Ditch]] variant
   - New soundscape
   - New custom floor tile texture
+  - Overgrown ceiling observation room variant
+  - Updated large observation room
+  - Updated floor and pedestal buttons
 
 ## Planned
 These features have been confirmed, but have no planned version.
