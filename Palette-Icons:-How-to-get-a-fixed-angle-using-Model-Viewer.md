@@ -17,7 +17,7 @@ There is a special way to get a fixed angle using Model Viewer which allow us to
  
 6. Recompile the models and dragg the one of the style you want to start making the screenshot, to the `props_map editor` folder which is located at `Portal 2\bee2\models\props_map_editor` and replace the clean version for it. 
 
-7. Launch Beemod and set the style of the dragged model. 
+7. Launch Beemod and set the style of the dragged model. **Note that Beemod will not be able to change Style succefully unless you have closed Portal 2 Authoring Tools.**
 
 8. Now launch Model Viewer and load the model. You will see it in the same fixed angle. 
 
