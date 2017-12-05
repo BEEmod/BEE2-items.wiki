@@ -8,18 +8,22 @@ There is a special way to get a fixed angle using Model Viewer which allow us to
 
 ![sin titulo](https://user-images.githubusercontent.com/12244376/33601275-7ab4a0ec-d98a-11e7-8e9e-972e291e1984.png)
 
+3. Choose your favourite background colour. It is recomended that you use the same one as the origina palette icons has: 
 
-3. Once you are sure about the desired angle, close Model Viewer.
+![sin titulo](https://user-images.githubusercontent.com/12244376/33608912-c9630976-d9a4-11e7-8ddf-8b33bc89b19a.png)
 
-4. Launch Crowbar to decompile the styled versions of that model you previously loaded on Model Viewer. 
 
-5. Make separated folders for each decompiled model, then rename each decompiled model to the same name of the Clean one by editing the line that contains the model´s name on the QC file: `$ModelName "insert_the_name_here.mdl`
+4. Once you are sure about the desired angle, close Model Viewer.
+
+5. Launch Crowbar to decompile the styled versions of that model you previously loaded on Model Viewer. 
+
+6. Make separated folders for each decompiled model, then rename each decompiled model to the same name of the Clean one by editing the line that contains the model´s name on the QC file: `$ModelName "insert_the_name_here.mdl`
  
-6. Recompile the models and dragg the one of the style you want to start making the screenshot, to the `props_map editor` folder which is located at `Portal 2\bee2\models\props_map_editor` and replace the clean version for it. 
+7. Recompile the models and dragg the one of the style you want to start making the screenshot, to the `props_map editor` folder which is located at `Portal 2\bee2\models\props_map_editor` and replace the clean version for it. 
 
-7. Launch Beemod and set the style of the dragged model. **Note that Beemod will not be able to change Style succefully unless you have closed Portal 2 Authoring Tools.**
+8. Launch Beemod and set the style of the dragged model. **Note that Beemod will not be able to change Style succefully unless you have closed Portal 2 Authoring Tools.**
 
-8. Now launch Model Viewer and load the model. You will have it in the fixed angle. 
+9. Now launch Model Viewer and load the model. You will have it in the fixed angle. 
 
 **The result of this method:**
 
