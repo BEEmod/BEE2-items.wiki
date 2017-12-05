@@ -19,7 +19,7 @@ There is a special way to get a fixed angle using Model Viewer which allow us to
 
 7. Launch Beemod and set the style of the dragged model. **Note that Beemod will not be able to change Style succefully unless you have closed Portal 2 Authoring Tools.**
 
-8. Now launch Model Viewer and load the model. You will see it in the same fixed angle. 
+8. Now launch Model Viewer and load the model. You will have it in the fixed angle. 
 
 **The result of this method:**
 
