@@ -25,6 +25,13 @@ There is a special way to get a fixed angle using Model Viewer which allow us to
 
 9. Now launch Model Viewer and load the model. You will have it in the fixed angle. 
 
+10. Unfortunatelty, due to some application´s deficiencies, the "take screenshot" option do not work well so you will have to hit the key "Prt Src" seen in the pict from below, and paste the image in some image editor and cutting it.
+
+![wfwf](https://user-images.githubusercontent.com/12244376/33609295-5571d568-d9a6-11e7-875d-758e8baae388.png)
+
+_________________________________________________________
+
+
 **The result of this method:**
 
 ![reclined_fizzler](https://user-images.githubusercontent.com/12244376/33599396-cfb0aaba-d984-11e7-871a-f4e5257b2d3d.png)
