@@ -15,7 +15,7 @@ There is a special way to get a fixed angle using Model Viewer which allow us to
 
 4. Once you are sure about the desired angle, close Model Viewer.
 
-5. Launch Crowbar to decompile the styled versions of that model you previously loaded on Model Viewer. 
+5. Launch [Crowbar](steamcommunity.com/groups/CrowbarTool) to decompile the styled versions of that model you previously loaded on Model Viewer. 
 
 6. Make separated folders for each decompiled model, then rename each decompiled model to the same name of the Clean one by editing the line that contains the model´s name on the QC file: `$ModelName "insert_the_name_here.mdl`
  
