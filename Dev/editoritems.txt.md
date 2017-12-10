@@ -373,7 +373,7 @@ Class for Piston Platforms. The positions are saved as a number, where 0 is flus
 * `StartUp`: Set to 0 or 1. If 0, the platform starts at the low position and moves to the high position. If 1, the platform starts high and moves  to the low position. It is exported as `$start_up`.
 
 ## `ItemRailPlatform`
-All items with this class must use a `targetname`of `railLift` to function correctly. `EmbeddedVoxel` is ignored for this type - the area below each track segment is always used.
+All items with this class must use a `targetname`of `railLift` for inputs to function correctly. `EmbeddedVoxel` is ignored for this type - the area below each track segment is always used.
 
 **Properties:**
 
