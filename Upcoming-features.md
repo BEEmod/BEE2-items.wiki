@@ -15,6 +15,12 @@ These features are confirmed to be in the next release. Many of these are alread
   - Overgrown ceiling observation room variant
   - Updated large observation room
   - Updated floor and pedestal buttons
+- BEE Logic Gate icons remade from scratch at a larger size.
+- Editor model for the S/R latch
+- Updated editor models for Input A and B, using the standard Logic Gate model with a different texture.
+- Resizable Standing and Reclined Fizzlers
+- Pre-painted cubes
+- [[Covered Angled Panel]]: A portalable angled panel which is covered when inactive, preventing players from using the portal surface.
 
 ## Planned
 These features have been confirmed, but have no planned version.
@@ -26,6 +32,7 @@ These features have been confirmed, but have no planned version.
   - Comes in 1x1 and 1x2 variants.
 - The ability to extend the Standing Fizzler vertically
 - Auto-generated Decorations ([BEE2.4#414](https://github.com/BEEmod/BEE2.4/issues/414))
+- Connections handled entirely by the compiler
 
 ### Styles
 - [[Refurbished]]
