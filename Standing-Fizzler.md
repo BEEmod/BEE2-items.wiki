@@ -1,4 +1,4 @@
-The **Standing Fizzler** is an item in BEE2.4 created by [Lautaro](http://steamcommunity.com/profiles/76561198046602127/). It is a Fizzler in standing position which is supported by 4x1x1 sized blocks at each side of it, which makes it very much practical since you do not have to add annoying surfaces at each side just to support their frames. Good if you want to free up geometry space around the Fizzler for specific spots.
+The **Standing Fizzler** is an item in BEE2.4 created by [Lautaro](http://steamcommunity.com/profiles/76561198046602127/). It is a Fizzler in standing position which is supported by 4x1x1 sized blocks at each side of it, which makes it very much practical since you do not have to add annoying surfaces at each side just to support their frames. Good if you want to free up geometry space around the Fizzler when you have to use it for specific spots.
 
 ## Usage
 
