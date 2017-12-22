@@ -16,6 +16,18 @@ Another example would be on a corridor made of blocks which conducts the player 
 ![20171222131855_1](https://user-images.githubusercontent.com/12244376/34308549-b5dd7dec-e72c-11e7-9a2c-d147611b4720.jpg)
 
 
+-------------------------------------------------------------------------------------------
+
+## Special Features
+
+**Gridded surfaces:** these will be generated on the surfaces where the pillars are mounted on:
+
+![20171222163541_1](https://user-images.githubusercontent.com/12244376/34313096-8fd35c82-e747-11e7-9388-56116efff2b2.jpg)
+
+**Free of texture overlaps:** there is an intelligent system on the configuration file of the item which was developed for particular situations when any of the pillars are inside of a block, that prevents issues such as texture overlaps from appearing:
+
+![20171222184608_1](https://user-images.githubusercontent.com/12244376/34313738-2a76a7fe-e74c-11e7-9347-f764d37a5640.jpg)
+
 ## Properties
 
 * It can be resized up to 3 levels by using their **ButtonType Property**.
@@ -23,7 +35,6 @@ Another example would be on a corridor made of blocks which conducts the player 
 * Connect to... - Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
     * This item supports inputs, to toggle the field on/off.
 * Start Enabled - Choose whether or not the fizzler should start active.
-
 
 ## Gallery
 
