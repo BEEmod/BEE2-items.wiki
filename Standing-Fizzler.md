@@ -11,6 +11,7 @@ Also it could be used to stop players from using certain test elemets such as Li
 
 ![20171222131815_1](https://user-images.githubusercontent.com/12244376/34308862-fd4cb534-e72d-11e7-85ba-c408a9cb7c11.jpg)
 
+Another example would be on a corridor made of blocks which conducts the player from the side of a puzzle to another as shown on the picture from below:
 
 ![20171222131855_1](https://user-images.githubusercontent.com/12244376/34308549-b5dd7dec-e72c-11e7-9a2c-d147611b4720.jpg)
 
