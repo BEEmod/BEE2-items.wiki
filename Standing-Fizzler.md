@@ -1,1 +1,31 @@
-To be edited...
+The **Standing Fizzler** is an item in BEE2.4 created by [Lautaro](http://steamcommunity.com/profiles/76561198046602127/). It is a Fizzler in standing position which is supported by 4x1x1 sized blocks at each side of it, which makes it very much practical since you do not have to add annoying surfaces at each side just to support their frames. Good if you want to free up geometry space around the Fizzler for specific spots.
+
+## Usage
+
+The **Standing Fizzler** can be used for many situations, however here are some basic examples, where it could be used to be placed in a block where the player or test elemets are supposed to go across: 
+
+![20171222131728_1](https://user-images.githubusercontent.com/12244376/34308790-b7ea6446-e72d-11e7-94e8-b2ac87bb37ca.jpg)
+
+
+Also it could be used to stop players from using certain test elemets such as Light Bridges in a specific spot until the fizzler gets disabled via connection/s : 
+
+![20171222131815_1](https://user-images.githubusercontent.com/12244376/34308862-fd4cb534-e72d-11e7-85ba-c408a9cb7c11.jpg)
+
+
+![20171222131855_1](https://user-images.githubusercontent.com/12244376/34308549-b5dd7dec-e72c-11e7-9a2c-d147611b4720.jpg)
+
+
+## Properties
+
+* It can be resized up to 3 levels by using their **ButtonType Property**.
+* It is able to be placed in 8 different positions like a light strip within a block.
+* Connect to... - Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
+    * This item supports inputs, to toggle the field on/off.
+* Start Enabled - Choose whether or not the fizzler should start active.
+
+
+## Gallery
+
+Palette icon:
+
+![standing_fizzler](https://user-images.githubusercontent.com/12244376/34307825-df8c1936-e728-11e7-84de-43cf0c108158.png)
