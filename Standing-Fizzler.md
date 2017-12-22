@@ -30,7 +30,7 @@ Another example would be on a corridor made of blocks which conducts the player 
 
 **Free of texture overlaps:** there is an intelligent system on the configuration file of the item which was developed for particular situations when any of the pillars are inside of a block, that prevents issues such as texture overlaps from appearing:
 
-
+![20171222184608_1](https://user-images.githubusercontent.com/12244376/34314482-d6f8a5bc-e752-11e7-909e-f8c31c980380.jpg)
 
 ## Properties
 
