@@ -2,7 +2,7 @@ The **Protruding Pedestal Button** is an item in BEE2.4 created by [Lautaro](htt
 
 ## Usage
 
-Protruding Pedestal Buttons can be used to make a button attached to the side of a wall that the player must use a light bridge to reach. It can be placed in 3 different positions (Left, Centered, and Right) within a block, by using Button Type.  It can also be used to make buttons at edges of platforms, since the button´s face can be rotated to face inwards by using "Start Reversed".
+Protruding Pedestal Buttons can be used to make a button attached to the side of a wall that the player must use a light bridge to reach. It can be placed in 3 different positions (Left, Centered, and Right) within a block, by using Button Type.  It can also be placed on the edges of DeadlyGoo pits, Walls, etc. Since the button´s face can be rotated to face inwards by using "Start Reversed". 
 
 It is recommended to use Antline Router Strips to control antline placements.
 
