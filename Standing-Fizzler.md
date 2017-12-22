@@ -20,7 +20,7 @@ Another example would be on a corridor made of blocks which conducts the player 
 
 ## Special Features
 
-**Auxiliar pillars and colour of the surface:** each pillar will match the colour of the surface it is mounted on. If the block where the pillar/s is supposed to be attached is not pressent, auxiliar pillar/s will be added to keep supporting the Fizzler and the colour will be taken from there:
+**Auxiliar pillars and colour of the surface:** each pillar will match the colour of the surface it is mounted on. If the block where the pillar/s is supposed to be attached is not pressent, auxiliar pillar/s with their appropiate size will be added to keep supporting the Fizzler and the colour will be taken from there:
 
 ![20171222192818_1](https://user-images.githubusercontent.com/12244376/34314156-ae377cc8-e74f-11e7-806f-2899ad1c1fd9.jpg)
 
