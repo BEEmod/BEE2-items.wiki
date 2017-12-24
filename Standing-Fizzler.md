@@ -2,7 +2,7 @@ The **Standing Fizzler** is an item in BEE2.4 created by [Lautaro](http://steamc
 
 ## Usage
 
-The **Standing Fizzler** can be used for many situations, however here are some basic examples with illustrative pictures, showing the item´s possibilites where it could be used to be placed in a block where the player or test elements are supposed to go across:
+This item can be used to replace the Fizzler from the vanilla editor, for many situations where adding extra block geometry just to support their frames would not look good and would waste geometry space. Here are some basic examples with illustrative pictures, showing the item´s possibilites where it could be used to be placed in a block where the player or test elements are supposed to go across:
 
 ![20171222131728_1](https://user-images.githubusercontent.com/12244376/34308790-b7ea6446-e72d-11e7-94e8-b2ac87bb37ca.jpg)
 
