@@ -11,6 +11,7 @@ The **Double Large Glass Panel** is identical to the single panel, but it is 2 b
 
 ## Gallery
 
-![large_glass_pan](https://raw.githubusercontent.com/BEEmod/BEE2-items/glass_pan/packages/luke18033/large_glass_pan/resources/BEE2/items/clean/lrg_glass_pan.png)
+![single_panel](https://raw.githubusercontent.com/BEEmod/BEE2-items/glass_pan/packages/luke18033/large_glass_pan/resources/BEE2/items/clean/large_glass_panel.png)
+![double_panel](https://raw.githubusercontent.com/BEEmod/BEE2-items/glass_pan/packages/luke18033/large_glass_pan/resources/BEE2/items/clean/double_large_glass_panel.png)
 
-Large Glass Panel palette icon, used for both items.
+Large Glass Panel palette icons
