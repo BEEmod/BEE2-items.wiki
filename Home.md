@@ -23,6 +23,7 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 
 ### Custom Fizzlers
 
+- [[Standing Fizzler]]
 - [[Death Fizzler]]
 - [[Matter Inquisition Field]]
 - [[Force Deflection Field]]
