@@ -30,6 +30,10 @@ This isn't a question, but since people always seem to think this is the case I 
 
 Breakable Glass hasn't been reimplemented yet, it is planned though which is why it's mentioned in the Bomb Cube description.
 
+#### Why won't cube droppers drop any cubes/why isn't music working?
+
+These issues are caused by the game using old resources from past releases. To solve them, you have to unmount Portal 2 (or Aperture Tag) from BEE2.4 and then remount it.
+
 ## New Features
 
 #### Can you add BEE2.2/tspenAddons items to BEE2.4?
