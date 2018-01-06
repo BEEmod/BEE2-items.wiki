@@ -23,6 +23,8 @@ These features are already fully implemented, and will be included in the next p
 - [[Covered Angled Panel]]: A portalable angled panel which is covered when inactive, preventing players from using the portal surface.
 - New [[1980s]] SP Entry 2
 - [[Slim Sendificator]]: A smaller version of the [[Sendificator]] made by Konclan.
+- Voicelines that switch based on the player model.
+- Thin borders around Stairs to make them visible when retracted.
 
 ## Planned
 These features have been confirmed or are in development, but have no planned version.
