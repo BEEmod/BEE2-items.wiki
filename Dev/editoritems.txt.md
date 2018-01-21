@@ -148,15 +148,6 @@ Sound Types:
 
 ## TODO:
 
-* `autotrigger`
-* `buttontype`
-* `connectioncountpolarity`
-* `coopdoor`
-* `painttype`
-* `portalable`
-* `startingposition`
-* `startlocked`
-* `startopen`
 
 ## Unclassed Properties
 These properties are useable in any item class. They generally only have an effect on the $fixup variables passed to an instance.
@@ -189,22 +180,22 @@ These few properties are used on certain specific items, which aren't placeable 
 * `UseHelperAngles` (`$use_helper_angles`): Used on `ITEM_PLACEMENT_HELPER`, appears to always be set  to `0`.
 * `ForcePlacement`: Used on `ITEM_PLACEMENT_HELPER`, appears to always set `$force_placement` to `0`.
 
-# Item Classes
+# Item Classes:
 
 ## `ItemAngledPanel`
 The item class used by both Angled Panel items. This allows use of the Panel Angle property, and for Angled Panels spawns a `func_brush` with the surface texture. For the glass panel, the white and black models are set to the same model. 
 
 **Models**
 
-1. White surface, 90°
-2. White surface, 60°
-3. White surface, 45°
-4. White surface, 30°
-5. Black surface, 90°
-6. Black surface, 60°
-7. Black surface, 45°
-8. Black surface, 30°
-9. Undeployed, 90°
+1.  White surface, 90°
+2.  White surface, 60°
+3.  White surface, 45°
+4.  White surface, 30°
+5.  Black surface, 90°
+6.  Black surface, 60°
+7.  Black surface, 45°
+8.  Black surface, 30°
+9.  Undeployed, 90°
 10. Undeployed, 60°
 11. Undeployed, 45°
 12. Undeployed, 30°
@@ -232,11 +223,11 @@ Used for Glass/Grating items. Custom items will not be generated with any frame 
 **Instances:**
 
 * `0`: Surface - placed at all occupied points.
-* `1`: Left-sided section with corner model at the end
+* `1`: Left-sided section with corner model at the end.
 * `2`: Left-sided straight section.
 * `3`: Left-sided short section, designed to mesh with corner sections.
 * `4`: Left convex corner piece, unused.
-* `5`: Right-sided section with corner model at the end
+* `5`: Right-sided section with corner model at the end.
 * `6`: Right-sided straight section.
 * `7`: Right-sided short section, designed to mesh with corner sections.
 * `8`: Right convex corner piece, unused.
@@ -286,7 +277,10 @@ Used for Aerial Faith Plates. Items with this class also place a catapult target
 -------
 
 ## `ItemCoopEntranceDoor`
-Item type used by the Coop Spawn Room. This is linked to a `ItemEntranceDoor`. 
+Item type used by the Coop Spawn Room. This is linked to the SP `ItemEntranceDoor`, for swapping between. 
+
+**Properties:**
+* `CoopDoor`: Stores if the level is coop or not, and if this should be visible and invisible.
 
 **Instances:**
 
@@ -297,6 +291,12 @@ Item type used by the Coop Spawn Room. This is linked to a `ItemEntranceDoor`.
 * `4`: Arrival and Departure Transition  entities, placed at `0 0 0`.
 
 ## `ItemCoopExitDoor`
+
+Item type used by the Coop Exit Door.
+
+**Properties:**
+* `CoopDoor`: Stores if the level is coop or not, and if this should be visible and invisible.
+
 **Instances:**
 
 * `0` - `3`: Exit 1-4
@@ -304,14 +304,15 @@ Item type used by the Coop Spawn Room. This is linked to a `ItemEntranceDoor`.
 * `5`: Black Door Frame
 
 ## `ItemCubeDropper`
-Item class used for droppers.
+Item class used for droppers. The model must have animations for disappearing and reappearing, as it is still rendered at all times.
 
 **Properties:**
 
 * `ItemFallStraightDown` (`$item_fall_straight_down`): Appears non-functional, and always set to `0`. In Valve's instance, this will cause the clips in the iris to be killed, so the cube directly sits on the model and interacts with the iris collision sections.
+* `DropperEnabled`: Adds a "Dropper Enabled" checkbox. When enabled the attached dropper will be visible, and will export. When disabled the cube will export. 
 
 ## `ItemCube`
-Item class used for Cubes.
+Item class used for Cubes. The third item is always set to `HANDLE_36_DIRECTIONS`, for the Reflection Cube. It also renders with a laser beam visual.
 
 **Models:**
 
@@ -319,13 +320,22 @@ Item class used for Cubes.
 2. 'Falling' cube. (This model is unused, but must be set. It is replaced by animations on the normal model.)
 
 **Properties:**
-The third item is always set to `HANDLE_36_DIRECTIONS`, for the Reflection Cube. It also renders with a laser beam visual.
 
 * `DropperEnabled`: adds a "Dropper Enabled" checkbox. When enabled the attached dropper will be visible, and will export. When disabled the cube will export. 
 
 ## `ItemEntranceDoor`
 
+Item Class used by the SP Entrance Door.
+
+**Properties:**
+* `CoopDoor`: Stores if the level is coop or not, and if this should be visible and invisible.
+
 ## `ItemExitDoor`
+
+Item Class used by the SP Exit Door.
+
+**Properties:**
+* `CoopDoor`: Stores if the level is coop or not, and if this should be visible and invisible.
 
 ## `ItemGoo`
 Item class for Goo. Only model options are available to be chosen, no instances are used for Goo at all. For this reason this class is not suitable for custom items.
@@ -339,38 +349,56 @@ Item class for Light Bridges. A field preview is generated in the editor. Additi
 ## `ItemLightStrip`
 This is used for the Light Strip item. This class produces the proper collisions for items with the `HANDLE_8_POSITIONS` rotation type.
 
-## `ItemPaintDropper`
+## `ItemPaintDropper` and `ItemPaintSplat`
+
+The class for Gel Droppers, and dropperless gel respectively. Both allow all the given properties, but paint splats only output `Paint Type`.
 
 **Properties:**
 
+* `PaintType`: Sets the paint type used:
+	
+	| `$paint_type` |      Label     |
+	| ------------- | -------------- |
+	|       0       |     Bounce Gel |
+	|       2       |      Speed Gel |
+	|       3       | Conversion Gel |
+	|       4       |  Cleansing Gel |
+
+Reflection Gel uses the invalid type index 4, 'after' Cleansing Gel. The default value of `PaintExportType` is exported here, which conditions can transform to correct values. 
+
 * `PaintFlowType`: Adds a dropdown with the options "Light", "Medium", "Heavy", "Drip" and "Bomb". Bomb-type droppers use their own instance, but the other types use several `$fixup` variables to configure the paint sprayer:
 
-	| Property | Light | Medium | Heavy | Drip |
-	| ----------- | ------- | ----------- | -------- | ------ |
-	| `$blobs_per_second` | 5 | 10 | 20 | 1 |
-	| `$angled_blobs_per_second` | 3 | 3 | 3 | 0 |
-	| `$streak_angle` | 8 | 8 | 8 | 0 |
-	| `$ambient_sound` | 2 | 2 | 3 | 1 |
-	| `$render_mode` | 0 | 0 | 0 | 1 |
+	|           Property         | Light | Medium | Heavy | Drip |
+	| -------------------------- | ----- | ------ | ----- | ---- |
+	| `$blobs_per_second`        |   5   |   10   |  20   |   1  |
+	| `$angled_blobs_per_second` |   3   |    3   |   3   |   0  |
+	| `$streak_angle`            |   8   |    8   |   8   |   0  |
+	| `$ambient_sound`           |   2   |    2   |   3   |   1  |
+	| `$render_mode`             |   0   |    0   |   0   |   1  |
 
 * `AllowStreaks`: Adds an "Allow Streaks" checkbox, which sets the `$streak_time` fixup to either `0` or `0.35`. 
 * `PaintExportType`: Possibly has to do with the bomb-type instance switching. Does not have visible functionality.
 
-## `ItemPaintSplat`
 
 ## `ItemPanelFlip`
 
-Item class used for Flip Panels. When exported, a `func_door_rotating` brush is generated automatically. The instance recieves a `$start_deployed` fixup variable, set to `0` for white, and `1` for black. The brush is named `instance_name123-flipping_panel` , so entities in the instance can refer to it directly.
+Item class used for Flip Panels. When exported, a `func_door_rotating` brush is generated automatically.  The brush is named `instance_name123-flipping_panel` , so entities in the instance can refer to it directly.
+
+**Properties:**
+* `Portalable` (`$start_deployed`): Shadows the "portalable" checkbox for the surface, setting the fixup variable (`1` for white, `0` for black). Only applies on this class.
 
 ## `ItemPedestalButton`
 This class is used for Pedestal Buttons. The 3-tile wide base brush is automatically generated, meaning that this cannot be used for base-less pedestal buttons.
 
 ## `ItemPistonPlatform`
 Class for Piston Platforms. The positions are saved as a number, where 0 is flush with the floor and 4 is fully extended (`512` units). `OccupiedVoxel` is altered based on the maximum position for the platform, taking up the full cube for each piston square and the square in front of the platform.
+
 **Properties:**
+* `AutoTrigger`: Used to enable/disable the automatic trigger. Appears enabled only when on the floor and with no inputs.
 * `BottomLevel`: Set to a integer between 0 and 3. This encodes the lowest position the platform will move to. It is exported as `$bottom_level`.
 * `TopLevel`: Set to an integer between 1 and 4. This encodes the highest position the platform can move to. This is exported as `$top_level`.
 * `StartUp`: Set to 0 or 1. If 0, the platform starts at the low position and moves to the high position. If 1, the platform starts high and moves  to the low position. It is exported as `$start_up`.
+
 
 ## `ItemRailPlatform`
 All items with this class must use a `targetname`of `railLift` for inputs to function correctly. `EmbeddedVoxel` is ignored for this type - the area below each track segment is always used.
@@ -383,12 +411,35 @@ All items with this class must use a `targetname`of `railLift` for inputs to fun
 * `StartingPosition` (`$starting_position`): For oscillating platforms, set to the fraction from the start to the end that it begins at. 
 * `Speed` (`$speed`): Sets the speed of the platform. Always set to `100`.
 
+**Instances:**
+
+`0`: Grating instance for enclosed bases of platforms. Overlayed on bottoms
+`1`: Bottom track, with openings at +X.
+`2`: Middle track, with openings at -X and +X.
+`3`: Top track, with openings at -X.
+`4`: Non-oscillating platform. Placed at one end.
+`5`: Oscillating platform. Placed at some point on the track, with `$starting_position` set so the `func_movelinear` moves to either end appropriately.
+`6`: Singular track, no openings. 
+
 ## `ItemStairs`
 
+Item class for Stairs. The main function is to switch models based on the `StartOpen` property.
+
 ## `ItemTBeam`
+
+Class for Excursion Funnels. Adds blue/orange vortex effect. Polarity inputs only work on `ITEM_TBEAM` items.
+
+**Properties:**
+* `ConnectionCountPolarity` (`$connectioncount_polarity`): Similar to `$connectioncount`, but for the polarity inputs.
+
+**Instances:**
+
+* `0`: Main emitter instance, gets all fixup variables.
+* `1`: White frame instance, no fixup variables.
+* `2`: Black frame instance, no fixup variables.
 
 ## `ItemTurret`
 Used for turret items. This adds the laser and line of sight overlay.
 
-#"Extent" Item Classes
-The item classes `ItemRailPlatformExtent`, `ItemPistonPlatformExtent`,  `ItemBarrierHazardExtent`,  `ItemBarrierExtent`  are used for the items comprising the additional selection handles. These do not usually need to be modified (since all instance and model settings are set in the original item), unless replacing the grey arrow widgets is desired. Custom items will reuse the original exent objects without any issues.
+# "Extent" Item Classes
+The item classes `ItemRailPlatformExtent`, `ItemPistonPlatformExtent`,  `ItemBarrierHazardExtent`,  `ItemBarrierExtent`  are used for the items comprising the additional selection handles. These do not usually need to be modified (since all instance and model settings are set in the original item), unless replacing the grey arrow widgets is desired. Custom items will reuse the original extent objects without any issues.
