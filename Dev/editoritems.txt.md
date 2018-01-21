@@ -146,7 +146,57 @@ Sound Types:
 * `SOUND_EDITING_ACTIVATE`: Played when the properties window is opened.
 * `SOUND_CREATED`: Played when the item is first placed on a surface.
 
-## TODO:
+## Connections
+
+	"Inputs"
+		{
+		"BEE2"
+			{
+			<options>
+			}
+		}
+	"Outputs"
+		{
+		"CONNECTION_STANDARD" ...
+		"BEE2"
+			{
+			<options>
+			}
+		}
+		
+If the input `BEE2` block is present instead of the normal `CONNECTION_STANDARD` block, new-style inputs are used - the compiler dynamically combines things. All options can be put in either `BEE2` block (both are available for convenience/seperation.
+
+### Options:
+* `Type`: Specifies how inputs behave. Can be swapped at runtime with `ChangeInputType`.
+	* `Default`: Normal PeTI, via proxy.
+	* `DUAL`: Provides both a primary and secondary input, with AND functionality.
+	* `AND`: AND logic - generates a counter if 2+ inputs.
+	* `OR`: OR logic - generates a counter if 2+ inputs.
+	* `OR_LOGIC`: Treat as an invisible OR logic gate.
+	* `AND_LOGIC`: Treat as an invisible AND logic gate.
+	* `DaisyChain`: Inputs are moved to the output item, and we keep our input to them as well.
+* `InvertVar`: Does it 'start enabled'? Set to `True`, `False`to always enable, `$var` to lookup, `!$var` to use the inverse of the variable.
+* `Enable_Cmd`, `Disable_Cmd`: VMF-style, required. Replaces original `CONNECTION_STANDARD` values.
+* `Sec_InvertVar`, `Sec_Enable_Cmd`, `Sec_Enable_Cmd`: Analogs for the secondary input. The item needs to be able to handle both channels switching in the same frame.
+* `Default_Dual`: Specify how the input behaves when it doesn't have a set A/B type.
+	* `A`: Toggle the 'A' part, and ignore B.
+	* `B`: Toggle the 'B' part, and ignore A.
+	* `Both`: Simultaneously trigger both. This will increment the connectioncount for both channels.
+* `DualType`: Outputted A/B type. This allows implementing a converter item.
+	* `A`: Target the 'A' part of the item.
+	* `B`: Target the 'B' part of the item.
+	* `Both`: Target both at the same time.
+	* Not set: Target either, as set by the item defaults.
+* `Out_Activate`, `Out_Deactivate`: `instance:` command for output (instead of `CONNECTION_STANDARD`).
+
+`_LOGIC` types are special - the instance is converted to a `math_counter`. If redundant (no inputs, outputs) the item is removed. If possible, outputs are redirected to the target (if it would cause the same effect). This is done repeatedly if needed.
+
+Dual input items do not use `$connection_count` (it's deleted). Instead they use `$conn_count_a` and `$conn_count_b`. As a special case TBeams are treated as a dual-input item, with the two channels corresponding to the two input types.
+
+### Locking Pedestal buttons:
+This feature allows a 'reverse' IO pair fired from the target to the button. It only occurs when a 1:1 connection between a Pedestal Button and a target item. The button stays pressed until the target item `unlock`s them. It may also remotely press the button.
+* `out_lock`, `out_unlock`: The `instance:` command to press and release the button, respectively.
+* `lock_cmd`, `unlock_cmd`: VMF-style outputs to perform these operations on the pedestal button.
 
 
 ## Unclassed Properties
