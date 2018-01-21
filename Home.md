@@ -96,7 +96,7 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 
 ## Other
 
-- [[Palette Icons: How to get a fixed angle using Model Viewer]]
+- [[Palette Icons: How to get a fixed angle using Model Viewer|Palette-icons]]
 - [[Packages]]
 - [[Stylevars and Itemvars]]
 - [[Upcoming features]]
