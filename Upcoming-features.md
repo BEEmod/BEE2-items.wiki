@@ -1,39 +1,9 @@
 This is a list of features which have been confirmed to be added, but are not yet in BEE2.4.
 
+<!--
 ## Implemented for next release
 These features are already fully implemented, and will be included in the next pre-release.
-
-### Items
-
-- [[Covered Angled Panel]]: A portalable angled panel which is covered when inactive, preventing players from using the portal surface.
-- [[Slim Sendificator]]: A smaller version of the [[Sendificator]] made by Konclan.
-- [[Glass Hole]]: An item placed on top of Glass or Grating which creates a hole through it, as seen in the campaign.
-- New icons for the Bomb Cube and Absolute Fizzler.
-- Improvements to BEE Logic Gate icons: 
-  - Remade from scratch at a larger size.
-  - Combined icon updated to show the three gates separately.
-- Overgrown [[Ditch]] variant
-- Editor model for the S/R latch
-- Updated editor models for Input A and B, using the standard Logic Gate model with a different texture.
-- Resizable Standing and Reclined Fizzlers
-- Pre-painted cubes
-- Thin borders around Stairs to make them visible when retracted.
-
-### Styles
-
-- Randomized destruction in Overgrown elevator room.
-- Overgrown Style improvements by Konclan:
-  - Updated elevator and corridor 2
-  - New soundscape
-  - New custom floor tile texture
-  - Overgrown ceiling observation room variant
-  - Updated large observation room
-  - Updated floor and pedestal buttons
-- New [[1980s]] SP Entry 2
-
-### Miscellaneous
-- The ability to include images in item descriptions.
-- Voicelines that switch based on the player model.
+-->
 
 ## Planned
 These features have been confirmed or are in development, but have no planned version.
