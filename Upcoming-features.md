@@ -1,9 +1,9 @@
 This is a list of features which have been confirmed to be added, but are not yet in BEE2.4.
 
-<!--
 ## Implemented for next release
 These features are already fully implemented, and will be included in the next pre-release.
--->
+
+- New palette icons for many items created by HTiago.
 
 ## Planned
 These features have been confirmed or are in development, but have no planned version.
@@ -14,7 +14,7 @@ These features have been confirmed or are in development, but have no planned ve
   - A version of the standard Glass Panel with one large tile instead of four smaller ones.
   - Comes in 1x1 and 1x2 variants.
 - Auto-generated Decorations ([BEE2.4#414](https://github.com/BEEmod/BEE2.4/issues/414))
-- Connections handled entirely by the compiler
+- Connections generated entirely by the compiler ([#825](https://github.com/BEEmod/BEE2.4/issues/825))
 
 ### Styles
 - [[Refurbished]]
