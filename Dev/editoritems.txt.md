@@ -164,7 +164,7 @@ Sound Types:
 			}
 		}
 		
-If the input `BEE2` block is present instead of the normal `CONNECTION_STANDARD` block, new-style inputs are used - the compiler dynamically combines things. All options can be put in either `BEE2` block (both are available for convenience/seperation.
+If the input `BEE2` block is present instead of the normal `CONNECTION_STANDARD` block, new-style inputs are used - the compiler dynamically combines things. All options can be put in either `BEE2` block (both are available for convenience/logical separation).
 
 ### Options:
 * `Type`: Specifies how inputs behave. Can be swapped at runtime with `ChangeInputType`.
@@ -188,6 +188,8 @@ If the input `BEE2` block is present instead of the normal `CONNECTION_STANDARD`
 	* `Both`: Target both at the same time.
 	* Not set: Target either, as set by the item defaults.
 * `Out_Activate`, `Out_Deactivate`: `instance:` command for output (instead of `CONNECTION_STANDARD`).
+* `Timer_Sound_Pos`: If set, this is an offset from the instance. The item should have a `TimerDelay` property. From this location, tick-tock sounds will be played for the period while it is active (the sound is set in the style). 
+* `Timer_Done_Cmd`: VMF-style outputs to fire once the timer delay has elapsed. This allows resetting the item or similar behaviours. 
 
 `_LOGIC` types are special - the instance is converted to a `math_counter`. If redundant (no inputs, outputs) the item is removed. If possible, outputs are redirected to the target (if it would cause the same effect). This is done repeatedly if needed.
 
