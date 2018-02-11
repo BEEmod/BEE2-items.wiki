@@ -23,6 +23,10 @@ This item is once again placed on the wall. However, it can only be placed at th
 - Start Reversed - Whether the platform should oscillate. Has no effect when Slots are in use.
 - (Slot only) Timer delay - A timer widget which allows choosing a value of 3-30 or infinite. Determines the amount of time between platforms being dispensed.
 
-## Trivia
+## Gallery
 
-- All of the Unstationary Scaffold items use the Piston Platform icon. They do not have their own.
+![piston](https://raw.githubusercontent.com/BEEmod/BEE2-items/dev/packages/scaffold/resources/BEE2/items/clean/scaffold_piston.png)
+![wall](https://raw.githubusercontent.com/BEEmod/BEE2-items/dev/packages/scaffold/resources/BEE2/items/clean/scaffold_wall.png)
+![slot](https://raw.githubusercontent.com/BEEmod/BEE2-items/dev/packages/scaffold/resources/BEE2/items/clean/scaffold_slot.png)
+
+Unstationary Scaffold palette icons.
