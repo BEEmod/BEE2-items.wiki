@@ -17,8 +17,3 @@ The Closed Solid Field blocks everything, including excursion funnels, lasers, l
 ![csfi](https://raw.githubusercontent.com/BEEmod/BEE2-items/dev/packages/tdb_csfi/resources/BEE2/items/clean/tdb/csfi.png)
 
 Closed Solid Field palette icon.
-
-## Bugs
-
-This fizzler displays missing textures when it's more wide.
-
