@@ -14,7 +14,7 @@ The SR Latch is invisible in-game and appears as an [[Invisible NOT Gate|Logic G
 
 ## Gallery
 
-![sr_latch](https://cloud.githubusercontent.com/assets/19228201/15558826/0007bd30-2292-11e6-9d0b-ac8b87d5d72f.png)
+![sr_latch](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/tspen/ts_logic/resources/BEE2/items/logic/tspen/sr_latch.png)
 
 SR Latch item in the pallette.
 

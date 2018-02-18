@@ -17,7 +17,7 @@ The Compressed Smoke Field blocks players and portals, however it does not block
 
 ## Gallery 
 
-![csf](https://cloud.githubusercontent.com/assets/17834689/16079551/612a31b0-3304-11e6-82f7-61ed7f279a13.png)
+![csf](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/fr_fizzlers/resources/BEE2/items/clean/fr/csf.png)
 
 The palette icon for the Compressed Smoke Field
 

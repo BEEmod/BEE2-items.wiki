@@ -13,9 +13,9 @@ Auto portals can be placed on any surface, and will make the tile it's on portal
 
 ## Gallery ##
 
-![autoportal_blue](https://cloud.githubusercontent.com/assets/17834689/15741241/15c6069a-28b9-11e6-8bc8-f0eebb805829.png)
-![autoportal_orange](https://cloud.githubusercontent.com/assets/17834689/15741246/1a99c81e-28b9-11e6-9d36-c5a51276df2f.png)
-![autoportal_both](https://cloud.githubusercontent.com/assets/17834689/15741243/187cf966-28b9-11e6-9bd7-5a0c58a721ca.png)
+![autoportal_blue](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/bee1/portal/resources/BEE2/items/clean/autoportal_blue.png)
+![autoportal_orange](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/bee1/portal/resources/BEE2/items/clean/autoportal_orange.png)
+![autoportal_both](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/bee1/portal/resources/BEE2/items/clean/autoportal_both.png)
 
 All three auto portal types, from left to right: Blue Auto Portal, Orange Auto Portal, Dual Auto Portal.
 

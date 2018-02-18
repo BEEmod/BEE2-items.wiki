@@ -14,7 +14,7 @@ The High Energy Pellet Launcher is a key part of High Energy Pellet puzzles, as 
 
 ## Gallery
 
-![pellet_launcher](https://cloud.githubusercontent.com/assets/19228201/20372562/ff0c0314-ac20-11e6-9102-70768951a6f2.png)
+![pellet_launcher](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/bee1/pellets/resources/BEE2/items/clean/pellet_launcher.png)
 
 
 High Energy Pellet Launcher palette icon.

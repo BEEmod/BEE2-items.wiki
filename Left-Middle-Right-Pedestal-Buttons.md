@@ -20,10 +20,10 @@ It is useful for situations where a pedestal button is connected to an item such
 
 Palette icons:
 
-![pedestal_button_left](https://user-images.githubusercontent.com/12244376/29451051-956fb06a-83d7-11e7-8ba2-59c9af505b6d.png)
-![pedestal_button_middle](https://user-images.githubusercontent.com/12244376/29450927-0e68b71a-83d7-11e7-9858-be0e7d585c4a.png)
-![pedestal_button_right](https://user-images.githubusercontent.com/12244376/29450932-131807d4-83d7-11e7-8b52-ff786b307d65.png)
+![pedestal_button_left](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/Lautaro/left_middle_right_ped_buttons/resources/BEE2/items/clean/ped_button_left_middle_right/pedestal_button_left.png)
+![pedestal_button_middle](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/Lautaro/left_middle_right_ped_buttons/resources/BEE2/items/clean/ped_button_left_middle_right/pedestal_button_middle.png)
+![pedestal_button_right](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/Lautaro/left_middle_right_ped_buttons/resources/BEE2/items/clean/ped_button_left_middle_right/pedestal_button_right.png)
 
 Combined palette icon:
 
-![pedestal_button_combined](https://user-images.githubusercontent.com/12244376/29450937-1512961c-83d7-11e7-8e52-cb1c09b50e71.png)
+![pedestal_button_combined](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/Lautaro/left_middle_right_ped_buttons/resources/BEE2/items/clean/ped_button_left_middle_right/pedestal_button_combined.png)

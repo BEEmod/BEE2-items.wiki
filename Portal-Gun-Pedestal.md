@@ -18,9 +18,9 @@ Portal Gun Pedestals can be used to give the player the Portal Gun in maps which
 
 ## Gallery 
 
-![portalgun_both](https://cloud.githubusercontent.com/assets/19228201/16774193/d36727c2-480f-11e6-8c0a-45ce2deda31c.png)
-![portalgun_orange](https://cloud.githubusercontent.com/assets/19228201/16774195/d3697900-480f-11e6-9cd1-d2745a99ee21.png)
-![portalgun_blue](https://cloud.githubusercontent.com/assets/19228201/16774194/d368f656-480f-11e6-80d5-097c8f2d289c.png)
+![portalgun_both](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/bee1/portal/resources/BEE2/items/clean/portalgun_both.png)
+![portalgun_orange](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/bee1/portal/resources/BEE2/items/clean/portalgun_orange.png)
+![portalgun_blue](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/bee1/portal/resources/BEE2/items/clean/portalgun_blue.png)
 
 All three portal gun pedestal variants.
 

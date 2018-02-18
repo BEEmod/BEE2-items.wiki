@@ -18,6 +18,6 @@ The Death Fizzler is actually just a fizzler and laser field in the same place, 
 
 [[Matter Inquisition Fields|Matter Inquisition Field]] and a Death Fizzler in-game, from [a Portal 2 Workshop map](https://steamcommunity.com/sharedfiles/filedetails/?id=217994509).
 
-![image](https://cloud.githubusercontent.com/assets/19228201/15555913/d2a631ee-227f-11e6-8477-3d89b53683f7.png)
+![image](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/deathfizzler/resources/BEE2/items/clean/lp_death_fizzler.png)
 
 Death Fizzlers in the pallette.

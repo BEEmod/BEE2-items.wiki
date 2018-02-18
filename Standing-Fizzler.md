@@ -44,4 +44,4 @@ Another example would be on a corridor made of blocks which conducts the player 
 
 Palette icon:
 
-![standing_fizzler](https://user-images.githubusercontent.com/12244376/34307825-df8c1936-e728-11e7-84de-43cf0c108158.png)
+![standing_fizzler](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/Lautaro/standing_reclined_fizzlers/resources/BEE2/items/standing_fizzler/clean/standing_fizzler.png)

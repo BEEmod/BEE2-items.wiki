@@ -15,7 +15,7 @@ The Force Deflection Field is basically a toggleable grating. Players and object
 
 ## Gallery 
 
-![fdf](https://cloud.githubusercontent.com/assets/17834689/16077366/a83faf64-32f8-11e6-96de-1e2fa2dbd2cf.png)
+![fdf](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/fr_fizzlers/resources/BEE2/items/clean/fr/fdf.png)
 
 The Force Deflection Field in the palette
 

@@ -14,11 +14,11 @@ They can be used as death traps, or as a way to destroy turrets.
 
 ## Gallery
 
-![crusher](https://cloud.githubusercontent.com/assets/17834689/15570675/8b40c5cc-2337-11e6-8456-dc98b98e68f5.png)
+![crusher](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/bee1/beemod/resources/BEE2/items/clean/crusher.png)
 
 Crusher palette icon.
 
 
-![flamethrower](https://cloud.githubusercontent.com/assets/17834689/15570699/a58be664-2337-11e6-90d0-aeeafbed5d0e.png)
+![flamethrower](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/styles/oldAp/resources/BEE2/items/60s/flamethrower.png)
 
 1960s Flamethrower pallete icon.

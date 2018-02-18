@@ -10,7 +10,7 @@ The Infinite High Energy pellet is like a normal High Energy Pellet, but it is g
 
 ## Gallery
 
-![inf_pellet](https://cloud.githubusercontent.com/assets/19228201/20373978/57cae78c-ac2a-11e6-9d0a-0060cffe017d.png)
+![inf_pellet](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/bee1/pellets/resources/BEE2/items/clean/inf_pellet.png)
 
 Infinite High Energy Pellet palette icon.
 

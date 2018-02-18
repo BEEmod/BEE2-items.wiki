@@ -19,6 +19,6 @@ The Matter Inquisition Field will fizzle objects which pass through, but will no
 
 Matter Inquisition Fields and a [[Death Fizzler]] in-game, from [a Portal 2 Workshop map](https://steamcommunity.com/sharedfiles/filedetails/?id=217994509).
 
-![mif](https://cloud.githubusercontent.com/assets/17834689/15985333/0546885c-2fea-11e6-90d6-6dae154300a5.png)
+![mif](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/fr_fizzlers/resources/BEE2/items/clean/fr/mif.png)
 
 The palette image for the Matter Inquisition Field.

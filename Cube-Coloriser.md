@@ -14,10 +14,6 @@ The Item/Style Properties pane can be used to configure the colors used.
 
 ## Gallery
 
-![cube_coloriser](https://cloud.githubusercontent.com/assets/19228201/23974684/bd7b13e6-0999-11e7-9738-cca59a089c66.png)
+![cube_coloriser](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/cube_color/resources/BEE2/items/clean/BEE2/cube_coloriser.png)
 
 Cube Coloriser palette icon.
-
-## Issues
-
-[Issues related to Cube Coloriser](https://github.com/BEEmod/BEE2-items/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20cube%20coloriser) are maintained in the Issues section. Report issues there.

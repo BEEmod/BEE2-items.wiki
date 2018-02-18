@@ -11,6 +11,6 @@ When placed, the height of Positronic Energy Orbs can be adjusted like a piston 
 
 ## Gallery
 
-![positron_orb](https://cloud.githubusercontent.com/assets/19228201/20376089/8ea8588a-ac38-11e6-9914-dcd0b4fd4388.png)
+![positron_orb](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/rexaura/rex_items/resources/BEE2/items/clean/rex/positron_orb.png)
 
 Positronic Energy Orb palette icon.

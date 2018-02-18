@@ -17,12 +17,12 @@ It is recommended to use Antline Router Strips to control antline placements.
 
 Palette icons:
 
-![20170118084638_1](https://cloud.githubusercontent.com/assets/12244376/22120597/2697079c-de5f-11e6-9688-f460e5b0c76c.png)
-![20170118084644_1](https://cloud.githubusercontent.com/assets/12244376/22120586/1620170a-de5f-11e6-83cc-a4f5e8594852.png)
-![20170118084626_1](https://cloud.githubusercontent.com/assets/12244376/22120604/310e9a96-de5f-11e6-98e3-4c64aaa9504e.png)
+![20170118084638_1](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/Lautaro/protruding_ped_buttons/resources/BEE2/items/clean/protruding_ped/protruding_ped_left.png)
+![20170118084644_1](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/Lautaro/protruding_ped_buttons/resources/BEE2/items/clean/protruding_ped/protruding_ped_middle.png)
+![20170118084626_1](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/Lautaro/protruding_ped_buttons/resources/BEE2/items/clean/protruding_ped/protruding_ped_right.png)
 
 Combined palette icon:
 
-![protruding_ped_combined](https://user-images.githubusercontent.com/12244376/33071785-af6422bc-ce9b-11e7-8af3-712b0a50a3ca.png)
+![protruding_ped_combined](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/Lautaro/protruding_ped_buttons/resources/BEE2/items/clean/protruding_ped/protruding_ped_combined.png)
 
 

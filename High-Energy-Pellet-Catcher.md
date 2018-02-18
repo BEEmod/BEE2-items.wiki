@@ -12,6 +12,6 @@ The High Energy Pellet Catcher is a key part of High Energy Pellet puzzles, as i
 
 ## Gallery
 
-![pellet_catcher](https://cloud.githubusercontent.com/assets/19228201/20373683/422b6a02-ac28-11e6-88f3-6198405e2230.png)
+![pellet_catcher](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/bee1/pellets/resources/BEE2/items/clean/pellet_catcher.png)
 
 High Energy Pellet Catcher palette icon.

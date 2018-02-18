@@ -15,7 +15,7 @@ This style is a hybrid Old Aperture/Clean style. It uses an old enrichment spher
 
 ## Gallery
 
-![aperture_50s_rebuild](https://cloud.githubusercontent.com/assets/19228201/17185000/f64e265c-53e3-11e6-8a39-e92e2cdbeb32.png)
+![aperture_50s_rebuild](https://raw.githubusercontent.com/BEEmod/BEE2-items/rebuild/packages/styles/refurbished/resources/BEE2/styles/aperture_50s_rebuild.png)
 
 Refurbished Icon in the Style Chooser window.
 

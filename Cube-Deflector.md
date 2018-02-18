@@ -10,6 +10,6 @@ When placed into a chamber, Cube Deflectors will have a 4-way rotation handle. T
 
 ## Gallery
 
-![cube_deflector](https://cloud.githubusercontent.com/assets/19228201/20375021/401ea4d2-ac31-11e6-9e7d-220a69ed21b0.png)
+![cube_deflector](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/rexaura/rex_items/resources/BEE2/items/clean/rex/cube_deflector.png)
 
 Cube Deflector palette icon.

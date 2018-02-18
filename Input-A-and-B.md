@@ -17,8 +17,8 @@ One example of an item with two inputs is the Death Fizzler. Input A controls th
 
 ## Gallery
 
-![input_a](https://cloud.githubusercontent.com/assets/19228201/15558356/4422da76-228e-11e6-9129-c2c39a92b2fe.png)
-![input_b](https://cloud.githubusercontent.com/assets/19228201/15558357/465aedec-228e-11e6-85ac-26ac295c762f.png)
+![input_a](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/tspen/ts_logic/resources/BEE2/items/logic/tspen/input_a.png)
+![input_b](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/tspen/ts_logic/resources/BEE2/items/logic/tspen/input_b.png)
 
 Input A/B items in the pallette
 

@@ -15,7 +15,7 @@ Like the Art Therapy DLC coop course.Abandoned 1980s ground-level half-construct
 
 ## Gallery
 
-![art_therapy](https://cloud.githubusercontent.com/assets/19228201/17185788/601a8cda-53e7-11e6-8956-2b36b3dfe308.png)
+![art_therapy](https://raw.githubusercontent.com/BEEmod/BEE2-items/art_therapy/packages/styles/art_therapy/resources/bee2/styles/art_therapy.png)
 
 Art Therapy icon in the style chooser window.
 
