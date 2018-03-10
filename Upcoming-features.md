@@ -1,9 +1,11 @@
 This is a list of features which have been confirmed to be added, but are not yet in BEE2.4.
 
 ## Implemented for next release
-These features are already fully implemented, and will be included in the next pre-release.
+These features are fully implemented, and will be included in the next pre-release.
 
 - New palette icons for many items created by HTiago.
+- Cube Type property for Piston Platforms, to add a portalable/non-portalable panel.
+- [[Trigger Button]]: A floor button with a larger trigger area, making it easier to press with flung cubes. 
 
 ## Planned
 These features have been confirmed or are in development, but have no planned version.
