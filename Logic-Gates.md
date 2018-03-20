@@ -34,11 +34,12 @@ A standard XOR (Exclusive OR) gate. Will activate the output when an odd number 
     - This item supports inputs, to enable/disable the different inputs for the gate.
     - This item supports outputs, which will trigger when the required inputs are active.
 
-##Gallery:
+## Gallery
 
-![BEE AND](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/logic_and.png) 
-![BEE OR](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/logic_or.png)
-![BEE NOT](https://github.com/TeamSpen210/BEE2-items/blob/master/packages/bee1/beemod/resources/BEE2/items/logic/logic_not.png)
+![BEE LOGIC](https://raw.githubusercontent.com/BEEmod/BEE2-items/dev/packages/bee1/beemod/resources/BEE2/items/logic/logic.png)
+![BEE AND](https://raw.githubusercontent.com/BEEmod/BEE2-items/dev/packages/bee1/beemod/resources/BEE2/items/logic/logic_and.png) 
+![BEE OR](https://raw.githubusercontent.com/BEEmod/BEE2-items/dev/packages/bee1/beemod/resources/BEE2/items/logic/logic_or.png)
+![BEE NOT](https://raw.githubusercontent.com/BEEmod/BEE2-items/dev/packages/bee1/beemod/resources/BEE2/items/logic/logic_not.png)
 
 Invisible Logic Gates in the pallette.
 
