@@ -2,7 +2,8 @@
 
 ## Usage
 
-To use vactubes, rotate the handle in the direction you want the things to be sucked through. There are 3 sizes, small, medium, and large corners. To make a corner, place 2 vactubes and connect them with "Connect to..." in the order you want the player to travel.
+To use vactubes, rotate the handle in the direction you want the things to be sucked through. There are 3 sizes, small, medium, and large corners. To make a corner, place 2 vactubes and connect them with "Connect to..." in the order you want the player to travel. The arrows indicate the direction of flow, and the cube type determines the size of the curve, in blocks:
+![](https://i.imgur.com/k6sNXRG.png)
 
 ## Properties
 
