@@ -1,4 +1,5 @@
-**Vactubes** are an item in the BEE2 created by TeamSpen210. They suck cubes and players through a tube to a certain location. The entity cost of Vactubes is based on how long the vactube segments are, and so this amount is not displayed in the BEE2 program.
+**Vactubes** are an item in the BEE2 created by TeamSpen210. They suck cubes and players through a tube to a certain location. The entity cost of Vactubes is based on how long the vactube segments are, and so this amount is not displayed in the BEE2 program.  
+**Note**: Due to technical limitations with the game's engine, *vactubes cannot carry gel*.
 
 ## Usage
 
