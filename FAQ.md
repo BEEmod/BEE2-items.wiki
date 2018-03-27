@@ -37,7 +37,7 @@ Breakable Glass hasn't been reimplemented yet, it is planned though which is why
 
 #### Why won't cube droppers drop any cubes/why isn't music working?
 
-These issues are caused by the game using old resources from past releases. To solve them, you have to unmount Portal 2 (or Aperture Tag) from BEE2.4 and then remount it.
+These issues are caused by the game using old resources from past releases. To solve them, you have to unmount Portal 2 (or Aperture Tag) from BEE2.4 and then remount it. Further instructions on the [[Updating Beemod]] page.
 
 ## New Features
 
