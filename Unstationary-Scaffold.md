@@ -4,6 +4,8 @@ The **Unstationary Scaffold** is a set of items in BEE2.4. It was originally fro
 
 The three Unstationary Scaffold items can be placed in the chamber and connected using "Connect to...". Make sure to connect them in the order you want the platform to travel (currently, loops are not supported). The platform will then appear at the first item. Connecting other items to any of these will toggle the entire rail. The platform can be set to behave similar to Track Platforms (oscillating or not oscillating), or a conveyor-like continuous flow of platforms. There are three items that can be used to create a path for Unstationary Scaffolds.
 
+![](https://i.imgur.com/bqJeTlP.png)
+
 ### Piston Emitter
 
 A light rail emitter mounted on a piston. Move the starting height to the height you want the piston to be at. Moving the second height will not affect the item in any way. If one of these is located at the end of a rail, it will turn into an endcap.
