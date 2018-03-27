@@ -8,7 +8,7 @@ When using BEE2.4 after installing a new version, old resources from past releas
 
 4 - Make sure to have downloaded and unzipped the latest Item's Packages and Application version of BEE2.4, and both must be from the same Pre-Release Version, otherwise bugs may occur. Links:
 
-https://github.com/BEEmod/BEE2.4/releases (Application) 
+https://github.com/BEEmod/BEE2.4/releases (Application)  
 https://github.com/BEEmod/BEE2-items/releases (Item's Packages)
 
 Note that if you are running Beemod on Linux or Mac Os X, or even on 32 Bit versions of Windows, issues can occur. Beemod currently works well only on 64 Bit versions of Windows 7, 8 and 10.
