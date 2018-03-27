@@ -20,7 +20,7 @@ Non-Embedded buttons are only available on 1950s and 1960s. In these styles, Flo
 
 #### How do I use Catwalks/Vactubes/Unstationary Scaffolds?
 
-To use these items, you will need to connect them together with antlines. For catwalks, place an item at each corner, and connect them. For Vactubes and Unstationary Scaffolds, see their wiki pages: [[Vactubes]] and [[Unstationary Scaffold]].
+To use these items, you will need to connect them together with antlines. See their wiki pages: [[Vactubes]], [[Catwalks]] and [[Unstationary Scaffold]].
 
 #### If an item like a button is connected to a Trigger Autosave, it'll save the game when that item is activated.
 
