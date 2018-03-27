@@ -4,6 +4,11 @@ If you can't find the answer to your question, ask on [Discord](https://discord.
 
 ## General
 
+#### How do I update Beemod / I got an error, what should I do?
+
+These general instructions, written by Lautaro, tend to fix most issues related to updating Beemod, as well as issues with errors with the executable, or errors with building puzzles:  
+[[Updating Beemod]]
+
 #### How do I uninstall BEE2.4?
 
 The most common answer to this question would be "verify the game files". However, this is **not** the correct way of uninstalling - although the editor items and style will be restored to default, editor textures will not be reverted and many custom assets added by BEE2.4 will be left in the game files. To fully uninstall BEE2.4, select the game you want to uninstall it from and choose `File > Uninstall from Selected Game`. This will completely remove BEE2.4 from the game, including editor textures and custom assets.
