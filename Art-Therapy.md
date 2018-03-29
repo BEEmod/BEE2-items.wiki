@@ -1,6 +1,6 @@
-**Coming soon!** *This article is about an unreleased feature.*
+**Coming soon!** *The contents of this page are in development and are yet to be released. However, it is available on the `art_therapy` branch.*
 
-**Art Therapy** is a style in the BEE2. It is based off the test chambers from the Co-op bonus course of the same name. These tests are unfinished chambers from the 1990s. Yellow panels are common, and in some places panels are missing entirely.
+**Art Therapy** is an upcoming style in the BEE2. It is based off the test chambers from the Co-op bonus course of the same name. These tests are unfinished chambers from the late 1980s and 1990s. Yellow panels are common, and in some places panels are missing entirely.
 
 ## Recommended Settings
 
@@ -21,4 +21,4 @@ Art Therapy icon in the style chooser window.
 
 ## Links
 
-[Art Therapy Prototype Download](https://github.com/BEEmod/BEE2-items/archive/art_therapy.zip)
+[Art Therapy Prototype Download](https://github.com/BEEmod/BEE2-items/archive/art_therapy.zip) (Very outdated, probably won't work.)
