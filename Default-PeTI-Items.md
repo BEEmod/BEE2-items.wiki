@@ -5,8 +5,8 @@ This is a list of items in the default PeTI, which link to their respective page
 
 - [Buttons](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Button)
 - [**Cubes**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Cube)
-- [Tractor Beam](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Tractor_Beam)
-- [Faith Plate](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Faith_Plate)
+- [**Tractor Beam**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Tractor_Beam)
+- [**Faith Plate**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Faith_Plate)
 - [Light Bridge](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Light_Bridge)
 - [**Stairs**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Stairs)
 - [Fizzler/Laserfield](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Wall_Hazards)
@@ -23,7 +23,7 @@ This is a list of items in the default PeTI, which link to their respective page
 - [Turret](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Turret)
 - [Deadly Goo](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Deadly_Goo)
 - [Light Strip](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Light_Strip)
-- [Gel](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Gel)
+- [**Gel**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Gel)
 
 ### Mandatory "Locked" Items
 
@@ -45,7 +45,7 @@ Angled Panels now use a special texture instead of the wall surface. On white wa
 Small Observation Rooms can now be placed on the floor or ceiling. If this is done, they will switch to an alternate layout to accommodate. On the floor the glass is placed in the roof of the observation room. On the ceiling the room is replaced by a set of lights behind glass.
 
 ### Piston Platforms
-Piston Platforms have a new *Auto-Drop* property, and different operation logic:
+Piston Platforms now have a Cube Type property, which adds a portalable/non-portalable surface. It also has a new *Auto-Drop* property, and different operation logic:
 
 |           | Auto-Drop | No Auto-Drop |
 | --------- | --------- | ----------- |
@@ -59,7 +59,16 @@ If the piston is "Static", it will use very few entities and be cheap to place.
 Stairs now have a _Start Reversed_ option. If enabled, the stairs will be portalable. Note that portals can only be placed on the stairs when retracted. If no inputs are connected, the panel-style stair will be replaced with a solid variant.
 
 ### Glass/Grating
-Glass and Grating are able to anchor on other Glass and Grating.
+Glass and Grating are able to be placed onto other Glass and Grating.
 
 ### Cubes
 Cubes and Droppers have been given a timer property. This will allow you to link a cube to a dropper. When the cube is destroyed, it will respawn from the dropper.
+
+### Funnels
+Excursion Funnels emit a small amount of light, and can have their speed adjusted through the Item Properties window.
+
+### Gel
+Gel Droppers have had their editor collisions modified, allowing items to be placed on the bottom 1/4.
+
+### Faith Plate
+Faith Plates can be toggled on/off.
