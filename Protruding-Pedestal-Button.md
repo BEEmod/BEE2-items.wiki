@@ -6,6 +6,14 @@ Protruding Pedestal Buttons can be used to make a button attached to the side of
 
 It is recommended to use Antline Router Strips to control antline placements.
 
+![20170809000445_1](https://user-images.githubusercontent.com/12244376/39726098-5672b10c-5224-11e8-9bba-3fd4b0620100.jpg)
+![20170809000524_1](https://user-images.githubusercontent.com/12244376/39726099-57d7986e-5224-11e8-9156-7da6b22f5417.jpg)
+![5445465](https://user-images.githubusercontent.com/12244376/39726091-4fa69b54-5224-11e8-99e7-bcb92ba53322.jpg)
+
+
+
+
+
 ## Properties
 
 - **Connect to...** Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
@@ -17,12 +25,12 @@ It is recommended to use Antline Router Strips to control antline placements.
 
 Palette icons:
 
-![20170118084638_1](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/Lautaro/protruding_ped_buttons/resources/BEE2/items/clean/protruding_ped/protruding_ped_left.png)
-![20170118084644_1](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/Lautaro/protruding_ped_buttons/resources/BEE2/items/clean/protruding_ped/protruding_ped_middle.png)
-![20170118084626_1](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/Lautaro/protruding_ped_buttons/resources/BEE2/items/clean/protruding_ped/protruding_ped_right.png)
+![pedestal_button_left](https://user-images.githubusercontent.com/12244376/39726307-0bb7c886-5225-11e8-86db-1567b410c352.png)
+![pedestal_button_middle](https://user-images.githubusercontent.com/12244376/39726308-0bfc7c10-5225-11e8-8806-e40389e0fe2a.png)
+![pedestal_button_right](https://user-images.githubusercontent.com/12244376/39726310-0c3ff7a6-5225-11e8-9100-32b5a4540977.png)
 
 Combined palette icon:
 
-![protruding_ped_combined](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/Lautaro/protruding_ped_buttons/resources/BEE2/items/clean/protruding_ped/protruding_ped_combined.png)
+![pedestal_button_combined](https://user-images.githubusercontent.com/12244376/39726305-0b8595a0-5225-11e8-85e6-5adf3e3932c1.png)
 
 
