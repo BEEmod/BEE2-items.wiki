@@ -1,9 +1,10 @@
 This is a list of features which have been confirmed to be added, but are not yet in BEE2.4.
 
-<!--
+
 ## Implemented for next release
 These features are fully implemented, and will be included in the next pre-release.
--->
+
+- The ability to configure funnel, bounce gel and speed gel music independently from the main track.
 
 ## Planned
 These features have been confirmed or are in development, but have no planned version.
