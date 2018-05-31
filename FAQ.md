@@ -2,6 +2,8 @@ This is a list of answers to questions that have been frequently asked by users.
 
 If you can't find the answer to your question, ask on [Discord](https://discord.me/beemod). Do not open an issue to ask a question.
 
+If you *do* open an issue, make sure it follows the [Beemod Contributing Guidelines](https://github.com/BEEmod/BEE2-items/blob/341c7cb7b652f22525a653ae83f0dc7cab89ac2a/.github/contributing.md). **Failing to do so may result in your issue getting closed and, in extreme cases, your account getting banned**.
+
 ## General
 
 #### How do I update Beemod / I got an error, what should I do?
