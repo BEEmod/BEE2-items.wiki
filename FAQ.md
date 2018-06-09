@@ -17,6 +17,10 @@ The most common answer to this question would be "verify the game files". Howeve
 
 To uninstall BEE2.4 itself, simply delete the application folder.
 
+#### Do people playing my BEEmod maps need BEEmod installed to see the custom content, or play the map at all?
+
+No. This was the case with the original BEEmod, but the BEE2 packs all custom content into the map automatically. (Or at least, it should. If something doesn't get packed, it's a bug; report it in the Issues section if it hasn't already been.)
+
 ## Items
 
 #### What's the difference between Regular Faith Plates and Mechanical Faith Plates/Regular buttons and Non-Embedded buttons?
