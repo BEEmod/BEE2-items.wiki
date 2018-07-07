@@ -5,6 +5,7 @@ These features are fully implemented, and will be included in the next pre-relea
 
 - The ability to configure funnel, bounce gel and speed gel music independently from the main track.
 - Icons for entry/exit corridors.
+- New grating-like texture for fizzlers which do not block portals (Physics Repulsion Field and Force Deflection Field).
 
 ## Planned
 These features have been confirmed or are in development, but have no planned version.
