@@ -2,9 +2,9 @@ The **Protruding Pedestal Button** is an item in BEE2.4 created by [Lautaro](htt
 
 ## Usage
 
-Protruding Pedestal Buttons can be used to make a button attached to the side of a wall that the player must use a light bridge to reach. It can be placed in 3 different positions (Left, Centered, and Right) within a block, by using Button Type.  It can also be placed on the edges of DeadlyGoo pits, Walls, etc. Since the button´s face can be rotated to face inwards by using "Start Reversed". 
+The Protruding Pedestal Button can be used to make a button attached to the side of a wall that the player must use a light bridge to reach. It can be placed in 3 different positions (Left, Centered, and Right) within a block, by using Button Type. It does not have any collisions, meaning it can be placed at the edge of Goo pits. "Start Reversed" rotates the button to face towards the surface it is mounted on, instead of away from it.
 
-It is recommended to use Antline Router Strips to control antline placements.
+It is recommended to use Antline Router Strips to control antline placement.
 
 ![20170809000445_1](https://user-images.githubusercontent.com/12244376/39726098-5672b10c-5224-11e8-9bba-3fd4b0620100.jpg)
 ![20170809000524_1](https://user-images.githubusercontent.com/12244376/39726099-57d7986e-5224-11e8-9156-7da6b22f5417.jpg)
@@ -25,12 +25,12 @@ It is recommended to use Antline Router Strips to control antline placements.
 
 Palette icons:
 
-![1](https://user-images.githubusercontent.com/12244376/39726427-572bb8f4-5225-11e8-9742-af3bc76d10ac.png)
-![2](https://user-images.githubusercontent.com/12244376/39726428-5764dc38-5225-11e8-9ca7-38d1930e91d0.png)
-![3](https://user-images.githubusercontent.com/12244376/39726431-57a2e186-5225-11e8-8dc7-1913b4fc6282.png)
+![1](https://github.com/BEEmod/BEE2-items/blob/master/packages/Lautaro/protruding_ped_buttons/resources/BEE2/items/clean/protruding_ped/protruding_ped_left.png?raw=true)
+![2](https://github.com/BEEmod/BEE2-items/blob/master/packages/Lautaro/protruding_ped_buttons/resources/BEE2/items/clean/protruding_ped/protruding_ped_centered.png?raw=true)
+![3](https://github.com/BEEmod/BEE2-items/blob/master/packages/Lautaro/protruding_ped_buttons/resources/BEE2/items/clean/protruding_ped/protruding_ped_right.png?raw=true)
 
 Combined palette icon:
 
-![protruding_ped_combined](https://user-images.githubusercontent.com/12244376/39726432-57ee50a8-5225-11e8-852c-2bdc1a6a1b69.png)
+![protruding_ped_combined](https://github.com/BEEmod/BEE2-items/blob/master/packages/Lautaro/protruding_ped_buttons/resources/BEE2/items/clean/protruding_ped/protruding_ped_combined.png?raw=true)
 
 
