@@ -1,8 +1,8 @@
-The **Death Fizzler** is an item in the BEE2 created by LpFreaky90 and TeamSpen210. It is a Laser Field and Fizzler combined into one item: It will fizzle objects and kill the player. In the editor, it is placed like a normal fizzler, allowing you to extend it upwards and downwards. The entity cost of the Death Fizzler is currently unknown.
+The **Death Fizzler** is an item in the BEE2 created by LpFreaky90 and modified by TeamSpen210. It is a Laser Field and Fizzler combined into one item: It will fizzle objects and kill the player. In the editor, it is placed like a normal fizzler, allowing you to extend it upwards and downwards.
 
 ## Usage
 
-The Death Fizzler is actually just a fizzler and laser field in the same place, although it doesn't render this way. It uses the input A/B items to control the two. Input A controls the fizzler, and Input B controls the laser field. Additionally, Start Enabled decides whether or not the fizzler starts on and Start Reversed decides whether or not the laser field starts on. This means that if you have a death fizzler set to start the fizzler and laser field enabled, and you activate input A, it will become a laser field (because the fizzler is being turned off), and vice-versa. When both the fizzler and the laser field are active, it has a different texture (see Gallery).
+The Death Fizzler is essentially a fizzler and laser field combined. It uses the input A/B items to control the two separately. Input A controls the fizzler, and Input B controls the laser field. Additionally, Start Enabled decides whether or not the fizzler starts on and Start Reversed decides whether or not the laser field starts on. This means that if you have a death fizzler set to start the fizzler and laser field enabled, and you activate input A, it will become a laser field (because the fizzler is being turned off), and vice-versa. When both the fizzler and the laser field are active, it has a different texture (see Gallery).
 
 ## Properties
 
