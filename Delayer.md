@@ -2,7 +2,7 @@ The **Delayer** is an item in the BEE2.4. It allows you to delay the activation 
 
 ## Usage
 
-To use a delayer, place it in the map and connect two items to it: The item outputting the signal, and the item receiving the signal. There are three Delayer variants chosen via the Button Type option: Activation, Shutdown and Both. The timer property is used to configure how long the activation/shutdown should be delayed. During the time between the input activating/deactivating and the output activating/deactivating, a timer sound will be heard, much like a pedestal button.
+To use a delayer, place it in the map and connect two items to it: The item outputting the signal, and the item receiving the signal. There are three Delayer variants chosen via the Button Type option: Activation, Shutdown and Both. The timer property is used to configure how long the activation/shutdown should be delayed. During the time between the input activating/deactivating and the output activating/deactivating, a timer sound will be heard, much like a pedestal button. If the output antline is disabled, this will not play.
 
 ## Properties
 
