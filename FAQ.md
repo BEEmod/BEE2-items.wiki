@@ -25,17 +25,9 @@ To uninstall BEE2.4 itself, simply delete the application folder.
 
 No. This was the case with the original BEEmod, but the BEE2 packs all custom content into the map automatically. (Or at least, it should. If something doesn't get packed, it's a bug; report it in the Issues section if it hasn't already been.)
 
-#### What games does BEE2.4 support?
-
-BEE2.4 supports Portal 2 and Aperture Tag. Thinking With Time Machine support is planned, but not yet implemented. (BEE2.4 can be used with TWTM, but you will not have the time machine and several other things will be broken.) Destroyed Aperture support will also be added sometime after its release.
-
 #### Why can't I add labels to my issues?
 
 Only [members of the BEEmod organization](https://github.com/orgs/BEEmod/people) are able to add labels. Please don't attempt to put "fake labels" in the issue title, it looks stupid and is just going to be edited out when the actual labels are applied.
-
-#### What's Gitter and why did you stop using it?
-
-[Gitter](https://gitter.im) is a chatting service similar to Discord, the main difference being that Gitter is specifically designed to work with GitHub. This worked great, but we decided to switch to Discord because it allows much more control over permissions and channels, and is also just designed better overall. Since it wasn't possible for us to copy the messages over, we've kept the old Gitter community as well as the chatrooms in it, although they shouldn't be used to chat. The BEEmod community can be found [here](https://gitter.im/BEEmod), and the *really* old BenVlodgi chatroom can be found [here](https://gitter.im/BenVlodgi/BEE2.4).
 
 ## Items
 
@@ -90,3 +82,13 @@ No. Most of the editor is hard-coded into Portal 2, which means the palette size
 #### Can you make item *x* always show a checkbox?
 
 No. The exit door item type is hard-coded to do that, it can't be added to custom items. However, checkboxes appear on any item when it has multiple connections, meaning you can connect the item to a NOT Gate with Connection Visibility set to None to make it appear.
+
+## [Discord](https://discord.me/beemod)
+
+#### What's Gitter and why did you stop using it?
+
+[Gitter](https://gitter.im) is a chatting service similar to Discord, the main difference being that Gitter is specifically designed to work with GitHub. This worked great, but we decided to switch to Discord because it allows much more control over permissions and channels, and is also just designed better overall. Since it wasn't possible for us to copy the messages over, we've kept the old Gitter community as well as the chatrooms in it, although they shouldn't be used to chat. The BEEmod community can be found [here](https://gitter.im/BEEmod), and the *really* old BenVlodgi chatroom can be found [here](https://gitter.im/BenVlodgi/BEE2.4).
+
+#### Why can't I invite people?
+
+To avoid having lots of unnecessary invite codes, we've disabled the ability for normal users to create new Instant Invites. To invite people, use our Discord.me link: https://discord.me/beemod.
