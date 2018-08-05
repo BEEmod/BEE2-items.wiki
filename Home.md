@@ -72,6 +72,8 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 - [[Unstationary Scaffold]]
 - [[Cube Coloriser]]
 - [[Catwalks]]
+- [Portal Gun On-Off Buttons](https://github.com/BEEmod/BEE2-items/wiki/Portal-Gun-On-Off-Buttons)
+- [Bomb Cube](https://github.com/BEEmod/BEE2-items/wiki/Bomb-Cube)
 
 ## [[Styles]]
 
