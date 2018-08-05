@@ -1,4 +1,6 @@
-The **Portal Gun On-Off Buttons** are a set of two special buttons controls the player's Portal Gun created by tuleby (CZ). If none of the buttons are pressed. They will not have a Gun. If any of them are however, The player will be able to shoot Portals. The Blue Variation is a Player-Only Button. This only activates when a Player walks on it. The Orange Variation activates when Players or Cubes/Spheres are ontop of it.  There is a third item for this set however. Known as a Trigger Dissolver and it will fizzle any cubes or balls on the Orange Variation. Taking away the Portal Gun
+The **Portal Gun On-Off Buttons** are a set of two special buttons controls the player's Portal Gun created by tuleby (CZ). If none of the buttons are pressed. They will not have a Gun. If any of them are however, The player will be able to shoot Portals. 
+
+The Blue Variation is a Player-Only Button. This only activates when a Player walks on it. The Orange Variation activates when Players or Cubes/Spheres are ontop of it.  There is a third item for this set however. Known as a Trigger Dissolver and it will fizzle any cubes or balls on the Orange Variation. Taking away the Portal Gun
 
 
 ## Usage
