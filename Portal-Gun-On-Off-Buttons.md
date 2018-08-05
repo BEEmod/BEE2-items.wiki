@@ -13,6 +13,6 @@ The Trigger Dissolver can be used in Multi-Chamber levels where you want them to
 
 Left: Player-Only Button
 
-Middle: Player-Object Button
+Middle: Weighted Button
 
 Right: Trigger Dissolver
