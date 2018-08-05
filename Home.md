@@ -33,6 +33,7 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 - [[Closed Solid Field]]
 - [[Physics Repulsion Field]]
 - [[Radiative Flux Field]]
+- [Absolute Fizzler](https://github.com/BEEmod/BEE2-items/wiki/Absolute-Fizzler)
 
 ### [[High Energy Pellet]]
 
