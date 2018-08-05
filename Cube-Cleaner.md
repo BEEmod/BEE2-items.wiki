@@ -10,5 +10,6 @@ The **Cube Cleaner** is an item in BEE2.4 created by TeamSpen210. It is a small 
 
 ## Gallery 
 ![](https://cdn.discordapp.com/attachments/344658119701561355/475778508929368067/Cube_Cleaner.PNG)
+
 Cube Cleaner pallete icon.
 
