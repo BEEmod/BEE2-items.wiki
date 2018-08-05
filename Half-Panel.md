@@ -1,4 +1,4 @@
-The **Half Panel** (Better known as the Static Half Panel) is an item in BEE2.4 created by TeamSpen210. A half-block long surface sticking out of the wall. It is supported by panel arms. Unlike the normal Angled Panels. This item does not accept connections, and is permanently extended at a 90 degree angle.  It also takes up space in the wall. Using a Rotation Handle. You can make the Half Panel face four different directions. 
+The **Half Panel** (Better known as the Static Half Panel) is an item in BEE2.4 created by TeamSpen210. It is a half-block long surface sticking out of the wall. It is supported by panel arms. Unlike the normal Angled Panels. This item does not accept connections, and is permanently extended at a 90 degree angle.  It also takes up space in the wall. Using a Rotation Handle. You can make the Half Panel face four different directions. 
 
 This object can be placed on any surface (Floor, Roof, Walls)
 
