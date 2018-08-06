@@ -35,6 +35,7 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 - [[Radiative Flux Field]]
 - [Absolute Fizzler](https://github.com/BEEmod/BEE2-items/wiki/Absolute-Fizzler)
 - [Paint Fizzler](https://github.com/BEEmod/BEE2-items/wiki/Paint-Fizzler)
+- [Lifeform Sensor](https://github.com/BEEmod/BEE2-items/wiki/Lifeform-Sensor)
 
 ### [[High Energy Pellet]]
 
