@@ -6,8 +6,8 @@ The **Paint Fizzler** is an item in BEE2.4 made by Carl Kenner and TeamSpen210. 
 • If the Dropper is set to Allow Streaks, some gel may be able to get past the fizzler.
 
 ### Properties
-Fizzler Type - Does nothing (as of now) Please ignore.
-Start Enabled - Determines if the fizzler starts turned on or not.
+* Hazard Type - Does nothing (as of now) Please ignore.
+* Start Enabled - Determines if the fizzler starts turned on or not.
 
 ## Gallery
 
