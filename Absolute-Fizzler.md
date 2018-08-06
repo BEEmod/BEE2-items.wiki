@@ -6,8 +6,8 @@ In Co-op, this will fizzle the other player's portals as well as your own.
 This Fizzler can be used to save space on fizzlers in Co-op, and also be used to erase Portals when you have a Portal On-Off Button map.
 
 ## Properties
-Start Enabled - Determines if it will start on or off. (Thus accepting Inputs!)
-Hazard Type - Only here to prevent crashes. Don't bother changing it
+* Start Enabled - Determines if it will start on or off. (Thus accepting Inputs!)
+* Hazard Type - Only here to prevent crashes. Don't bother changing it
 ## Gallery
 ![](https://cdn.discordapp.com/attachments/344658119701561355/475793522226757642/absolutefizzler.png)
 
