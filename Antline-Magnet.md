@@ -1,4 +1,4 @@
-The **Antline Magnet** is an item in BEE2.4 created by TeamSpen210. It allows you to lead Antlines and their checkboxes to a specific area. Up to four checkmark boxes from inputs will appear on the selected side.
+The **Antline Magnet** is an item in BEE2.4 created by TeamSpen210. It allows you to lead Antlines and their checkboxes to a specific area. Up to four checkmark boxes from inputs will appear on the selected side. It is free of entity cost!
 
 
 ## Tips
