@@ -6,4 +6,4 @@ The entrance is always open. There's no inputs or outputs for this item. Recomme
 ## Gallery
 ![](https://cdn.discordapp.com/attachments/344658119701561355/475823781873713162/coop_checkpoint_sep.png)
 
-Seperated Coop Checkpoint pallete icon
+Separated Coop Checkpoint pallete icon
