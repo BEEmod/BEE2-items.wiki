@@ -13,4 +13,4 @@ High Energy Pellets, Thermal Discouragement Beams and Emancipation Grills will d
 Futbol pallete icon
 
 ## Trivia
-* Very few items in BEE2.4 have Inputs and Outputs 
+* Very few items in BEE2.4 have Inputs and Outputs and this is one of the lucky few!
