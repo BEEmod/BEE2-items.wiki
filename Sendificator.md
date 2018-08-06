@@ -9,3 +9,13 @@ The **Sendificator** is an item in BEE2.4 made by HMW and TeamSpen210. A custom 
 ![](https://cdn.discordapp.com/attachments/344658119701561355/475844098515795975/sendificator.png)
 
 Sendificator pallete icon
+
+
+
+# Sendificator Slim
+The **Sendificator Slim** is an item in BEE2.4 made by HMW and TeamSpen210, and Konclan. This item is a slimmer version of HMW's Sendificator made by Konclan. When activated, teleports cubes to the end of an attached laser beam.
+
+## Gallery
+![](https://cdn.discordapp.com/attachments/344658119701561355/475844990296391681/Slim_sendi.PNG)
+
+Sendificator Slim pallete icon
