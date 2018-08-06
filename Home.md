@@ -75,6 +75,7 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 - [[Catwalks]]
 - [Portal Gun On-Off Buttons](https://github.com/BEEmod/BEE2-items/wiki/Portal-Gun-On-Off-Buttons)
 - [Bomb Cube](https://github.com/BEEmod/BEE2-items/wiki/Bomb-Cube)
+- [Fizzler Output Relay](https://github.com/BEEmod/BEE2-items/wiki/Fizzler-Output-Relay)
 
 ## [[Styles]]
 
