@@ -6,3 +6,5 @@ This item only works in Co-op maps
 
 ## Gallery
 ![](https://cdn.discordapp.com/attachments/344658119701561355/475820777350889483/coop_checkpoint_single_both.png)![](https://cdn.discordapp.com/attachments/344658119701561355/475820775170113536/Atlasdrop.PNG)![](https://cdn.discordapp.com/attachments/344658119701561355/475820772997201922/P-Body_Drop.PNG)
+
+Both, Atlas-Only, and P-Body-Only Dropper pallete icons
