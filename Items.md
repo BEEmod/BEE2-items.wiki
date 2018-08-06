@@ -1,4 +1,4 @@
-**Items** are the primary feature in the BEE2. They allow you to change what can be placed in PeTI chambers. There are 161 items in the BEE2.4 as of Pre-Release 27, with more being added in each update. Items are sorted by the package they are from.
+``**Items** are the primary feature in the BEE2. They allow you to change what can be placed in PeTI chambers. There are 161 items in the BEE2.4 as of Pre-Release 27, with more being added in each update. Items are sorted by the package they are from.
 
 ## List of Items
 
@@ -79,7 +79,7 @@ This is a list of all custom items included in BEE2.4. For default Portal 2 item
 | ![icon](https://raw.githubusercontent.com/BEEmod/BEE2-items/dev/packages/panels/resources/BEE2/items/clean/half_panel_static.png) | [[Half Panel]] | `ITEM_TSPEN_PANEL_HALF_STATIC` | TeamSpen210 | [[Panel Items]] |
 | ![icon](https://raw.githubusercontent.com/BEEmod/BEE2-items/dev/packages/cube_color/resources/BEE2/items/clean/BEE2/cube_coloriser.png) | [[Cube Coloriser]] | `ITEM_BEE2_CUBE_COLORISER` | TeamSpen210 | [[Cube Coloriser (package)]] | 28 colors |
 | ![icon](https://raw.githubusercontent.com/BEEmod/BEE2-items/dev/packages/conveyor/resources/BEE2/items/clean/BEE2/conveyor_belt.png) | [[Conveyor Belt]] | `ITEM_BEE2_CONVEYOR` | *Not specified* | [[Conveyor (package)]] |
-| ![icon](https://raw.githubusercontent.com/BEEmod/BEE2-items/dev/packages/catwalk/resources/BEE2/items/bts/BEE2/catwalk.png) | [[Catwalk]] | `ITEM_BEE2_CATWALK` | TeamSpen210 | [[Catwalk (package)]] |
+| ![icon](https://raw.githubusercontent.com/BEEmod/BEE2-items/dev/packages/catwalk/resources/BEE2/items/bts/BEE2/catwalk.png) | [[Catwalk]] | `ITEM_BEE2_CATWALK` | TeamSpen210 | [[[Catwalks](https://github.com/BEEmod/BEE2-items/wiki/Catwalks) (package)]] |
 | ![icon](https://raw.githubusercontent.com/BEEmod/BEE2-items/dev/packages/valve/test_elements/resources/BEE2/items/clean/edgeless_safety_cube.png) | [[BumbleBall]] | `ITEM_BEE2_BUMBLEBALL` | Skotty, Moth | [[BumbleBalls (package)]] |
 | ![icon](https://raw.githubusercontent.com/BEEmod/BEE2-items/dev/packages/blocks/resources/BEE2/items/logic/blocks/partial_all.png) | [[Partial Blocks]] | `ITEM_128X64X64` | Carl Kenner, TeamSpen210 | [[Block items]] | 4x2x2, 2x2x2, 4x1x1 |
 | ![icon](https://raw.githubusercontent.com/BEEmod/BEE2-items/dev/packages/blocks/resources/BEE2/items/logic/blocks/angled_all.png) | [[Angled Blocks]] | `ITEM_BEE2_ANGLED_BLOCK` | TeamSpen210 | [[Block items]] | 60°, 45°, 30° |
