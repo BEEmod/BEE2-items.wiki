@@ -1,4 +1,4 @@
-The **Antline Router** is an item in BEE2.4 made by TeamSpen210. This item prevents antlines from running on the face it is placed on. The entire space
+The **Antline Router** is an item in BEE2.4 made by TeamSpen210. This item prevents antlines from running on the face it is placed on. The entire boxel
 
 ## Usage
 This item allows you to make your antlines more sensible and possibly less cluttered.
