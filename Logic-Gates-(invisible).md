@@ -12,5 +12,6 @@ A standard NOT gate. Will activate the output when all inputs are off. This logi
 
 ## Gallery
 ![](https://cdn.discordapp.com/attachments/344658119701561355/475859421948542987/logic.png)![](https://cdn.discordapp.com/attachments/344658119701561355/475859419943534602/logic_and.png)![](https://cdn.discordapp.com/attachments/344658119701561355/475859418571866124/logic_or.png)![](https://cdn.discordapp.com/attachments/344658119701561355/475859416961384449/logic_not.png)
+
 All, AND, OR, NOT Gate pallete icons
 
