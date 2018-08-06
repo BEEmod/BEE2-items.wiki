@@ -2,7 +2,6 @@ The **Conductive Plate** is an item in BEE2.4 made by WrathOfMobius, Vordwann, a
 
 Player won't activate it if they stand on it.
 
-This item accepts Inputs AND Outputs. All inputs must be on for the output to be turned on.
 
 
 ## Gallery
@@ -10,3 +9,6 @@ This item accepts Inputs AND Outputs. All inputs must be on for the output to be
 
 
 Conductive Plate pallete icon.
+
+## Trivia
+This item accepts Inputs AND Outputs. All inputs must be on for the output to be turned on.
