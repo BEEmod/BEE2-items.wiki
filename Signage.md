@@ -18,5 +18,6 @@ Allows manually placing the signage used for antline connections.
 • Set Start Reversed to place it on the other side.
 ### Gallery
 ![](https://cdn.discordapp.com/attachments/344658119701561355/475865085235953666/signage_antline.png)
+
 Connection Signage pallete icon
 
