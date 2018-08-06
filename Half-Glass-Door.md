@@ -9,4 +9,5 @@ Start Open - Changes the open/closed state of this item.
 
 ### Gallery
 ![](https://cdn.discordapp.com/attachments/344658119701561355/476006568467628032/Halfglass.PNG)
+
 Half Glass Door pallete icon
