@@ -34,6 +34,7 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 - [[Physics Repulsion Field]]
 - [[Radiative Flux Field]]
 - [Absolute Fizzler](https://github.com/BEEmod/BEE2-items/wiki/Absolute-Fizzler)
+- [Paint Fizzler](https://github.com/BEEmod/BEE2-items/wiki/Paint-Fizzler)
 
 ### [[High Energy Pellet]]
 
