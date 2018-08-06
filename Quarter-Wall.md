@@ -7,4 +7,4 @@ The **Quarter Wall** is an item in BEE2.4 made by TeamSpen210. This item is a th
 ## Gallery
 ![](https://cdn.discordapp.com/attachments/344658119701561355/476017431513399320/Black_Withe_Wall.png)
 
-Quarter Wall
+Quarter Wall pallete icon
