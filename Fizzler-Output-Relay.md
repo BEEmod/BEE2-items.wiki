@@ -1,5 +1,7 @@
 The **Fizzler Output Relay** is an item in BEE2.4 made by TeamSpen210. This item was made because Fizzler items do not work correctly when given an output. Place this over an emitter, and connect to the target.
 
+This item only works for the Radiative Flux Field and Lifeform Sensor
+
 ## Properties
 * Connect To - creates output
 
