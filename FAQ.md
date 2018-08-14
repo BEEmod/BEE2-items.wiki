@@ -83,6 +83,10 @@ No. Most of the editor is hard-coded into Portal 2, which means the palette size
 
 No. The exit door item type is hard-coded to do that, it can't be added to custom items. However, checkboxes appear on any item when it has multiple connections, meaning you can connect the item to a NOT Gate with Connection Visibility set to None to make it appear.
 
+#### Can you add voicelines from Portal Stories: Mel/custom voicelines to Beemod?
+
+No. The developers of Portal Stories: Mel said they don't want people using Virgil or AEGIS voicelines in their own maps. As for custom voicelines, those cannot be added because they lack features that regular voicelines possess, among which are subtitles and waiting for other voicelines so they don't overlap.
+
 ## [Discord](https://discord.me/beemod)
 
 #### What's Gitter and why did you stop using it?
