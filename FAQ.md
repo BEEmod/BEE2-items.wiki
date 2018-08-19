@@ -2,14 +2,13 @@ This is a list of answers to questions that have been frequently asked by users.
 
 If you can't find the answer to your question, ask on [Discord](https://discord.me/beemod). Do not open an issue to ask a question.
 
-If you *do* open an issue, make sure it follows the [Beemod Contributing Guidelines](https://github.com/BEEmod/BEE2-items/blob/master/.github/contributing.md). **Failing to do so may result in your issue getting closed and, in extreme cases, your account getting banned**.
+If you *do* open an issue, make sure it follows the [BEE2.4 Contributing Guidelines](https://github.com/BEEmod/BEE2-items/blob/master/.github/contributing.md). **Failing to do so may result in your issue getting closed and, in extreme cases, your account getting banned**.
 
 ## General
 
-#### How do I update Beemod / I got an error, what should I do?
+#### How do I update BEEmod / I got an error, what should I do?
 
-These general instructions, written by Lautaro, tend to fix most issues related to updating Beemod, as well as issues with errors with the executable, or errors with building puzzles:  
-[[Updating Beemod]]
+These general instructions, written by Lautaro, tend to fix most issues related to updating BEEmod, as well as issues with errors with the executable, or errors with building puzzles: [[Updating BEEmod]]
 
 #### Is BEE2.4 available on Mac?
 
@@ -56,7 +55,7 @@ Breakable Glass hasn't been reimplemented yet, it is planned though which is why
 
 #### Why won't cube droppers drop any cubes/why isn't music working?
 
-These issues are caused by the game using old resources from past releases. To solve them, you have to unmount Portal 2 (or Aperture Tag) from BEE2.4 and then remount it. Further instructions on the [[Updating Beemod]] page.
+These issues are caused by the game using old resources from past releases. To solve them, you have to unmount Portal 2 (or Aperture Tag) from BEE2.4 and then remount it. Further instructions on the [[Updating BEEmod]] page.
 
 ## New Features
 
@@ -88,6 +87,6 @@ No. Most of the editor is hard-coded into Portal 2, which means the palette size
 
 No. The exit door item type is hard-coded to do that, it can't be added to custom items. However, checkboxes appear on any item when it has multiple connections, meaning you can connect the item to a NOT Gate with Connection Visibility set to None to make it appear.
 
-#### Can you add voicelines from Portal Stories: Mel/custom voicelines to Beemod?
+#### Can you add voicelines from Portal Stories: Mel/custom voicelines to BEE2.4?
 
 No. The developers of Portal Stories: Mel said they don't want people using Virgil or AEGIS voicelines in their own maps. As for custom voicelines, those cannot be added because they lack features that regular voicelines possess, among which are subtitles and waiting for other voicelines so they don't overlap.
