@@ -71,21 +71,13 @@ New styles are planned for future versions. See [[Upcoming Features]].
 
 Updates are released every few months. But if you can't wait that long, or you want to test new features before they're released, then you can check the README and install the development version.
 
-#### Can you add Adhesion Gel to BEE2.4?
+#### Can you add Adhesion Gel/<some other custom gel\> to BEE2.4?
 
-No. Adhesion Gel never functioned properly in any released version of Portal 2. It was replaced with Reflection Gel in the Peer Review update, keeping all the implemented Adhesion Gel effects (this is why it is "slightly sticky"). It is possible to re-create Adhesion Gel using various entities and scripts, but it involves tricks with rotating the map and wouldn't work in the Puzzlemaker. See [#426](https://github.com/BEEmod/BEE2-items/issues/426).
+No. Adhesion Gel never functioned properly in any released version of Portal 2. It was replaced with Reflection Gel in the Peer Review update, keeping all the implemented Adhesion Gel effects (this is why it is "slightly sticky"). Gels are hard-coded into the game, so it's not possible to properly implement Adhesion Gel, or any other custom gel type. It is possible to [re-create Adhesion Gel](https://steamcommunity.com/sharedfiles/filedetails/?id=860192232) using various entities and scripts, but it involves tricks with rotating the map and wouldn't work in the Puzzlemaker. See [#426](https://github.com/BEEmod/BEE2-items/issues/426).
 
-#### What about \<some other custom gel\>?
+#### Can you expand the palette/add <feature\> to puzzlemaker?
 
-No, it's not possible to add custom gels.
-
-#### Can you make it so more items can be added to the palette somehow?
-
-No. Most of the editor is hard-coded into Portal 2, which means the palette size is fixed to 4x8 (32 items). We can't make it bigger, or add a scroll-bar, tabs, etc. The game also must be reloaded to change items, meaning we can't use any tricks with swapping out items while the game is running. This is the same reason we can't change property names, or add new movement handles - the existing ones are hard-coded into the game.
-
-#### Can you add \<feature\> to puzzlemaker?
-
-No. Like stated above, the editor is mostly hard-coded and outside our reach. While we can modify the compiler, in-game textures/models/animations, and add new puzzle elements, we cannot change how the editor itself behaves, such as adding custom labels to item settings (hence the "Button Type" option on many items), allowing items to be dragged into the game/palette, create new UIs, or change the behavior of features such as number/type of connections per items, antline routing, or merging non-compatible items.
+No. Most of the Puzzlemaker is hard-coded and outside our reach. While we can modify the compiler, in-game textures/models/animations, and add new puzzle elements, we cannot change how the editor itself behaves, such as adding custom labels to item settings (hence the "Button Type" option on many items), allowing items to be dragged into the game/palette, create new UIs, or change the behavior of features such as number/type of connections per items, antline routing, or merging non-compatible items.
 
 #### Can you make item *x* always show a checkbox?
 
