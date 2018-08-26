@@ -83,6 +83,10 @@ No, it's not possible to add custom gels.
 
 No. Most of the editor is hard-coded into Portal 2, which means the palette size is fixed to 4x8 (32 items). We can't make it bigger, or add a scroll-bar, tabs, etc. The game also must be reloaded to change items, meaning we can't use any tricks with swapping out items while the game is running. This is the same reason we can't change property names, or add new movement handles - the existing ones are hard-coded into the game.
 
+#### Can you add \<feature\> to puzzlemaker?
+
+No. Like stated above, the editor is mostly hard-coded and outside our reach. While we can modify the compiler, in-game textures/models/animations, and add new puzzle elements, we cannot change how the editor itself behaves, such as adding custom labels to item settings (hence the "Button Type" option on many items), allowing items to be dragged into the game/palette, create new UIs, or change the behavior of features such as number/type of connections per items, antline routing, or merging non-compatible items.
+
 #### Can you make item *x* always show a checkbox?
 
 No. The exit door item type is hard-coded to do that, it can't be added to custom items. However, checkboxes appear on any item when it has multiple connections, meaning you can connect the item to a NOT Gate with Connection Visibility set to None to make it appear.
