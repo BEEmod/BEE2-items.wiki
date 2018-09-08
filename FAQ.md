@@ -10,7 +10,7 @@ If you *do* open an issue, make sure it follows the [BEE2.4 Contributing Guideli
 
 These general instructions, written by Lautaro, tend to fix most issues related to updating BEEmod, as well as issues with errors with the executable, or errors with building puzzles: [[Updating BEEmod]]
 
-#### Is BEE2 available on Mac?
+#### Is BEE2.4 available on Mac?
 
 Yes and no. While the app and compilers are fully Mac-compatible, release versions for Mac haven't been available since Pr23 due to some issues with Python. In order to use BEE2.4 on Mac, you would need to build it from source manually. There are [instructions to do that in the BEE2.4 README](https://github.com/BEEmod/BEE2.4#build-from-source-mac).
 
