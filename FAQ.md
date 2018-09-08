@@ -10,7 +10,7 @@ If you *do* open an issue, make sure it follows the [BEE2.4 Contributing Guideli
 
 These general instructions, written by Lautaro, tend to fix most issues related to updating BEEmod, as well as issues with errors with the executable, or errors with building puzzles: [[Updating BEEmod]]
 
-#### Is BEE2.4 available on Mac?
+#### Is BEE2 available on Mac?
 
 Yes and no. While the app and compilers are fully Mac-compatible, release versions for Mac haven't been available since Pr23 due to some issues with Python. In order to use BEE2.4 on Mac, you would need to build it from source manually. There are [instructions to do that in the BEE2.4 README](https://github.com/BEEmod/BEE2.4#build-from-source-mac).
 
@@ -31,7 +31,7 @@ BEE2.4 supports Portal 2 and Aperture Tag. Thinking With Time Machine support is
 Only [members of the BEEmod organization](https://github.com/orgs/BEEmod/people) are able to add labels. Please don't attempt to put "fake labels" in the issue title, it looks stupid and is just going to be edited out when the actual labels are applied.
 
 #### What's Gitter and why did you stop using it?	
-[Gitter](https://gitter.im) is a chatting service similar to Discord, the main difference being that Gitter is specifically designed to work with GitHub. This worked great, but we decided to switch to Discord because it allows much more control over permissions and channels, and is also just designed better overall. Since it wasn't possible for us to copy the messages over, the old Gitter community and the chatrooms in it still exist, although they should not be used to chat. The BEEmod community can be found [here](https://gitter.im/BEEmod), and the *really* old BenVlodgi chatroom can be found [here](https://gitter.im/BenVlodgi/BEE2.4).
+[Gitter](https://gitter.im) is a chat service similar to Discord, the main difference being that Gitter is specifically designed to work with GitHub. This worked great, but we decided to switch to Discord because it allows much more control over permissions and channels, and is also just designed better overall. Since it wasn't possible for us to copy the messages over, the old Gitter community and the chatrooms in it still exist, although they shouldn't be used to chat. The BEEmod community can be found [here](https://gitter.im/BEEmod), and the *really* old BenVlodgi chatroom can be found [here](https://gitter.im/BenVlodgi/BEE2.4).
 
 ## Items
 
@@ -47,7 +47,7 @@ To use these items, you will need to connect them together with antlines. See th
 
 #### If an item like a button is connected to a Trigger Autosave, it'll save the game when that item is activated.
 
-This isn't a question, but since people always seem to think this is the case I put it here anyway. No, the Trigger Autosave has no actual inputs or outputs. Its connections are used only for resizing it. However, [a suggestion has been made to include this functionality](https://github.com/BEEmod/BEE2-items/issues/1077).
+This isn't a question, but since people always seem to think this is the case it's here anyway. No, the Trigger Autosave has no actual inputs or outputs. Its connections are used only for resizing it. However, [a suggestion has been made to include this functionality](https://github.com/BEEmod/BEE2-items/issues/1077).
 
 #### In the Bomb Cube's description it says it can destroy breakable glass, but I don't see the Breakable Glass item anywhere in the BEE2.4. Where is it?
 
