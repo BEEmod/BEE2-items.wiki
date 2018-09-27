@@ -56,15 +56,6 @@ For fizzler borders, set the width of the generated overlays.
 For fizzler borders, the distance before the
 texture will repeat again.
 
-## `fizz_visibility` = `True` (True/False)
-Whether fizzlers should be visible.
-
-When `False`, this disables fizzler sounds and implies
-`fizz_scanline` is also `False`.
-
-## `force_fizz_reflect` = `False` (True/False)
-Force fast reflections on fizzlers.
-
 ## `force_brush_reflect` = `False` (True/False)
 Force fast reflections on func_brushes.
 
@@ -101,6 +92,37 @@ The local name that the panel func_brush should parent to.
 Adding the attachment name to the parent after a comma
 automatically sets the attachment point for the brush.
 
+## `ind_pan_check_switching` = `'custom'` (Text)
+Specify the type of switching behaviour used in the instance.
+
+This can allow optimising control of antlines. The $indicator_name
+fixup value should be used for the names of overlays. If the option is
+set to 'internal', one instance contains the toggle/panel entity. If it 
+is set to 'external', one is generated for the instance(s). If set to 
+'custom' (default), no optimisation is done (other than skipping the
+proxy).
+
+## `ind_pan_timer_switching` = `'custom'` (Text)
+Specify the type of switching behaviour used in the instance.
+
+This can allow optimising control of antlines. The $indicator_name
+fixup value should be used for the names of overlays. If the option is
+set to 'internal', one instance contains the toggle/panel entity. If it 
+is set to 'external', one is generated for the instance(s). If set to 
+'custom' (default), no optimisation is done (other than skipping the
+proxy).
+
+## `timer_sound` = `'Portal.room1_TickTock'` (Text)
+The soundscript used for timer tick-tock sounds. 
+
+Re-played every second, so it should not loop.
+
+## `timer_sound_cc` (Text)
+Closed caption soundscript for tick-tock sounds.
+
+We mimic this soundscript when `timer_sound` is played.
+Set to "" to disable adding additional closed captions.
+
 ## `signInst` (Text)
 Adds this instance on all the signs.
 
@@ -130,15 +152,9 @@ Color of lights in bottomless pits.
 These are added at in the skybox and in the map, to blend together the
 lighting. It should be set to the ambient light color.
 
-## `glass_clip` = `'BEE2/glass_player_clip'` (Text)
-Texture used for glass player clips.
-
-## `grating_clip` = `'BEE2/grate_player_clip'` (Text)
-Texture used for grating player clips.
-
-## `keep_barrier_inst` = `False` (True/False)
-Keep glass/grating brush instances. If glass_clip or grating_clip
-is set, they are removed by default. This disables that behaviour.
+## `glass_hole_temp` (Text)
+Template used to generate glass/grating holes. This should have 
+'large' and 'small' visgroup sections. It should range from x=60-64.
 
 ## `glass_pack` = `'PACK_PLAYER_CLIP_GLASS'` (Text)
 Packlist for glass clips.
@@ -150,33 +166,17 @@ Packlist for grating clips.
 
 This is used for `grating_clip`.
 
-## `glass_template` (Text)
+## `glass_template` = `'BEE2_GLASS_TEMPLATE'` (Text)
 A template for rotation and scaling of glass.
 
-This overrides `glass_scale` if set. It should be a single brush
-cube - the glass is set to the same rotation as the matching side.
-
-## `grating_template` (Text)
+## `grating_template` = `'BEE2_GRATING_TEMPLATE'` (Text)
 A template for rotation and scaling of grates.
-
-This overrides `grating_scale` if set. It should be a single brush
-cube - the grate is set to the same rotation as the matching side.
 
 ## `goo_wall_scale_temp` (Text)
 A template for rotation and scaling for `goo_wall` textures.
 
 It should be a single brush cube - the wall is set to the same
 rotation as the matching side. (The bottom is ignored).
-
-## `glass_scale` = `0.15` (Decimal Number)
-Scale of glass textures.
-
-This is overridden by `glass_template`.
-
-## `grating_scale` = `0.15` (Decimal Number)
-Scale of grating textures.
-
-This is overridden by `grating_template`.
 
 ## `glass_floorbeam_temp` (Text)
 Template for beams in the middle of large glass floors.
@@ -185,6 +185,16 @@ The template should be two brushes for the texture scaling.
 
 ## `glass_floorbeam_sep` = `2` (Whole Number)
 Number of blocks between beams.
+
+## `glass_hole_size_small` = `32.0` (Decimal Number)
+Size of the small glass hole. 
+
+This is used for glass floor beams.
+
+## `glass_hole_size_large` = `160.0` (Decimal Number)
+Size of the large glass hole. 
+
+This is used for glass floor beams.
 
 ## `clump_wall_tex` = `False` (True/False)
 Use the clumping wall algorithm.
@@ -214,16 +224,6 @@ Apply clumping to ceilings as well.
 ## `clump_floor` = `False` (True/False)
 Apply clumping to floors as well.
 
-## `music_location_sp`(`-2000 2000 0`) (Vector)
-The location of music entities in SP.
-
-The default is the location of the entry elevator instance.
-
-## `music_location_coop`(`-2000 -2000 0`) (Vector)
-The location of music entities in Coop.
-
-The default is the location of the disassembly room instance.
-
 ## `global_pti_ents` = `'instances/BEE2/global_pti_ents.vmf'` (Text)
 The instance used for `global_pti_ents`.
 
@@ -250,17 +250,14 @@ A 128x128 room is added there, and logic ents are added inside.
 ## `game_id` = `'620'` (Text)
 (Automatic) The game's steam ID.
 
-## `music_id` = `'<NONE>'` (Text)
-The ID of the selected music.
-
 ## `music_instance` (Text)
 The instance for the chosen music.
 
-## `music_soundscript` (Text)
-The soundscript for the chosen music.
-
 ## `music_looplen` = `0` (Whole Number)
 If set, re-trigger music after this number of seconds.
+
+## `music_sync_tbeam` = `False` (True/False)
+If set, funnel music syncs with the main track.
 
 ## `skybox` = `'sky_black'` (Text)
 The skybox name to use for the map.
