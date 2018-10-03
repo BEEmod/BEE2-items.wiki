@@ -8,7 +8,7 @@ If you *do* open an issue, make sure it follows the [BEE2.4 Contributing Guideli
 
 #### How do I update BEEmod / I got an error, what should I do?
 
-These general instructions, written by Lautaro, tend to fix most issues related to updating BEEmod, as well as issues with errors with the executable, or errors with building puzzles: [[Updating BEEmod]]
+These general instructions, written by Lautaro, tend to fix most issues related to updating BEEmod, as well as issues with errors with the executable, or errors with building puzzles: [[Updating BEEmod]]. If you get an error while trying to compile a map, read up on [[How to report compiler errors]].
 
 #### Is BEE2.4 available on Mac?
 
