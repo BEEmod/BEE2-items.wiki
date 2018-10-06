@@ -1,11 +1,9 @@
 This is a list of features which have been confirmed to be added, but are not yet in BEE2.4.
 
+<!--
 ## Implemented for next release
 These features are fully implemented, and will be included in the next pre-release.
-
-- The ability to configure funnel, bounce gel and speed gel music independently from the main track.
-- Icons for entry/exit corridors.
-- New grating-like texture for fizzlers which do not block portals (Physics Repulsion Field and Force Deflection Field).
+-->
 
 ## Planned
 These features have been confirmed or are in development, but have no planned version.
@@ -16,7 +14,6 @@ These features have been confirmed or are in development, but have no planned ve
   - A version of the standard Glass Panel with one large tile instead of four smaller ones.
   - Comes in 1x1 and 1x2 variants.
 - Auto-generated Decorations ([BEE2.4#414](https://github.com/BEEmod/BEE2.4/issues/414))
-- Connections generated entirely by the compiler ([#825](https://github.com/BEEmod/BEE2.4/issues/825))
 - Breakable Glass ([#898](https://github.com/BEEmod/BEE2-items/issues/898), [`breakable_glass`](https://github.com/BEEmod/BEE2-items/tree/breakable_glass))
 - Slow Crusher ([#95](https://github.com/BEEmod/BEE2-items/issues/95), [`slow_crusher`](https://github.com/BEEmod/BEE2-items/tree/slow_crusher))
 
