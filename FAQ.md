@@ -25,12 +25,23 @@ To uninstall BEE2.4 itself, simply delete the application folder.
 No. This was the case with the original BEEmod, but the BEE2 packs all custom content into the map automatically. (Or at least, it should. If something doesn't get packed, it's a bug; report it in the Issues section if it hasn't already been.)
 
 #### What games does BEE2.4 support?	
+
 BEE2.4 supports Portal 2 and Aperture Tag. Thinking With Time Machine support is planned, but not yet implemented. (BEE2.4 can be used with TWTM, but you will not have the time machine and several other things will be broken.) Destroyed Aperture support will also be added sometime after its release.
+
+#### I exported my BEE2.4 map to Hammer and it won't compile/music won't play/<some other issue\>.
+
+`puzzlemaker_export` does not work with BEE2.4, as the custom compiler is not able to modify the map and make it actually able to compile. To use BEE2 maps in Hammer, set Spawn Point to Elevator and disable Restart When Reaching Exit. Compile your map in Puzzlemaker, then open `maps/styled/preview.vmf` in Hammer and resave it under a different filename so it doesn't get overwritten. This method still has issues, however, and it's generally not a good idea to export Puzzlemaker maps to Hammer even without BEE2.
+
+#### I'm using a pirated/cracked version of Portal 2, why won't BEE2.4 work?
+
+We do not support cracked versions of Portal 2. If you want to use the BEE2, buy the game.
 	
 #### Why can't I add labels to my issues?
+
 Only [members of the BEEmod organization](https://github.com/orgs/BEEmod/people) are able to add labels. Please don't attempt to put "fake labels" in the issue title, it looks stupid and is just going to be edited out when the actual labels are applied.
 
-#### What's Gitter and why did you stop using it?	
+#### What's Gitter and why did you stop using it?
+	
 [Gitter](https://gitter.im) is a chat service similar to Discord, the main difference being that Gitter is specifically designed to work with GitHub. This worked great, but we decided to switch to Discord because it allows much more control over permissions and channels, and is also just designed better overall. Since it wasn't possible for us to copy the messages over, the old Gitter community and the chatrooms in it still exist, although they shouldn't be used to chat. The BEEmod community can be found [here](https://gitter.im/BEEmod), and the *really* old BenVlodgi chatroom can be found [here](https://gitter.im/BenVlodgi/BEE2.4).
 
 ## Items
