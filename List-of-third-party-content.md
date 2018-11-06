@@ -13,4 +13,4 @@ This is a list of third-party Packs and Tools for BEE2.4.
     * Currently in early alpha, appears to be dead at the moment.
 * [[BEEmod Music Changer]]
     * A tool which allows easily adding custom music to BEE2.4.
-    * Currently in version 1.7 (BEEMod 2.4.0pr28), with occasional updates being released to fix bugs and add new features.
+    * Currently in version 1.8 (BEEMod 2.4.0pr28), with occasional updates being released to fix bugs and add new features.
