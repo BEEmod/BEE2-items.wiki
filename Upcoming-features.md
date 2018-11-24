@@ -1,9 +1,13 @@
 This is a list of features which have been confirmed to be added, but are not yet in BEE2.4.
 
-<!--
 ## Implemented for next release
 These features are fully implemented, and will be included in the next pre-release.
--->
+
+- Improved Half Panel
+  - Accepts inputs to extend and retract the panel. ([#1456](https://github.com/BEEmod/BEE2-items/issues/1456))
+  - Can be reversed. ([#1916](https://github.com/BEEmod/BEE2-items/issues/1916))
+- Colorisable Bomb Cubes
+- New custom model for 70's Funnel
 
 ## Planned
 These features have been confirmed or are in development, but have no planned version.
