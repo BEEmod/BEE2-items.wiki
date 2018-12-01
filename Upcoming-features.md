@@ -6,8 +6,10 @@ These features are fully implemented, and will be included in the next pre-relea
 - Improved Half Panel
   - Accepts inputs to extend and retract the panel. ([#1456](https://github.com/BEEmod/BEE2-items/issues/1456))
   - Can be reversed. ([#1916](https://github.com/BEEmod/BEE2-items/issues/1916))
-- Colorisable Bomb Cubes
+- Colorisable [[Bomb Cubes|Bomb Cube]]
 - New custom model for 70's Funnel
+- [[Retractable Floor Button]]
+- Light Strip-sized logic gates created by [Konclan](https://github.com/Konclan)
 
 ## Planned
 These features have been confirmed or are in development, but have no planned version.
