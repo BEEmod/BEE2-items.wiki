@@ -1,4 +1,4 @@
-This is a list of features which have been confirmed to be added, but are not yet in BEE2.4.
+This is a list of features which have been confirmed to be added to the BEE2.4, but have not yet been released.
 
 <!--
 ## Implemented for next release
@@ -17,13 +17,17 @@ These features have been confirmed or are in development, but have no planned ve
 - Breakable Glass ([#898](https://github.com/BEEmod/BEE2-items/issues/898), [`breakable_glass`](https://github.com/BEEmod/BEE2-items/tree/breakable_glass))
 - Slow Crusher ([#95](https://github.com/BEEmod/BEE2-items/issues/95), [`slow_crusher`](https://github.com/BEEmod/BEE2-items/tree/slow_crusher))
 
+<!-- These aren't really being worked on right now.
 ### Styles
 - [[Refurbished]] (in development)
 - [[Art Therapy]] (in development)
 - [[Wheatley (style)]]
+-->
 
 ## Long-term
 These larger features will be slowly implemented across several versions.
 
 - Reimplement all BEE2.2.5 and tspenAddons items. ([#95](https://github.com/TeamSpen210/BEE2-items/issues/95))
+<!-- Not being worked on at the moment
 - Most items and the style from Blue Portals will be implemented into BEE2.4, but will need to use the Anniversary Edition assets when they are released. ([#2139](https://github.com/BEEmod/BEE2-items/issues/2139))
+-->
