@@ -1,0 +1,9 @@
+This is a list of known bugs in the current release of the BEE2 (version 4.32.2). Because the developers of the mod already know about these issues, they do not need to be reported on GitHub, and have most likely been fixed for the next release. If an issue was originally reported on GitHub, the page will be linked here.
+
+## Known Issues
+
+#### Music Preview Crash
+
+**Bug:** Attempting to preview music crashes the BEE2. ([BEE2.4#1035](https://github.com/BEEmod/BEE2.4/issues/1035))
+
+**Workaround:** Just don't use the in-app music preview. Alternatively, you can open music files yourself in an external program, or use PR31.

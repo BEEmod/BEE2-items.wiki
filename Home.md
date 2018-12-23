@@ -6,7 +6,7 @@ Most of the BEE2.4 Default Pack items were created by TeamSpen210. See [[Develop
 
 Have a question about BEE2.4? Check the [[FAQ]], or ask on [Discord](https://discord.me/beemod).
 
-Want to suggest an item or style, or report a bug? Please check the [Beemod Contributing Guidelines](https://github.com/BEEmod/BEE2-items/blob/master/.github/contributing.md) before posting. **Not following these guidelines might result in your issue getting closed and, in extreme cases, your account getting banned.**
+Want to suggest an item or style, or report a bug? Please check the [BEEmod Contributing Guidelines](https://github.com/BEEmod/BEE2-items/blob/master/.github/contributing.md) and the [[list of known issues|Known Issues]] before posting. **Not following these guidelines might result in your issue getting closed and, in extreme cases, your account getting banned.**
 
 This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/Home#to-do) at the bottom of the page for what still needs to be done.
 
@@ -33,9 +33,9 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 - [[Closed Solid Field]]
 - [[Physics Repulsion Field]]
 - [[Radiative Flux Field]]
-- [Absolute Fizzler](https://github.com/BEEmod/BEE2-items/wiki/Absolute-Fizzler)
-- [Paint Fizzler](https://github.com/BEEmod/BEE2-items/wiki/Paint-Fizzler)
-- [Lifeform Sensor](https://github.com/BEEmod/BEE2-items/wiki/Lifeform-Sensor)
+- [[Absolute Fizzler]]
+- [[Paint Fizzler]]
+- [[Lifeform Sensor]]
 
 ### [[High Energy Pellet]]
 
@@ -74,9 +74,9 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 - [[Unstationary Scaffold]]
 - [[Cube Coloriser]]
 - [[Catwalks]]
-- [Portal Gun On-Off Buttons](https://github.com/BEEmod/BEE2-items/wiki/Portal-Gun-On-Off-Buttons)
-- [Bomb Cube](https://github.com/BEEmod/BEE2-items/wiki/Bomb-Cube)
-- [Fizzler Output Relay](https://github.com/BEEmod/BEE2-items/wiki/Fizzler-Output-Relay)
+- [[Portal Gun On-Off Buttons]]
+- [[Bomb Cube]]
+- [[Fizzler Output Relay]]
 
 ## [[Styles]]
 
