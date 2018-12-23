@@ -40,6 +40,6 @@ Information regarding an itemvar can be found on the page of the [[item|Items]] 
 
 | Stylevars | Itemvars |
 | - | - |
-| ![style](https://lh3.googleusercontent.com/u0pgJfBQ93wzpR8IZiwq0RiZMIgHX-PPsV2Jo_RJbJR14-IwVmEyofCNTPxtKB2kEdqhtVErUKiQjDUY-Hcy=w1920-h949) | ![item](https://lh6.googleusercontent.com/S5EB1z5o9OAJP630nzgBB4M3jA0nVljafkmahenkeIx7jNbpseUqvKGbS7IDzcoigXTAsiutR4RSxXt6DTZd=w1920-h949) |
+| [[img/style_properties.png]] | [[img/item_properties.png]] |
 
-The Style/Item Properties window in Pre-Release 27.
+The Style/Item Properties window in version 4.32.x.
