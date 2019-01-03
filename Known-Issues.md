@@ -7,3 +7,9 @@ This is a list of known bugs in the current release of the BEE2 (version 4.32.2)
 **Bug:** Attempting to preview music crashes the BEE2. ([BEE2.4#1035](https://github.com/BEEmod/BEE2.4/issues/1035))
 
 **Workaround:** Just don't use the in-app music preview. Alternatively, you can open music files yourself in an external program, or use PR31.
+
+#### Custom Thumbnail Crash
+
+**Bug:** Attempting to set a custom thumbnail crashes the BEE2.
+
+**Workaround:** Create a `config` folder in the BEE2 directory.
