@@ -1,10 +1,30 @@
-**Work In Progress** *This page is a work in progress. As such, it is incomplete. You can contribute using the "Edit" button at the top of the page.*
+# info.txt
+All packages must contain an `info.txt` file located in the zip root. This defines what objects are present inside the package. 
 
-**To do:** Describe the definitions/conditions/blocks inside this text file. This greatly helps to the community to understand how to perform the self-creation of an addon´s package.
+	"ID" "BEE2_PACK_EXAMPLE"
+	"Name" "Example Package"
+	"Prerequisites"
+		{
+		"Package" "OTHER_PACKAGE_1"
+		"Package" "OTHER_PACKAGE_2"
+		}
+	
+	"Item"
+		{ ... }
+	"Override"
+		{
+		"Item"
+			{ ... }
+		}
+All packages must have a unique `ID` to identify themseleves. The `Name` should be a short human-readable string describing the package. This will be displayed in the _Manage Packages_ window in the BEE2. If a package contains a `Prerequisites` section, all the listed package IDs must be installed. If any are missing, the package will be ignored entirely. This makes it possible to refer to objects or resources in another package, without errors or missing content.  As a special case, `<MEL_MUSIC>` and `<TAG_MUSIC>` cause a package to only be active if the music for the given game is found.
 
-________________________________________________________________________________________
+All other blocks define object types. These must also have an `ID` to uniquely identify them, but vary in their other contents. If object definitions are placed in an `"Overrides"` block, they are instead used to 'override' an existing item from another package. The ID should match another item (if no match is found, the definition is ignored). The configuration is merged with the original item config. This can be used to add additional styles to items for example, or otherwise extend objects. 
 
-The concept below is taken from the Half Grate item as an easy way to describe how info.txt files work.
+_____________________________________________________________________________________________________________________
+
+# Example:
+
+The concept below is taken from the Half Grate item as an easy way to describe how info.txt files work:
 
 `"ID" "LAUTARO_HALF_GRATE"` // **This ID can be anything, since it doesn´t affect the package´s function at all.**      
 
