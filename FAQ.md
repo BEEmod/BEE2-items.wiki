@@ -86,6 +86,12 @@ Updates are released every few months. But if you can't wait that long, or you w
 
 No. Adhesion Gel never functioned properly in any released version of Portal 2. It was replaced with Reflection Gel in the Peer Review update, keeping all the implemented Adhesion Gel effects (this is why it is "slightly sticky"). Gels are hard-coded into the game, so it's not possible to properly implement Adhesion Gel, or any other custom gel type. It is possible to [re-create Adhesion Gel](https://steamcommunity.com/sharedfiles/filedetails/?id=860192232) using various entities and scripts, but it involves tricks with rotating the map and wouldn't work in the Puzzlemaker. See [#426](https://github.com/BEEmod/BEE2-items/issues/426).
 
+<!-- ADHESION GEL IS GREEN -->
+
+#### Can you change the color of Reflection Gel to be different than Conversion Gel?
+
+Once again, no. Reflection Gel is hardcoded to use the color of Conversion Gel (`portal_paint_color`) when on a surface, and the color of Propulsion Gel (`speed_paint_color`) on light bridges and when splashed on the screen. We can separately change the color of the blobs though, which has been done, making them a dark gray.
+
 #### Can you expand the palette/add <feature\> to puzzlemaker?
 
 No. Most of the Puzzlemaker is hard-coded and outside our reach. While we can modify the compiler, in-game textures/models/animations, and add new puzzle elements, we cannot change how the editor itself behaves, such as adding custom labels to item settings (hence the "Button Type" option on many items), allowing items to be dragged into the game/palette, create new UIs, or change the behavior of features such as number/type of connections per items, antline routing, or merging non-compatible items.
