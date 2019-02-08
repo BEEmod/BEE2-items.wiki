@@ -13,3 +13,9 @@ This is a list of known bugs in the current release of the BEE2 (version 4.32.2)
 **Bug:** Attempting to set a custom thumbnail crashes the BEE2.
 
 **Workaround:** Create a `config` folder in the BEE2 directory.
+
+#### 1960's Compile Error
+
+**Bug:** 1960's maps will not compile.
+
+**Workaround:** Switch the observation grate to the room variant. The issue is caused by a missing instance for the grate.
