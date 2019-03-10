@@ -103,3 +103,7 @@ No. The exit door item type is hard-coded to do that, it can't be added to custo
 #### Can you add voicelines from Portal Stories: Mel/custom voicelines to BEE2.4?
 
 No. The developers of Portal Stories: Mel said they don't want people using Virgil or AEGIS voicelines in their own maps. As for custom voicelines, those cannot be added because they lack features that regular voicelines possess, among which are subtitles and waiting for other voicelines so they don't overlap.
+
+#### Can you add the ability to colorize buttons, so that they can only be activated by a matching cube?
+
+This is possible, but it's not going to be done. It would be somewhat complicated to get working properly and doesn't really have much use. Additionally, the cube colors can be customized, so two colors could be made so close together that they were indistinguishable but didn't work together.
