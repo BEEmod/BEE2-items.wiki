@@ -1,11 +1,8 @@
 This is a list of features which have been confirmed to be added to the BEE2.4, but have not yet been released.
-
+<!--
 ## Implemented for next release
 These features are fully implemented, and will be included in the next pre-release.
-
-- An itemvar to disable block-based static stairs on Clean style
-- Larger trigger for the entrance elevator, to open the door even if the player noclips underneath.
-- An itemvar to control the minimum High Energy Pellet lifetime after passing through a portal.
+-->
 
 ## Planned
 These features have been confirmed or are in development, but have no planned version.
