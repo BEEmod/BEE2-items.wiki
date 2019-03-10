@@ -10,10 +10,6 @@ If you *do* open an issue, make sure it follows the [BEE2.4 Contributing Guideli
 
 These general instructions, written by Lautaro, tend to fix most issues related to updating BEEmod, as well as issues with errors with the executable, or errors with building puzzles: [[Updating BEEmod]]. If you get an error while trying to compile a map, read up on [[How to report compiler errors]].
 
-#### Is BEE2.4 available on Mac?
-
-Yes and no. While the app and compilers are fully Mac-compatible, release versions for Mac haven't been available since Pr23 due to some issues with Python. In order to use BEE2.4 on Mac, you would need to build it from source manually. There are [instructions to do that in the BEE2.4 README](https://github.com/BEEmod/BEE2.4#build-from-source-mac).
-
 #### How do I uninstall BEE2.4?
 
 The most common answer to this question would be "verify the game files". However, this is **not** the correct way of uninstalling - although the editor items and style will be restored to default, editor textures will not be reverted and many custom assets added by BEE2.4 will be left in the game files. To fully uninstall BEE2.4, select the game you want to uninstall it from and choose `File > Uninstall from Selected Game`. This will completely remove BEE2.4 from the game, including editor textures and custom assets.
