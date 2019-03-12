@@ -12,9 +12,9 @@ These general instructions, written by Lautaro, tend to fix most issues related 
 
 #### My anti-virus program flagged BEE2.4 as malware?
 
-This is a known issue. BEE2.4 does a lot of things that a virus might - copying a bunch of files into the folder for another program (Portal 2), and replacing executables with its own versions (the compilers). However, we can assure you that BEE2.4 does not contain any malicious code. If you don't believe us, [check for yourself](https://github.com/BEEmod/BEE2.4/tree/master/src); the entire project is open-source.
+This is a known issue. Often, these programs will assume that if a file isn't commonly downloaded, it must be malware. Additionally, BEE2.4 does a lot of things that a virus might - copying a bunch of files into the folder for another program (Portal 2), and replacing executables with its own versions (the compilers). However, we can assure you that BEE2.4 does not contain any malicious code. If you don't believe us, [check for yourself](https://github.com/BEEmod/BEE2.4/tree/master/src); the entire project is open-source.
 
-To solve this issue, simply add the folder where BEE2.4 is located and Portal 2's `bin/` folder to the antivirus exception list.
+To solve this issue, simply add the folder where BEE2.4 is located and Portal 2's `bin/` folder to the antivirus exception/exclusion list.
 
 #### How do I uninstall BEE2.4?
 
