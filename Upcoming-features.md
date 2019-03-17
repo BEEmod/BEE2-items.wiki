@@ -1,8 +1,9 @@
 This is a list of features which have been confirmed to be added to the BEE2.4, but have not yet been released.
-<!--
+
 ## Implemented for next release
 These features are fully implemented, and will be included in the next pre-release.
--->
+
+- New icons for covered panels and retractable floor buttons, created by HugoBDesigner
 
 ## Planned
 These features have been confirmed or are in development, but have no planned version.
