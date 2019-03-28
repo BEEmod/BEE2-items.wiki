@@ -1,6 +1,6 @@
 This is a list of answers to questions that have been frequently asked by users. If you are having problems with BEE2.4, check here.
 
-If you can't find the answer to your question, ask on [Discord](https://discord.me/beemod). Do not open an issue to ask a question.
+If you can't find the answer to your question, ask on [Discord](https://discord.gg/hnGFJrz). Do not open an issue to ask a question.
 
 If you *do* open an issue, make sure it follows the [BEE2.4 Contributing Guidelines](https://github.com/BEEmod/BEE2-items/blob/master/.github/contributing.md). **Failing to do so may result in your issue getting closed and, in extreme cases, your account getting banned**.
 
