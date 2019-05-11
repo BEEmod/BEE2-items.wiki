@@ -44,7 +44,7 @@ Only [members of the BEEmod organization](https://github.com/orgs/BEEmod/people)
 
 #### What's Gitter and why did you stop using it?
 	
-[Gitter](https://gitter.im) is a chat service similar to Discord, the main difference being that Gitter is specifically designed to work with GitHub. Initially, Gitter was used to chat about BEEmod. In early 2017, the Discord server was created. While it was originally intended to exist alongside the Gitter chatrooms, everyone quickly moved permanently to Discord and it became the main place to discuss BEEmod. Additionally, Discord allows much more control over permissions and channels, and is also just designed better overall. The original Gitter chatrooms still exist for archiving purposes, but they should not be used to chat for the reasons explained above. The BEEmod community can be found [here](https://gitter.im/BEEmod), and the *really* old BenVlodgi chatroom can be found [here](https://gitter.im/BenVlodgi/BEE2.4).
+[Gitter](https://gitter.im) is a chat service similar to Discord, the main difference being that Gitter is specifically designed to work with GitHub. Initially, Gitter was used for BEEmod chat. The Discord server was created in early 2017. While it was originally intended to exist alongside the Gitter chatrooms, everyone quickly moved to Discord and it became the main place to discuss BEEmod. Additionally, Discord allows much more control over permissions and channels, and is also just designed better overall. The original Gitter chatrooms still exist for archiving purposes, but they should not be used to chat for the reasons explained above. The BEEmod community can be found [here](https://gitter.im/BEEmod), and BenVlodgi's *really* old chatroom can be found [here](https://gitter.im/BenVlodgi/BEE2.4).
 
 ## Items
 
@@ -66,10 +66,6 @@ This isn't a question, but since people always seem to think this is the case it
 
 Breakable Glass hasn't been reimplemented yet, it is planned though which is why it's mentioned in the Bomb Cube description.
 
-#### Why won't cube droppers drop any cubes/why isn't music working?
-
-These issues are caused by the game using old resources from past releases. To solve them, you have to unmount Portal 2 (or Aperture Tag) from BEE2.4 and then remount it. Further instructions on the [[Updating BEEmod]] page.
-
 ## New Features
 
 #### Can you add BEE2.2/tspenAddons items to BEE2.4?
@@ -82,7 +78,7 @@ New styles are planned for future versions. See [[Upcoming Features]].
 
 #### When is the next update for BEE2.4?
 
-Updates are released every few months. But if you can't wait that long, or you want to test new features before they're released, then you can check the README and install the development version.
+There are no set release dates for BEE2 updates. Sometimes they will be released every few weeks, and sometimes there will be months between updates. Instructions to run development versions of BEE2.4 can be found in the readme, if you want to test new features before they have been released.
 
 #### Can you add Adhesion Gel/<some other custom gel\> to BEE2.4?
 
