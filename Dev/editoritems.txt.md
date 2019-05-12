@@ -1,4 +1,4 @@
-**editoritems.txt** is the config file defining items for the editor. The BEE2 splits this up into seperate files for each item, and style. It is located at `Portal 2/portal2_dlc2/scripts/editoritems.txt`.
+**editoritems.txt** is the config file defining items for the editor. The BEE2 splits this up into separate files for each item, and style. It is located at `Portal 2/portal2_dlc2/scripts/editoritems.txt`.
 
 # Basic Layout
 
@@ -91,24 +91,24 @@ editoritems.txt is mainly composed of a large number of `Items` blocks. These ar
 	}
 				
 * `Type`: The ID for this item, which must be unique. Must be present.
-* `ItemClass`: Set to predefined values. This provides the special behaviours specific to items. The default class is `ItemBase`, since the parameter is optional.
+* `ItemClass`: Set to predefined values. This provides the special behaviors specific to items. The default class is `ItemBase`, since the parameter is optional.
 * `MovementHandle`: Sets the type of rotation the item will have. The default is `HANDLE_NONE`. The `-x` side of the instance is generally the 'front' of the item.
 	* `HANDLE_NONE`: Does not give a handle. The item can still be rotated in 4 directions by `DesiredFacing`.
 	* `HANDLE_4_DIRECTIONS`: Gives a quarter-circle handle to allow pointing in 4 directions.
 	* `HANDLE_5_POSITIONS`: Allows center-positioning, and 4 side positions. This is done by rotating the centered    item, and switching to a different item when centered/offset. For this reason this type only works with `ITEM_LASER_CATCHER`, `ITEM_LASER_RELAY` and `ITEM_LASER_EMITTER` (`_CENTER` / `_OFFSET`). 
 	* `HANDLE_6_POSITIONS`: Allows centering in two orientations, and offset on the 4 sides. The instance should be centered, with the sides in the `y` axis. When offset, the `+x` side faces toward the center (and won't extend into other voxels).
-	* `HANDLE_8_POSITIONS`: Allows placement on the inner and outer quarter tiles in each direction. Instances should be centered 32 units wide. The `-x` side is placed flush with the voxel border. 
+	* `HANDLE_8_POSITIONS`: Allows placement on the inner and outer quarter tiles in each direction. Instances should be centered 32 units wide. The `-x` side is placed flush with the voxel border. Should not be combined with `CanAnchorOnBarriers`, as this will cause the item to reset to the center of the voxel whenever the chamber geometry is changed.
 	* `HANDLE_36_DIRECTIONS`: Allows rotation on the floor in increments of 10°. This does not function properly on wall- or ceiling-placed items. `InvalidSurface` should be used. 
 	* `HANDLE_CATAPULT`: Special rotation handle used for Faith Plate items and their targets. Likely produces the trajectory and item links.
 * `CanAnchorOnGoo`: If enabled, the top surface of goo pits will be treated as a surface to attach to. 
-* `CanAnchorOnBarriers`: If enabled, several surfaces will be treated as attchment points: the side of Glass/Grating, tops of 90° Angled/Glass Panels, the top of Track Platforms, and the surface of Piston Platforms. Eligability for placement is defined by the relavant item classes (`ItemBarrier`, `ItemAngledPanel`, `ItemRailLift` and `ItemPistonPlatform`).
+* `CanAnchorOnBarriers`: If enabled, several surfaces will be treated as attachment points: the side of Glass/Grating, tops of 90° Angled/Glass Panels, the top of Track Platforms, and the surface of Piston Platforms. Eligibility for placement is defined by the relevant item classes (`ItemBarrier`, `ItemAngledPanel`, `ItemRailLift` and `ItemPistonPlatform`). Should not be combined with `HANDLE_8_POSITIONS`, as this will cause the item to reset to the center of the voxel whenever the chamber geometry is changed.
 * `InvalidSurface`: Allows prohibiting placement of the item on a surface. Defaults to "", but can be set to any combination of `WALLS`, `FLOOR` and `CEILING` to disallow placement on that surface.
 * `DesiredFacing`: Allows defaulting to a specific orientation on walls:
 	* `DESIRES_ANYTHING`: default, performing no rotation.
 	* `DESIRES_UP`: Rotate so `+x` is facing upright, and the rotation handle points down.
 	* `DESIRES_DOWN`: Rotate so `-x` is facing upright, and the rotation handle points up.
 	* `DESIRES_HORIZONTAL`: Rotate so the `y` axis is vertical. Which side is upright varies depending on which wall it is placed on.
-* `Offset`: The offset applied to instances. This should always be set to `64 64 64`, since all items need to rotate around the centre of the cube. 
+* `Offset`: The offset applied to instances. This should always be set to `64 64 64`, since all items need to rotate around the center of the cube. 
 
 EmbedFace types: `4x4_checkered`, `4x4`, `2x2`, `2x1`, `1x1`, `Grid_Default`	
 Collision: `COLLIDE_GRATING`, `COLLIDE_GLASS`, `COLLIDE_BRIDGE`, `COLLIDE_FIZZLER`, `COLLIDE_PHYSICS`, `COLLIDE_SOLID`, `COLLIDE_NOTHING`, `COLLIDE_EVERYTHING`.
@@ -119,7 +119,7 @@ Animation types:
 * `ANIM_REAPPEAR` [Cube Dropper]: Played when the dropper is re-enabled. The first frame should start the dropper far above the origin.
 * `ANIM_DISAPPEAR` [Cube Dropper]: Played when the dropper is disabled or deleted. The last frame should end with the dropper far above the origin.
 * `ANIM_GROUND_TO_FALLING_EDITING`: Played when the dropper is re-enabled, and the properties menu is open.
-* `ANIM_FALLING_TO_GROUND_EDITING`: Played when the dropper is disablex, and the properties menu is open.
+* `ANIM_FALLING_TO_GROUND_EDITING`: Played when the dropper is disabled, and the properties menu is open.
 * `ANIM_GROUND_TO_FALLING`: Played when the dropper is enabled, and the properties menu is closed. This only occurs when the item is first placed.
 * `ANIM_FALLING_TO_GROUND`: Played when the dropper is deleted while the properties menu is closed.
 * `ANIM_FALLING_EDITING_DEACTIVATE`: Played when the properties menu is closed, and the dropper is enabled.
@@ -132,7 +132,7 @@ Animation types:
 The following are only used on the placement-error icon, and connection heart icon:
 * `ANIM_ICON_HEART_HAPPY_IDLE`: Animation played when hovering over a choice in the 'remove connection' view.
 * `ANIM_ICON_HEART_SUCCESS`: Played by itself when a connection is created.
-* `ANIM_ICON_HEART_BREAK`: Played as the hiding animtion when the antline connection is broken.
+* `ANIM_ICON_HEART_BREAK`: Played as the hiding animation when the antline connection is broken.
 * `ANIM_ICON_HIDE`: Played to make the icon disappear.
 * `ANIM_ICON_IDLE`: Played when the icon is visible.
 * `ANIM_ICON_SHOW`: Played to bring in the icon.
@@ -189,7 +189,7 @@ If the input `BEE2` block is present instead of the normal `CONNECTION_STANDARD`
 	* Not set: Target either, as set by the item defaults.
 * `Out_Activate`, `Out_Deactivate`: `instance:` command for output (instead of `CONNECTION_STANDARD`).
 * `Timer_Sound_Pos`: If set, this is an offset from the instance. The item should have a `TimerDelay` property. From this location, tick-tock sounds will be played for the period while it is active (the sound is set in the style). 
-* `Timer_Done_Cmd`: VMF-style outputs to fire once the timer delay has elapsed. This allows resetting the item or similar behaviours. 
+* `Timer_Done_Cmd`: VMF-style outputs to fire once the timer delay has elapsed. This allows resetting the item or similar behaviors. 
 
 `_LOGIC` types are special - the instance is converted to a `math_counter`. If redundant (no inputs, outputs) the item is removed. If possible, outputs are redirected to the target (if it would cause the same effect). This is done repeatedly if needed.
 
@@ -202,7 +202,7 @@ This feature allows a 'reverse' IO pair fired from the target to the button. It 
 
 
 ## Unclassed Properties
-These properties are useable in any item class. They generally only have an effect on the $fixup variables passed to an instance.
+These properties are usable in any item class. They generally only have an effect on the $fixup variables passed to an instance.
 
 * `ConnectionCount` (`$connectioncount`): Required for all items accepting an input. The fixup will be set to the number of items connected to the input. This is usually passed to the "Max Value" option in a `math_counter`.
 * `Start...`:  These properties add a checkbox with the given name. The associated fixup variable will be set to `0` or `1` as appropriate.
@@ -291,7 +291,7 @@ Used for Glass/Grating items. Custom items will not be generated with any frame 
 ------
 
 ## `ItemButtonFloor`
-Used for Floor Buttons. Note that the `ButtonType` property is optional - if not added, instances `0` and `1` will only be used. This is useful for detecting the colour of the attached surface. 
+Used for Floor Buttons. Note that the `ButtonType` property is optional - if not added, instances `0` and `1` will only be used. This is useful for detecting the color of the attached surface. 
 
 **Instances**
 
@@ -453,7 +453,7 @@ Class for Piston Platforms. The positions are saved as a number, where 0 is flus
 
 
 ## `ItemRailPlatform`
-All items with this class must use a `targetname`of `railLift` for inputs to function correctly. `EmbeddedVoxel` is ignored for this type - the area below each track segment is always used.
+All items with this class must use a `targetname`of `railLift` for inputs to function. `EmbeddedVoxel` is ignored for this type - the area below each track segment is always used.
 
 **Properties:**
 
