@@ -112,13 +112,16 @@ Despite the extension, this is in fact a VTF icon, which is expected to be somew
 
 `Instances` specifies the 1 instance used for this item, here in the expected place for items. To ensure the instance doesn't conflict with another package, it's important to include your name or another unique folder. The counts here are used for the `puzzlemaker_enable_budget_bar` feature, and are optional.
 
-`OccupiedVoxels` effectively defines the collision for the item. Here it's fairly simple - one side of the voxel `0 0 0`, on the floor. You can also define occupation for an entire voxel, or 1/4 voxel sections.
+`OccupiedVoxels` effectively defines the collision for the item. Here it's fairly simple - one side of the voxel `0 0 0`, on the floor. You can also define occupation for an entire voxel, or ¼ voxel sections.
 
 ## Editor Models
 
-Editor models 
+Editor models are normal animated models, with no collisions. They are oriented/positioned exactly the same as the instance itself, so matching that is fairly easy. To accomplish the animations while the properties menu is open, 3 animations are required: `idle`, `explode_out`, `explode_in`. The names are unimportant, but they need to be specified in the QC file in that order. The model itself needs to be placed in `models/props_map_editor/`, no subfolders (so the name should be long and unique). 
+
+There additionally needs to be a "selection model" file - this is a `.3ds` mesh, used to determine whether the mouse is hovering over the item. It's a model similar to a collision model (Blender can export one), but it's scaled down by 128 (`0.0078125`) so that a block is 1 unit wide. It also doesn't have to be convex or even "water-tight" - holes can be present to make the item selectable only from one direction or to simplify the mesh. These need to be named `models/puzzlemaker/selection_modelname.3ds`, matching the name of the associated editor model.
 
 ## Styling Your Items
+
 
 
 ## Input and Output
