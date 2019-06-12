@@ -8,9 +8,12 @@ This is a list of third-party Packs and Tools for BEE2.4.
 
 ## Tools
 
-* [[WASP]]
-    * A package creation tool used to compile packages into BPK files, and extract them.
-    * Currently in early alpha, appears to be dead at the moment.
 * [[BEEmod Music Changer]]
     * A tool which allows easily adding custom music to BEE2.4.
-    * Currently in version 1.8 (BEEMod 2.4.0pr28), with occasional updates being released to fix bugs and add new features.
+    * The current version is v1.8 for BEEMod 2.4.0pr28. BMMC is currently being rewritten as v2.0, which will be compatible with current BEE2.4 versions.
+
+### Discontinued
+
+* [[WASP]]
+    * A package creation tool used to compile packages into BPK files, and extract them.
+    * Currently in early alpha, no longer being developed.
