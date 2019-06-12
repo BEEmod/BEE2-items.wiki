@@ -1,5 +1,3 @@
-**Connection missing!** *This page contains links to nonexistent pages. You can help BEE2-items Wiki by [creating them](https://github.com/TeamSpen210/BEE2-items/wiki/_new)*
-
 The **Retractable Pedestal Button** is an item in the BEE2 created by TeamSpen210. It appears as a platform mounted button that can retract or withdraw from the floor/wall. In [[Old Aperture]] styles, they appear as buttons that don't move up or down, but stay in position and can be activated or deactivated. It is called the **Locked Pedestal Button** in this style.
 
 
