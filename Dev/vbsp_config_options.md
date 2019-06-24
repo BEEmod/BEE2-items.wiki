@@ -224,7 +224,7 @@ Apply clumping to ceilings as well.
 ## `clump_floor` = `False` (True/False)
 Apply clumping to floors as well.
 
-## `global_pti_ents` = `'instances/BEE2/global_pti_ents.vmf'` (Text)
+## `global_pti_ents` = `'instances/bee2/global_pti_ents.vmf'` (Text)
 The instance used for `global_pti_ents`.
 
 This shouldn't need to be changed.
