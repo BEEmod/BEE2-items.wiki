@@ -104,4 +104,9 @@ No. The developers of Portal Stories: Mel said they don't want people using Virg
 
 #### Can you add the ability to colorize buttons, so that they can only be activated by a matching cube?
 
-This is possible, but it's not going to be done. It would be somewhat complicated to get working properly and doesn't really have much use. Additionally, the cube colors can be customized, so two colors could be made so close together that they were indistinguishable but didn't work together.
+This is possible, but it isn't going to be implemented because:
+- It would be somewhat complicated to get working properly, might be confusing, and doesn't have much use.
+- Cube colors can be customized, so the mapper could choose two colors that were so close together that they were indistinguishable but didn't work together.
+- Some players may have colorblindness, again making the cubes hard to distinguish.
+
+The purpose of the cube colorizer is to make it easier to tell which cubes came from which droppers, if one of them needs to be respawned as part of the puzzle. In this case it's fine if they can't be distinguished, since the player can just keep track of that themselves.
