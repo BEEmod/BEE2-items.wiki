@@ -96,6 +96,7 @@ These define styles which can be chosen. This is generally paired with `Item` ov
 			{
 			"Base" "music/blah.wav"
 			"tBeam" "music/sp_a4_tb_intro_tbin.wav"
+			"sync_funnel" "1"
 			"BounceGel"
 				{
 				"snd" "music/sp_a3_jump_intro_z1.wav"
@@ -104,18 +105,24 @@ These define styles which can be chosen. This is generally paired with `Item` ov
 				}
 			....
 			}
+		"Children"
+			{
+			"SpeedGel" "VALVE_CAUSE_SCIENCE"
+			}
 		}
 
 * `Sample`: A short OGG version of the audio file, for preview inside the BEE2. This is saved relative to `resources/music_samp/`.
-* `Soundscript`: Specifies the music to play. This may either be the soundscript name to use(not recommended), or a block referencing each WAV to use. In that case, a soundscript will be generated automatically. Each child block is a category of audio to switch in and out. It may either be a single WAV filename, or a block of multiple names (in this case one will be randomly chosen each time it's played).
+* `Soundscript`: Specifies the music to play. Each child block is a category of audio to switch in and out. It may either be a single WAV filename, or a block of multiple names (in this case one will be randomly chosen each time it's played). Alternatively a single filename may be provided for the whole block to just define a single `Base` track.
 	* `Base`: the primary audio track.
 	* `TBeam`: Music used during funnel rides. All other audio tracks fade out when this plays.
 	* `BounceGel`: Music tracks played when the player jumps on Repulsion Gel.
 	* `SpeedGel`: Music played when the player is moving fast horizontally - either from flings, or Propulsion Gel.
 	* `sync_funnel`: Boolean option. If True, the funnel music will be syncrohnised with the base track such that timestamps match in both. This allows matching them to each other. If False (the default), the funnel music will start at a random offset each time.
+* `Children`: Instead of defining sounds in `Soundscript`, IDs may be referenced here. These will be used as the default when the other channels are collapsed. 
 * `Loop_len`: MP3 files may also be used for the `Base` track, but these will not loop. To solve this, this key should be set to the duration of the track (in `minute:second` format). The music will be automatically restarted after this time period.
-* `Instance`: If set, add a specific instance to the map.
-* `Pack`: ID of a `PackList` to automatically pack if the music track is included. Referenced WAV files will automatically be packed, so this is not usually needed.
+* `Instance`: If set, this is a special music track of some kind. It can only be used as the base, and this instance is inserted into the map when used. Other channels are disabled. You don't need to provide brushes to seal ents, it's placed in a sealed room.
+* `Config`: If specified, this config file in the `music/` subfolder will be added to `vbsp_config.cfg` when the music is used as the base track. This does still other channels to be used.
+* `Pack`: Filename to automatically pack if the music track is included. Referenced WAV files will automatically be packed, so this is not usually needed.
 
 ## `QuotePack`
 Quote Packs allow defining a set of voice lines which will be selected from dynamically. 
