@@ -60,7 +60,7 @@ Many of the object types (Styles, Music, Quote Packs, Skyboxes and Elevators) sh
 
 # Object Types
 
-## `"Item"`
+## [`"Item"`](ItemObj)
 Items define items that can appear on the palette. The `ID` matches the `Type` in `editoritems.txt`.
 
 	"Item"
