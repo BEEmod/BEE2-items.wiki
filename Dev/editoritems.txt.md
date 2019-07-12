@@ -177,7 +177,8 @@ If the input `BEE2` block is present instead of the normal `CONNECTION_STANDARD`
 	* `DaisyChain`: Inputs are moved to the output item, and we keep our input to them as well.
 * `InvertVar`: Does it 'start enabled'? Set to `True`, `False`to always enable, `$var` to lookup, `!$var` to use the inverse of the variable.
 * `Enable_Cmd`, `Disable_Cmd`: VMF-style, required. Replaces original `CONNECTION_STANDARD` values.
-* `Sec_InvertVar`, `Sec_Enable_Cmd`, `Sec_Enable_Cmd`: Analogs for the secondary input. The item needs to be able to handle both channels switching in the same frame.
+* `Sec_InvertVar`, `Sec_Enable_Cmd`, `Sec_Enable_Cmd`: Same functionality for the secondary input. The item needs to be able to handle both channels switching in the same frame.
+* `SpawnFire: Fire the `Enable`/`Disable` command when the map starts, to initialise the item. This correctly handles an actual input being fired before the map start command fires. The value may be set to `always` to always add the output, or `dynamic` to only add it if an input is connected to the item.
 * `Default_Dual`: Specify how the input behaves when it doesn't have a set A/B type.
 	* `A`: Toggle the 'A' part, and ignore B.
 	* `B`: Toggle the 'B' part, and ignore A.
