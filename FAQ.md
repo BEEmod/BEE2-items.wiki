@@ -6,6 +6,10 @@ If you *do* open an issue, make sure it follows the [BEE2.4 Contributing Guideli
 
 ## General
 
+#### Where is the executable?
+
+The executable is located in the root of the extracted folder. If it's not there, you probably downloaded the wrong file. Make sure you download the mod from the [releases page](https://github.com/BEEmod/BEE2.4/releases), and *not* using the "Clone or download" button on the main page, as this will download the mod's source code rather than a compiled release.
+
 #### How do I update BEEmod / I got an error, what should I do?
 
 These general instructions, written by Lautaro, tend to fix most issues related to updating BEEmod, as well as issues with errors with the executable, or errors with building puzzles: [[Updating BEEmod]]. If you get an error while trying to compile a map, read up on [[How to report compiler errors]].
@@ -96,7 +100,7 @@ No. Most of the Puzzlemaker is hard-coded and outside our reach. While we can mo
 
 #### Can you make item *x* always show a checkbox?
 
-No. The exit door item type is hard-coded to do that, it can't be added to custom items. However, checkboxes appear on any item when it has multiple connections, meaning you can connect the item to a NOT Gate with Connection Visibility set to None to make it appear.
+No. The exit door item type is hard-coded to do that, it can't be added to custom items. However, checkboxes always appear on items with multiple connections, so you can connect the item to a NOT Gate with Connection Visibility set to None to make it appear. The gate itself will be removed during compile, so this will not increase the entity count.
 
 #### Can you add voicelines from Portal Stories: Mel/custom voicelines to BEE2.4?
 
