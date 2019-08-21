@@ -95,7 +95,7 @@ editoritems.txt is mainly composed of a large number of `Items` blocks. These ar
 * `MovementHandle`: Sets the type of rotation the item will have. The default is `HANDLE_NONE`. The `-x` side of the instance is generally the 'front' of the item.
 	* `HANDLE_NONE`: Does not give a handle. The item can still be rotated in 4 directions by `DesiredFacing`.
 	* `HANDLE_4_DIRECTIONS`: Gives a quarter-circle handle to allow pointing in 4 directions.
-	* `HANDLE_5_POSITIONS`: Allows center-positioning, and 4 side positions. This is done by rotating the centered    item, and switching to a different item when centered/offset. For this reason this type only works with `ITEM_LASER_CATCHER`, `ITEM_LASER_RELAY` and `ITEM_LASER_EMITTER` (`_CENTER` / `_OFFSET`). 
+	* `HANDLE_5_POSITIONS`: Allows center-positioning, and 4 side positions. This is done by rotating the centered item, and switching to a different item when centered/offset. For this reason this type only works with `ITEM_LASER_CATCHER`, `ITEM_LASER_RELAY` and `ITEM_LASER_EMITTER` (`_CENTER` / `_OFFSET`). 
 	* `HANDLE_6_POSITIONS`: Allows centering in two orientations, and offset on the 4 sides. The instance should be centered, with the sides in the `y` axis. When offset, the `+x` side faces toward the center (and won't extend into other voxels).
 	* `HANDLE_8_POSITIONS`: Allows placement on the inner and outer quarter tiles in each direction. Instances should be centered 32 units wide. The `-x` side is placed flush with the voxel border. Should not be combined with `CanAnchorOnBarriers`, as this will cause the item to reset to the center of the voxel whenever the chamber geometry is changed.
 	* `HANDLE_36_DIRECTIONS`: Allows rotation on the floor in increments of 10°. This does not function properly on wall- or ceiling-placed items. `InvalidSurface` should be used. 
@@ -126,7 +126,7 @@ Animation types:
 * `ANIM_FALLING_EDITING_ACTIVATE`: Played when the properties menu is opened, and the dropper is enabled. 
 * `ANIM_FALLING_IDLE`: Position for the model when the dropper is enabled. 
 * `ANIM_EDITING_DEACTIVATE`: Played when the properties menu is closed.
-* `ANIM_EDITING_ACTIVATE`: Played when the properties menu is opened. If  subtypes are used, the new model switches to the last frame of this animation instantly.
+* `ANIM_EDITING_ACTIVATE`: Played when the properties menu is opened. If subtypes are used, the new model switches to the last frame of this animation instantly.
 * `ANIM_IDLE`: Default animation/pose, when the properties menu is closed. For cubes this is the pose without a dropper. 
 
 The following are only used on the placement-error icon, and connection heart icon:
@@ -178,7 +178,7 @@ If the input `BEE2` block is present instead of the normal `CONNECTION_STANDARD`
 * `InvertVar`: Does it 'start enabled'? Set to `True`, `False`to always enable, `$var` to lookup, `!$var` to use the inverse of the variable.
 * `Enable_Cmd`, `Disable_Cmd`: VMF-style, required. Replaces original `CONNECTION_STANDARD` values.
 * `Sec_InvertVar`, `Sec_Enable_Cmd`, `Sec_Enable_Cmd`: Same functionality for the secondary input. The item needs to be able to handle both channels switching in the same frame.
-* `SpawnFire`: Fire the `Enable`/`Disable` command when the map starts, to initialise the item. This correctly handles an actual input being fired before the map start command fires. The value may be set to `always` to always add the output, or `dynamic` to only add it if an input is connected to the item.
+* `SpawnFire`: Fire the `Enable`/`Disable` command when the map starts, to initialize the item. This correctly handles an actual input being fired before the map start command fires. The value may be set to `always` to always add the output, or `dynamic` to only add it if an input is connected to the item.
 * `Default_Dual`: Specify how the input behaves when it doesn't have a set A/B type.
 	* `A`: Toggle the 'A' part, and ignore B.
 	* `B`: Toggle the 'B' part, and ignore A.
@@ -203,7 +203,7 @@ This feature allows a 'reverse' IO pair fired from the target to the button. It 
 
 
 ## Unclassed Properties
-These properties are usable in any item class. They generally only have an effect on the $fixup variables passed to an instance.
+These properties are usable in any item class. They generally only affect the $fixup variables passed to an instance.
 
 * `ConnectionCount` (`$connectioncount`): Required for all items accepting an input. The fixup will be set to the number of items connected to the input. This is usually passed to the "Max Value" option in a `math_counter`.
 * `Start...`:  These properties add a checkbox with the given name. The associated fixup variable will be set to `0` or `1` as appropriate.
@@ -259,7 +259,7 @@ The item class used by both Angled Panel items. This allows use of the Panel Ang
 * `AngledPanelType`: Presumably controls whether a surface is spawned for the panel. `1` is used for the Angled Panel, `2` is used for the Glass Panel.
 
 ## `ItemBarrierHazard`
-Used for Fizzlers and Laserfields. Including the Barrier Type property is required in order to prevent random crashes on placement. Items of this type will mirror themselves to the opposing surface, and can be extended in either direction. A `trigger_portal_cleanser`  or `trigger_hurt`/`func_brush` will be generated between the model instances.
+Used for Fizzlers and Laserfields. Including the Barrier Type property is required to prevent random crashes on placement. Items of this type will mirror themselves to the opposing surface, and can be extended in either direction. A `trigger_portal_cleanser`  or `trigger_hurt`/`func_brush` will be generated between the model instances.
 
 **Instances:**
 
@@ -341,7 +341,7 @@ Item type used by the Coop Spawn Room. This is linked to the SP `ItemEntranceDoo
 * `1`: 'White door frame', unused.
 * `2`: 'Black door frame', unused.
 * `3`: Coop Exit, the disassembly chamber. This is placed at `0 0 0`.
-* `4`: Arrival and Departure Transition  entities, placed at `0 0 0`.
+* `4`: Arrival and Departure Transition entities, placed at `0 0 0`.
 
 ## `ItemCoopExitDoor`
 
@@ -448,9 +448,9 @@ Class for Piston Platforms. The positions are saved as a number, where 0 is flus
 
 **Properties:**
 * `AutoTrigger`: Used to enable/disable the automatic trigger. Appears enabled only when on the floor and with no inputs.
-* `BottomLevel`: Set to a integer between 0 and 3. This encodes the lowest position the platform will move to. It is exported as `$bottom_level`.
+* `BottomLevel`: Set to an integer between 0 and 3. This encodes the lowest position the platform will move to. It is exported as `$bottom_level`.
 * `TopLevel`: Set to an integer between 1 and 4. This encodes the highest position the platform can move to. This is exported as `$top_level`.
-* `StartUp`: Set to 0 or 1. If 0, the platform starts at the low position and moves to the high position. If 1, the platform starts high and moves  to the low position. It is exported as `$start_up`.
+* `StartUp`: Set to 0 or 1. If 0, the platform starts at the low position and moves to the high position. If 1, the platform starts high and moves to the low position. It is exported as `$start_up`.
 
 
 ## `ItemRailPlatform`
