@@ -126,7 +126,7 @@ Animation types:
 * `ANIM_FALLING_EDITING_ACTIVATE`: Played when the properties menu is opened, and the dropper is enabled. 
 * `ANIM_FALLING_IDLE`: Position for the model when the dropper is enabled. 
 * `ANIM_EDITING_DEACTIVATE`: Played when the properties menu is closed.
-* `ANIM_EDITING_ACTIVATE`Played when the properties menu is opened. If  subtypes are used, the new model switches to the last frame of this animation instantly.
+* `ANIM_EDITING_ACTIVATE`: Played when the properties menu is opened. If  subtypes are used, the new model switches to the last frame of this animation instantly.
 * `ANIM_IDLE`: Default animation/pose, when the properties menu is closed. For cubes this is the pose without a dropper. 
 
 The following are only used on the placement-error icon, and connection heart icon:
