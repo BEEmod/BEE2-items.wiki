@@ -11,4 +11,4 @@ Latest version of BMMC is: BMMC2 v1.0.0
 ## Links
 
 - [BMMC Website/Forums](http://beemmc.boards.net)
-- [BMMC Download Page](http://beemmc.boards.net/pages/download)
+- [BMMC Download Page](http://beemmc.boards.net/page/download)
