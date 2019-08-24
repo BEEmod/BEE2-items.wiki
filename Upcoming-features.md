@@ -3,7 +3,10 @@ This is a list of features which have been confirmed to be added to the BEE2.4, 
 ## Implemented for next release
 These features are fully implemented, and will be included in the next pre-release.
 
-- New icons for covered panels and retractable floor buttons, created by HugoBDesigner
+- Added a "no respawn" signage, created by Libbybapa
+- Added an itemvar to disable laser collision
+- Added an itemvar to auto-wake reflection cubes, preventing them from being left floating in the air.
+- "Fifteen Acres of Broken Glass" added as a music track
 
 ## Planned
 These features have been confirmed or are in development, but have no planned version.
