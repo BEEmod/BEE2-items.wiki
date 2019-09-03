@@ -1,3 +1,5 @@
+**To-do:** Migrate vanilla EditorItems documentation to the [VDC page](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/editoritems.txt). Going forward this page will only be used for BEE2.4-specific features/behaviors.
+
 **editoritems.txt** is the config file defining items for the editor. The BEE2 splits this up into separate files for each item, and style. It is located at `Portal 2/portal2_dlc2/scripts/editoritems.txt`.
 
 # Basic Layout
