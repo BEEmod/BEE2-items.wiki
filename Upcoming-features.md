@@ -7,10 +7,16 @@ These features are fully implemented, and will be included in the next pre-relea
 - Added an itemvar to disable laser collision
 - Added an itemvar to auto-wake reflection cubes, preventing them from being left floating in the air.
 - "Fifteen Acres of Broken Glass" added as a music track
+- Added new 50s signages, created by Wii2
+- Allow controlling whether infinite pellet launchers will replace their pellet if it is destroyed
+- Tweaks to Clean corridor 5
+- Added selection meshes for several models that were missing them
+- Added a 4x4 wall material for Portal 1, created by Konclan
 
 ## Planned
 These features have been confirmed or are in development, but have no planned version.
 
+- Tiling system - rebuild geometry generation to occur entirely in the compiler ([#1181](https://github.com/BEEmod/BEE2.4/issues/1181), [`geometry`](https://github.com/BEEmod/BEE2.4/tree/geometry))
 - The ability to change the fizzler type of the Standing and Reclined Fizzlers by connecting the respective fizzler type.
   - This was originally implemented for Pre-Release 27, but was removed for the final release because it could not be finished in time.
 - Large Glass Panel ([#466](https://github.com/BEEmod/BEE2-items/issues/466), [#488](https://github.com/BEEmod/BEE2-items/issues/488), [`glass_pan`](https://github.com/BEEmod/BEE2-items/tree/glass_pan))
