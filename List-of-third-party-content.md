@@ -10,7 +10,6 @@ This is a list of third-party Packs and Tools for BEE2.4.
 
 * [[BEEmod Music Changer]]
     * A tool which allows easily adding custom music to BEE2.4.
-    * Current version is BMMC2 v1.0.1
 
 ### Discontinued
 
