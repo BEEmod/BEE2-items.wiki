@@ -3,6 +3,7 @@
     * [[Items]]
     * [[Styles]]
     * [[Packages]]
+    * [[Music]]
     * [[Stylevars/Itemvars|Stylevars and Itemvars]]
     * [[Upcoming Features]]
 * Development
