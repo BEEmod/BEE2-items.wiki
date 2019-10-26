@@ -6,6 +6,8 @@
 
 It is recommended that music is in a `.wav` format, with a sample rate of 44100 Hz and 2 channels (Stereo). Once music has been added, it will appear in BEE2.4 using the BMMC icon and can be used in maps.
 
+Written in C#.
+
 ## Links
 
 - [BMMC Website/Forums](http://beemmc.boards.net)
