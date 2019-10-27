@@ -26,7 +26,8 @@ These features are in development, but have no planned version.
 - Large Glass Panel ([#466](https://github.com/BEEmod/BEE2-items/issues/466), [#488](https://github.com/BEEmod/BEE2-items/issues/488), [`glass_pan`](https://github.com/BEEmod/BEE2-items/tree/glass_pan))
   - A version of the standard Glass Panel with one large tile instead of four smaller ones.
   - Comes in 1x1 and 1x2 variants.
-- Auto-generated Decorations ([BEE2.4#414](https://github.com/BEEmod/BEE2.4/issues/414))
+- Auto-generated Decorations ([BEE2.4#414](https://github.com/BEEmod/BEE2.4/issues/414), [`decoration`](https://github.com/BEEmod/BEE2.4/tree/decoration))
+  - Relies on the tiling system mentioned above
 - Breakable Glass ([#898](https://github.com/BEEmod/BEE2-items/issues/898), [`breakable_glass`](https://github.com/BEEmod/BEE2-items/tree/breakable_glass))
 - Slow Crusher ([#95](https://github.com/BEEmod/BEE2-items/issues/95), [`slow_crusher`](https://github.com/BEEmod/BEE2-items/tree/slow_crusher))
 - Zapper from Portal: Still Alive ([#2179](https://github.com/BEEmod/BEE2-items/issues/2179), [`zapper`](https://github.com/BEEmod/BEE2-items/tree/zapper))
