@@ -4,7 +4,7 @@
 
 [BEEmod Music Changer](http://beemmc.boards.net) (or BMMC) is a third-party tool for BEE2.4. It can be used to easily add custom music to BEE2.4. It is being developed by [aerond](https://steamcommunity.com/id/aerond_official/).
 
-It is recommended that music is in a `.wav` format, with a sample rate of 44100 Hz and 2 channels (Stereo). Once music has been added, it will appear in BEE2.4 using the BMMC icon and can be used in maps.
+It is recommended that music is in a `.wav` format, with a sample rate of `44100 Hz` and `2 channels (Stereo)`. Once music has been added, it will appear in BEE2.4 using the BMMC icon and can be used in maps.
 
 Written in C#.
 
