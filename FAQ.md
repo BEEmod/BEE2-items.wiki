@@ -70,6 +70,10 @@ This isn't a question, but since people always seem to think this is the case it
 
 Breakable Glass hasn't been reimplemented yet, it is planned though which is why it's mentioned in the Bomb Cube description.
 
+#### When I change the angle of Portal 1 panels it makes a high-pitched/corrupted noise, how do I fix it?
+
+This is a known issue which seems to be related to audio caching, as the audio files themselves sound correct. One fix that seems to work is running the command `snd_updateaudiocache` in the console, then restarting the game. There's no way currently to make the mod apply this automatically, which is why the issue hasn't properly been fixed.
+
 ## New Features
 
 #### Can you add BEE2.2/tspenAddons items to BEE2.4?
