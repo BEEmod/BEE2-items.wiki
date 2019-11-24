@@ -1,23 +1,9 @@
 This is a list of features which have been confirmed to be added to the BEE2.4, but have not yet been released.
 
+<!--
 ## Implemented for next release
 These features are fully implemented, and will be included in the next pre-release.
-
-- Add a "no cube respawn" signage, created by Libbybapa
-- Add an itemvar to disable laser collision
-- Add an itemvar to auto-wake reflection cubes, preventing them from being left floating in the air.
-- Add "Fifteen Acres of Broken Glass" as a music track
-- Add new 50s signages, created by Wii2
-- Allow controlling whether infinite pellet launchers will replace their pellet if it is destroyed
-- Tweaks to Clean corridor 5
-- Add selection meshes for several models that were missing them
-- Add a 4x4 wall material for Portal 1, created by Konclan
-- Add protruding effects on custom fizzler editor models, to show the type and behavior ([#3121](https://github.com/BEEmod/BEE2-items/issues/3121))
-- Switch several UI elements to match Windows theming, instead of always using classic versions
-- Reset Package Cache no longer requires restarting BEE2
-- Skip over non-existent game folders, preventing the BEE2 from crashing when a game is uninstalled or moved ([#1156](https://github.com/BEEmod/BEE2-items/issues/1156))
-- Port correct textures for Portal 1 white floors/ceilings
-- Remake Portal 1 editor textures, to match the flat style used in Clean
+-->
 
 ## In Progress
 These features are in development, but have no planned version.
