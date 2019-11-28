@@ -26,6 +26,10 @@ The most common answer to this question would be "verify the game files". Howeve
 
 To uninstall BEE2.4 itself, simply delete the application folder.
 
+#### BEE2 immediately crashes on startup with an error about `basemodui.txt`. How so I fix it?
+
+Valve broke the syntax of this file in a Portal 2 update, causing BEEmod to be unable to properly read the file and crash. This has been fixed in [v4.36.0](https://github.com/BEEmod/BEE2.4/releases/tag/2.4.36.1_) and later, so just updating will solve the problem. If you need to keep using an old version of the mod for some reason, you'll want to open up `Portal 2/portal2_dlc2/resource/basemodui_english.txt` (regardless of your language) and add an extra `}` on a new line at the end of the file.
+
 #### Do people playing my BEEmod maps need BEEmod installed to see the custom content, or play the map at all?
 
 No. This was the case with the original BEEmod, but the BEE2 packs all custom content into the map automatically. (Or at least, it should. If something doesn't get packed, it's a bug; report it in the Issues section if it hasn't already been.)
