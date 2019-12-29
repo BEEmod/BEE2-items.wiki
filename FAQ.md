@@ -45,6 +45,10 @@ BEE2.4 supports Portal 2 and Aperture Tag. Thinking With Time Machine support is
 #### I'm using a pirated/cracked version of Portal 2, why won't BEE2.4 work?
 
 We do not support cracked versions of Portal 2. If you want to use the BEE2, buy the game.
+
+#### When is the next update for BEE2.4?
+
+There are no set release dates for BEE2 updates. Sometimes they will be released every few weeks, and sometimes there will be months between updates. Instructions to run development versions of BEE2.4 can be found in the readme, if you want to test new features before they have been released.
 	
 #### Why can't I add labels to my issues?
 
@@ -54,7 +58,7 @@ Only [members of the BEEmod organization](https://github.com/orgs/BEEmod/people)
 	
 [Gitter](https://gitter.im) is a chat service similar to Discord, the main difference being that Gitter is specifically designed to work with GitHub. Initially, Gitter was used for BEEmod chat. The Discord server was created in early 2017. While it was originally intended to exist alongside the Gitter chatrooms, everyone quickly moved to Discord and it became the main place to discuss BEEmod. Additionally, Discord allows much more control over permissions and channels, and is also just designed better overall. The original Gitter chatrooms still exist for archiving purposes, but they should not be used to chat for the reasons explained above. The BEEmod community can be found [here](https://gitter.im/BEEmod), and BenVlodgi's *really* old chatroom can be found [here](https://gitter.im/BenVlodgi/BEE2.4).
 
-## Items
+## Items and Styles
 
 #### What's the difference between Regular Faith Plates and Mechanical Faith Plates/Regular buttons and Non-Embedded buttons?
 
@@ -78,19 +82,16 @@ Breakable Glass hasn't been reimplemented yet, it is planned though which is why
 
 This is a known issue which seems to be related to audio caching, as the audio files themselves sound correct. One fix that seems to work is running the command `snd_updateaudiocache` in the console, then restarting the game. There's no way currently to make the mod apply this automatically, which is why the issue hasn't properly been fixed.
 
-## New Features
-
 #### Can you add BEE2.2/tspenAddons items to BEE2.4?
 
 This is in progress. See [#95](https://github.com/BEEmod/BEE2-items/issues/95).
 
 #### When will the new style *x* be released?
 
-New styles are planned for future versions. See [[Upcoming Features]].
+Styles take a lot of work to create and maintain. A list of planned styles can be found on the [[Upcoming Features]] page, though these have no set release dates.
 
-#### When is the next update for BEE2.4?
-
-There are no set release dates for BEE2 updates. Sometimes they will be released every few weeks, and sometimes there will be months between updates. Instructions to run development versions of BEE2.4 can be found in the readme, if you want to test new features before they have been released.
+## Disconfirmed Features
+Features which are commonly requested but will not be added to the mod, either due to technical constraints or for other reasons.
 
 #### Can you add Adhesion Gel/<some other custom gel\> to BEE2.4?
 
@@ -121,4 +122,12 @@ This is possible, but it isn't going to be implemented because:
 - Cube colors can be customized, so the mapper could choose two colors that were so close together that they were indistinguishable but didn't work together.
 - Some players may have colorblindness, again making the cubes hard to distinguish.
 
-The purpose of the cube colorizer is to make it easier to tell which cubes came from which droppers, if one of them needs to be respawned as part of the puzzle. In this case it's fine if they can't be distinguished, since the player can just keep track of that themselves.
+The purpose of the cube colorizer is to make it easier to tell which cubes came from which droppers, if one of them needs to be respawned as part of the puzzle. In this case it's fine if they can't be distinguished, since the player can just keep track of that themselves (as if the cubes were uncolored).
+
+#### Can you add the ability to colorize light strips?
+
+This is also possible; however, the refraction shader used by light strips isn't compatible with the property used to color other things (e.g. cubes). The app would need to generate individual textures for each selected color, then those would be applied in-game. For this reason, the feature isn't currently being worked on, but could possibly be added in the future.
+
+#### Can you add lights that are toggled by an input?
+
+The Source engine has very strict limits on toggleable lights. Only two dynamic lights can affect a single surface, and only 32 possible combinations of light states can exist across the entire map. This makes toggleable lights infeasible for a mod such as BEE2, as the majority of users are not going to be aware of these restrictions. Additionally, darkness is not meant to be used as a test element. It doesn't actually affect the puzzle in any way and is just annoying. So while this is technically possible to an extent, it's not going to be implemented either way.
