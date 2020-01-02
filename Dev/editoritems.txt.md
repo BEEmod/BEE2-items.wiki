@@ -19,7 +19,7 @@
 
 editoritems.txt is mainly composed of a large number of `Items` blocks. These are contained within a top-level `ItemData` block. This must be included in the Style editoritems.txt files, but not in individual items. `Renderables` defines the model used for the placement-error icon and the connection-heart - this should not need to be altered.
 
-#Item Format
+# Item Format
 
 	"Item"
 		{
