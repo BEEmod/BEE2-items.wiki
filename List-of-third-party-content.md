@@ -4,7 +4,7 @@ This is a list of third-party Packs and Tools for BEE2.4.
 
 ## Packs
 
-*There are currently no known BEE2.4 packs. If you've created one, add it here!*
+The [BEE2.4 Discord server](https://discord.gg/hnGFJrz) is now used for sharing custom packs. You can find them in the `#user-created-packages` channel.
 
 ## Tools
 
