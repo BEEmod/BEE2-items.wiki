@@ -4,7 +4,7 @@ This tutorial will demonstrate how to create a custom item for the Portal 2 edit
 
 In this tutorial, we will be building a "furniture" item, which allows users to place a chair into their test chambers.
 
-![finished chair](dev/itemstut/)
+![finished chair](Dev/ItemsTut/finished_chair.png)
 
 ## Package Layout
 
@@ -40,7 +40,7 @@ In addition to `info.txt`, all packages can have a `resources/` folder which con
 
 After making a package, the first thing that needs to be done is to create the instance of the item in Hammer. Instances are maps like any other, but only containing a small part of the level. They can then be inserted in the overall level using a `func_instance` entity. The puzzlemaker uses instances extensively to implement every item. The editor uses a 128-unit grid, with the origin (the 3-axis shape at the center of the map file) in the center of the square. The place the item is attached to is below this, so 64 units from the center point. Usually, the "front" of the item is pointed in the opposite direction to the red line - left on the top view.
 
-![item bounds](img/inst_bounds.png)
+![item bounds](Dev/ItemsTut/img/inst_bounds.png)
 
 ## Editoritems
 
