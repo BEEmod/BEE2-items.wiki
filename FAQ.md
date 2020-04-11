@@ -1,4 +1,4 @@
-This is a list of answers to questions that have been frequently asked by users. If you are having problems with BEE2.4, check here.
+This is a list of answers to questions that have been frequently asked by users. If you are having problems with BEE2.4 or want to ask about a feature, check here.
 
 If you can't find the answer to your question, ask on [Discord](https://discord.gg/hnGFJrz). Do not open an issue to ask a question.
 
@@ -111,9 +111,13 @@ No. Most of the Puzzlemaker is hard-coded and outside our reach. While we can mo
 
 No. The exit door item type is hard-coded to do that, it can't be added to custom items. However, checkboxes always appear on items with multiple connections, so you can connect the item to a NOT Gate with Connection Visibility set to None to make it appear. The gate itself will be removed during compile, so this will not increase the entity count.
 
-#### Can you add voicelines from Portal Stories: Mel/custom voicelines to BEE2.4?
+#### Can you add custom voicelines / voicelines from mod *x* to BEE2.4?
 
-No. The developers of Portal Stories: Mel said they don't want people using Virgil or AEGIS voicelines in their own maps. As for custom voicelines, those cannot be added because they lack features that regular voicelines possess, among which are subtitles and waiting for other voicelines so they don't overlap.
+It's not possible to properly pack voice lines into maps; while we can pack the actual lines easily, we can't pack the choreo files that are used for localization, subtitles, and chaining lines. Additionally, the developers of most mods (including Portal Stories: Mel) have said that they do not want people using their custom voice lines in maps.
+
+#### Wait, but [15.ai](https://fifteen.ai) can generate custom voicelines for GLaDOS and Wheatley!
+
+Great! Read the question above.
 
 #### Can you add the ability to colorize buttons, so that they can only be activated by a matching cube?
 
