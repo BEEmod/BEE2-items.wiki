@@ -24,7 +24,7 @@ To solve this issue, simply add the folder where BEE2.4 is located and Portal 2'
 
 The most common answer to this question would be "verify the game files". However, this is **not** the correct way of uninstalling - although the editor items and style will be restored to default, editor textures will not be reverted and many custom assets added by BEE2.4 will be left in the game files. To fully uninstall BEE2.4, select the game you want to uninstall it from and choose `File > Uninstall from Selected Game`. This will completely remove BEE2.4 from the game, including editor textures and custom assets.
 
-To uninstall BEE2.4 itself, simply delete the application folder.
+To uninstall BEE2.4 itself, perform the above steps, then simply delete the application folder.
 
 #### BEE2 immediately crashes on startup with an error about `basemodui.txt`. How so I fix it?
 
@@ -54,17 +54,7 @@ There are no set release dates for BEE2 updates. Sometimes they will be released
 
 Only [members of the BEEmod organization](https://github.com/orgs/BEEmod/people) are able to add labels. Please don't attempt to put "fake labels" in the issue title, it looks stupid and is just going to be edited out when the actual labels are applied.
 
-#### What's Gitter and why did you stop using it?
-	
-[Gitter](https://gitter.im) is a chat service similar to Discord, the main difference being that Gitter is specifically designed to work with GitHub. Initially, Gitter was used for BEEmod chat. The Discord server was created in early 2017. While it was originally intended to exist alongside the Gitter chatrooms, everyone quickly moved to Discord and it became the main place to discuss BEEmod. Additionally, Discord allows much more control over permissions and channels, and is also just designed better overall. The original Gitter chatrooms still exist for archiving purposes, but they should not be used to chat for the reasons explained above. The BEEmod community can be found [here](https://gitter.im/BEEmod), and BenVlodgi's *really* old chatroom can be found [here](https://gitter.im/BenVlodgi/BEE2.4).
-
 ## Items and Styles
-
-#### What's the difference between Regular Faith Plates and Mechanical Faith Plates/Regular buttons and Non-Embedded buttons?
-
-In Old Aperture styles, Faith Plates are replaced with shaped Repulsion Gel. Switching the variant to Mechanical will change this to a prototype faith plate.
-
-Non-Embedded buttons are only available on 1950s and 1960s. In these styles, Floor Buttons are embedded in the ground, which may cause placement errors with items below. Non-Embedded disables this, and puts the buttons directly on the floor. 1970s and 1980s never have embedded buttons.
 
 #### How do I use Catwalks/Vactubes/Unstationary Scaffolds?
 
@@ -80,7 +70,7 @@ Breakable Glass hasn't been reimplemented yet, it is planned though which is why
 
 #### When I change the angle of Portal 1 panels it makes a high-pitched/corrupted noise, how do I fix it?
 
-This is a known issue which seems to be related to audio caching, as the audio files themselves sound correct. One fix that seems to work is running the command `snd_updateaudiocache` in the console, then restarting the game. There's no way currently to make the mod apply this automatically, which is why the issue hasn't properly been fixed.
+This is a known issue which seems to be related to audio caching, as the audio files themselves sound correct. One fix that seems to work is running the commands `snd_updateaudiocache` and `sv_soundemitter_flush` in the console, in that order. There's no way currently to make the mod apply this automatically, which is why the issue hasn't properly been fixed.
 
 #### Can you add BEE2.2/tspenAddons items to BEE2.4?
 
