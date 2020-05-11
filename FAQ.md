@@ -74,7 +74,7 @@ This is a known issue which seems to be related to audio caching, as the audio f
 
 #### Can you add BEE2.2/tspenAddons items to BEE2.4?
 
-This is in progress. See [#95](https://github.com/BEEmod/BEE2-items/issues/95).
+This is in progress. See issue [#95](https://github.com/BEEmod/BEE2-items/issues/95).
 
 #### When will the new style *x* be released?
 
@@ -85,7 +85,7 @@ Features which are commonly requested but will not be added to the mod, either d
 
 #### Can you add Adhesion Gel/<some other custom gel\> to BEE2.4?
 
-No. Adhesion Gel never functioned properly in any released version of Portal 2. It was replaced with Reflection Gel in the Peer Review update, keeping all the implemented Adhesion Gel effects (this is why it is "slightly sticky"). Gels are hard-coded into the game, so it's not possible to properly implement Adhesion Gel, or any other custom gel type. It is possible to [re-create Adhesion Gel](https://steamcommunity.com/sharedfiles/filedetails/?id=860192232) using various entities and scripts, but this involves tricks with rotating the map and can't be implemented in the Puzzlemaker. See [#426](https://github.com/BEEmod/BEE2-items/issues/426).
+No. Adhesion Gel never functioned properly in any released version of Portal 2. It was replaced with Reflection Gel in the Peer Review update, keeping all the implemented Adhesion Gel effects (this is why it is "slightly sticky"). Gels are hard-coded into the game, so it's not possible to properly implement Adhesion Gel, or any other custom gel type. It is possible to [re-create Adhesion Gel](https://steamcommunity.com/sharedfiles/filedetails/?id=860192232) using various entities and scripts, but this involves tricks with rotating the map and can't be implemented in the Puzzlemaker. See issue [#426](https://github.com/BEEmod/BEE2-items/issues/426).
 
 <!-- ADHESION GEL IS GREEN -->
 
@@ -103,7 +103,7 @@ No. The exit door item type is hard-coded to do that, it can't be added to custo
 
 #### Can you add custom voicelines / voicelines from mod *x* to BEE2.4?
 
-It's not possible to properly pack voice lines into maps; while we can pack the actual lines easily, we can't pack the choreo files that are used for localization, subtitles, and chaining lines. Additionally, the developers of most mods (including Portal Stories: Mel) have said that they do not want people using their custom voice lines in maps.
+It's not possible to properly pack voice lines into maps; while we can pack the actual sounds easily, we can't pack the choreo files that are used for localization, subtitles, and chaining lines. Additionally, the developers of most mods (including Portal Stories: Mel) have said that they do not want people using their custom voice lines in maps.
 
 #### Wait, but [15.ai](https://fifteen.ai) can generate custom voicelines for GLaDOS and Wheatley!
 
