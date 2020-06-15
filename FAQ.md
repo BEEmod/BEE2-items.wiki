@@ -20,11 +20,11 @@ This is a known issue. Often, these programs will assume that if a file isn't co
 
 To solve this issue, simply add the folder where BEE2.4 is located and Portal 2's `bin/` folder to the antivirus exception/exclusion list.
 
-#### How do I uninstall BEE2.4?
+#### How do I uninstall BEE2.4 from a game?
 
 The most common answer to this question would be "verify the game files". However, this is **not** the correct way of uninstalling - although the editor items and style will be restored to default, editor textures will not be reverted and many custom assets added by BEE2.4 will be left in the game files. To fully uninstall BEE2.4, select the game you want to uninstall it from and choose `File > Uninstall from Selected Game`. This will completely remove BEE2.4 from the game, including editor textures and custom assets.
 
-To uninstall BEE2.4 itself, perform the above steps, then simply delete the application folder.
+To uninstall the BEE2 app itself, perform the above steps, then simply delete the application folder.
 
 #### BEE2 immediately crashes on startup with an error about `basemodui.txt`. How do I fix it?
 
@@ -32,7 +32,7 @@ Valve broke the syntax of this file in a Portal 2 update, causing BEEmod to be u
 
 #### Do people playing my BEEmod maps need BEEmod installed to see the custom content, or play the map at all?
 
-No. This was the case with the original BEEmod, but the BEE2 packs all custom content into the map automatically. (Or at least, it should. If something doesn't get packed, it's a bug; report it in the Issues section if it hasn't already been.)
+No. This was the case with the High Energy Pellet items in the original BEEmod, but the BEE2 packs all custom content into the map automatically. (Or at least, it should. If something doesn't get packed, it's a bug; report it in the Issues section if it hasn't already been.)
 
 #### What games does BEE2.4 support?	
 
@@ -48,11 +48,15 @@ We do not support cracked versions of Portal 2. If you want to use the BEE2, buy
 
 #### When is the next update for BEE2.4?
 
+TeamSpen210, the main developer of the mod, is currently working on a large rewrite of how chambers are generated. This requires updating nearly every item to be compatible, and is planned to be the main new feature of the next update. You can track the progress on that [here](https://github.com/BEEmod/BEE2.4/issues/1181).
+
+<!-- Original text
 There are no set release dates for BEE2 updates. Sometimes they will be released every few weeks, and sometimes there will be months between updates. Instructions to run development versions of BEE2.4 can be found in the readme, if you want to test new features before they have been released.
+-->
 	
 #### Why can't I add labels to my issues?
 
-Only [members of the BEEmod organization](https://github.com/orgs/BEEmod/people) are able to add labels. Please don't attempt to put "fake labels" in the issue title, it looks stupid and is just going to be edited out when the actual labels are applied.
+Only [members of the BEEmod organization](https://github.com/orgs/BEEmod/people) are able to add labels. Please don't try to put tags  in the issue title, it looks bad and is just going to be edited out when the actual labels are applied.
 
 ## Items and Styles
 
@@ -95,11 +99,7 @@ Once again, no. Reflection Gel is hardcoded to use the color of Conversion Gel (
 
 #### Can you expand the palette/add <feature\> to puzzlemaker?
 
-No. Most of the Puzzlemaker is hard-coded and outside our reach. While we can modify the compiler, in-game textures/models/animations, and add new puzzle elements, we cannot change how the editor itself behaves, such as adding custom labels to item settings (hence the "Button Type" option on many items), allowing items to be dragged into the game/palette, create new UIs, or change the behavior of features such as number/type of connections per items, antline routing, or merging non-compatible items.
-
-#### Can you make item *x* always show a checkbox?
-
-No. The exit door item type is hard-coded to do that, it can't be added to custom items. However, checkboxes always appear on items with multiple connections, so you can connect the item to a NOT Gate with Connection Visibility set to None to make it appear. The gate itself will be removed during compile, so this will not increase the entity count.
+No. Most of the Puzzlemaker is hard-coded and outside our reach. While we can add new test elements and modify the compiler or in-game textures/models/animations, we cannot change how the editor itself behaves. This includes expanding the palette, adding custom labels to item settings (hence "Button Type", "Start Reversed", etc. on many items), creating new UIs, increasing connection limits, or merging non-compatible items.
 
 #### Can you add custom voicelines / voicelines from mod *x* to BEE2.4?
 
