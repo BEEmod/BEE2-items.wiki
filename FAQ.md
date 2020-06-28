@@ -89,7 +89,7 @@ Features which are commonly requested but will not be added to the mod, either d
 
 #### Can you add Adhesion Gel/<some other custom gel\> to BEE2.4?
 
-No. Adhesion Gel never functioned properly in any released version of Portal 2. It was replaced with Reflection Gel in the Peer Review update, keeping all the implemented Adhesion Gel effects (this is why it is "slightly sticky"). Gels are hard-coded into the game, so it's not possible to properly implement Adhesion Gel, or any other custom gel type. It is possible to [re-create Adhesion Gel](https://steamcommunity.com/sharedfiles/filedetails/?id=860192232) using various entities and scripts, but this involves tricks with rotating the map and can't be implemented in the Puzzlemaker. See issue [#426](https://github.com/BEEmod/BEE2-items/issues/426).
+No. Adhesion Gel never functioned properly in any released version of Portal 2. It was replaced with Reflection Gel in the Peer Review update, keeping all the implemented Adhesion Gel effects (this is why it is "slightly sticky"). Gels are hard-coded into the game, so it's not possible to properly implement Adhesion Gel, or any other custom gel type. It is possible to [re-create Adhesion Gel](https://steamcommunity.com/sharedfiles/filedetails/?id=860192232) using various entities and scripts, but this involves tricks with rotating the map and can't be implemented in the Puzzlemaker.
 
 <!-- ADHESION GEL IS GREEN -->
 
