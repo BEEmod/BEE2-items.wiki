@@ -40,7 +40,11 @@ BEE2.4 supports Portal 2 and Aperture Tag. Thinking With Time Machine support is
 
 #### I exported my BEE2.4 map to Hammer and it won't compile/music won't play/<some other issue\>.
 
-`puzzlemaker_export` does not work with BEE2.4, as the custom compiler is not able to modify the map and make it actually able to compile. To use BEE2 maps in Hammer, set Spawn Point to Elevator and disable Restart When Reaching Exit. Compile your map in Puzzlemaker, then open `maps/styled/preview.vmf` in Hammer and resave it under a different filename so it doesn't get overwritten. This method still has issues, however, and it's generally not a good idea to export Puzzlemaker maps to Hammer even without BEE2.
+`puzzlemaker_export` does not work with BEE2.4, as the custom compiler is not able to modify the map and make it actually able to compile. To use BEE2 maps in Hammer, set Spawn Point to Elevator and disable Restart When Reaching Exit. Compile your map in Puzzlemaker, then open `maps/styled/preview.vmf` in Hammer and resave it under a different filename so it doesn't get overwritten. This method still has issues, however, and it's generally better to recreate the map from scratch in Hammer even if you're not using BEE2.
+
+#### I just want to make a few small edits, not fully "Hammerize" my map. Should I still rebuild it from scratch?
+
+While the point from above still stands that you shouldn't export the map to Hammer, there is an alternative solution which some mappers have started using recently. Put anything you want to add in instances, then import those into BEE as custom items. This allows you to place them directly into your Puzzlemaker map, instead of having to modify it. The process of creating custom items won't be fully described here, but you can read up on the [[package format]] and the [[custom item tutorial|itemstutorial]] to get started. If you need help with anything, feel free to ask for help in the #development channel on the [Discord server](https://discord.gg/EvC8Fku).
 
 #### I'm using a pirated/cracked version of Portal 2, why won't BEE2.4 work?
 
