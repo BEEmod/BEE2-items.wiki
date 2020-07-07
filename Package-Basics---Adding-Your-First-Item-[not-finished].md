@@ -44,7 +44,7 @@ Package Name
         │       your_item.vvd
         │
         └───puzzlemaker
-                selection_your_model.3ds //this file determines where the editor considers the model to be
+                selection_your_item.3ds //this file determines where the editor considers the model to be
 ```
 
 ### What is info.txt?
@@ -60,10 +60,42 @@ properties.txt is a small file that gives bee a little more information about yo
 vbsp_config.cfg lets bee give your item more flexibility by allowing you to change how your item will behave in levels. This allows for things such as rotation-based variants, random variants, and different items for different portalability.
 
 ## How to make an info.txt
-> Not done yet
+*More information can be found [here](https://github.com/BEEmod/BEE2-items/wiki/Package-Format#infotxt)*
 
+*Section by Baguettery, this has not been reviewed.*
+
+#### To start off your info.txt, you are going to want to define the id, name, and description of your package.
+
+Example:
+```
+"ID"	"MY_PKG"
+"Name"	"My Package"
+"Desc"  "An example package."
+```
+
+#### After these lines, you will want to add a list of your items, styles, music, and more. (see next section)
 
 ## How to add an item
+#### Adding your item to the info.txt
+For your item to be included in BEE, you will have to add it to the info.txt file.
+
+Usually, items will follow the pattern of
+
+```
+"Item"
+	{
+	"ID" "MY_PKG_COOL_ITEM"
+	"Version"
+		{
+		"Styles"
+			{
+			"BEE2_CLEAN"	"my_folder" // this is referencing the item folder inside the `items` folder of your package
+			}
+		}
+	}
+```
+*info on items in info.txt can also be found [here](https://github.com/BEEmod/BEE2-items/wiki/Package-Format#object-types)*
+
 #### How to make a properties.txt
 > Not done yet
 
