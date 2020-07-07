@@ -94,28 +94,85 @@ Usually, items will follow the pattern of
 ```
 *info on items in info.txt can also be found [here](https://github.com/BEEmod/BEE2-items/wiki/Package-Format#object-types)*
 
-#### How to make a properties.txt
+### How to make a properties.txt
 *Section by Baguettery, this has not been reviewed.*
 
 The properties.txt file will usually consist of something like this:
 ```
 "Properties"
 	{
-	"Authors"		"My Name"
+	"Authors"		"My Name" //authors can be separated by any of **,** , **;** , or **/**
 	"Description"	"This is my cool item, and the text describing what it does."
 	"Icon"		"clean/my_icon.png" //this refers to the png image located relative to *resources/BEE2/*
 		{
-			"all"	"icon_all.png" //this is optional. If your item has multiple subtypes, you might want to include this.
+			"all"	"icon_all.png" //the png variant of all_icon
 			"0"	"icon.png" //there should be an icon for every variant of your item
 		}
 	}
 ```
-There are also more flags that are optional. Here is a list of the ones I am aware of:
-- "Tags" (usage: `"Tags"	"Portal 2;Test Elements"`)
-- "infoURL" (usage: `"infoURL"	"yourURLHere"`)
+Here is a list of the flags and what they do:
 
+*Index: [tags](), [authors](), [ent_count](), [infoURL](), [all_name](), [all_icon]()*
 
-#### How to make an editoritems.txt
+##### "Tags"
+Defines what attributes your item can be filtered by in BEE.
+This can be separated by `,`, `;`, or `/`
+
+Usage:
+```
+"Properties"
+	{
+	"Tags"	"MyTag,OtherTag"
+	}
+```
+
+##### "Authors"
+Sets the authors displayed in BEE.
+This can be separated by `,`, `;`, or `/`
+
+Usage:
+```
+"Properties"
+	{
+	"Authors"	"MyName,OtherName"
+	}
+```
+
+##### "infoURL"
+
+Allows to link to a webpage to show any additional information on your item.
+
+Usage:
+```
+"Properties"
+	{
+	"infoURL" "myURL"
+	}
+```
+
+##### "all_name" 
+This determines the name of your item when dragged into the palette if it has multiple variants.
+
+Usage:
+```
+"Properties"
+	{
+	"all_name" "my generic item"
+	}
+```
+
+##### "all_name" 
+This determines the icon of your item in the editor if your item has multiple subtypes. This should be a VTF.
+
+Usage:
+```
+"Properties"
+	{
+	"all_icon" "my generic icon"
+	}
+```
+
+### How to make an editoritems.txt
 > Not done yet
 
 ## How to add subtypes
