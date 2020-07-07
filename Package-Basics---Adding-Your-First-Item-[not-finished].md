@@ -62,8 +62,6 @@ vbsp_config.cfg lets bee give your item more flexibility by allowing you to chan
 ## How to make an info.txt
 *More information can be found [here](https://github.com/BEEmod/BEE2-items/wiki/Package-Format#infotxt)*
 
-*Section by Baguettery, this has not been reviewed.*
-
 #### To start off your info.txt, you are going to want to define the id, name, and description of your package.
 
 Example:
@@ -97,7 +95,24 @@ Usually, items will follow the pattern of
 *info on items in info.txt can also be found [here](https://github.com/BEEmod/BEE2-items/wiki/Package-Format#object-types)*
 
 #### How to make a properties.txt
-> Not done yet
+*Section by Baguettery, this has not been reviewed.*
+
+The properties.txt file will usually consist of something like this:
+```
+"Properties"
+	{
+	"Authors"		"My Name"
+	"Description"	"This is my cool item, and the text describing what it does."
+	"Icon"		"clean/my_icon.png" //this refers to the png image located relative to *resources/BEE2/*
+		{
+			"all"	"icon_all.png" //this is optional. If your item has multiple subtypes, you might want to include this.
+			"0"	"icon.png" //there should be an icon for every variant of your item
+		}
+	}
+```
+There are also more flags that are optional. Here is a list of the ones I am aware of:
+- "Tags" (usage: `"Tags"	"Portal 2;Test Elements"`)
+- "infoURL" (usage: `"infoURL"	"yourURLHere"`)
 
 
 #### How to make an editoritems.txt
