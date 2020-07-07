@@ -161,7 +161,7 @@ Usage:
 	}
 ```
 
-##### "all_name" 
+##### "all_icon" 
 This determines the icon of your item in the editor if your item has multiple subtypes. This should be a VTF.
 
 Usage:
