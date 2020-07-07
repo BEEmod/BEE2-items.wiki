@@ -112,7 +112,7 @@ The properties.txt file will usually consist of something like this:
 ```
 Here is a list of the flags and what they do:
 
-*Index: [tags](), [authors](), [ent_count](), [infoURL](), [all_name](), [all_icon]()*
+*Index: [tags](#tags), [authors](#authors), [ent_count](#ent_count), [infoURL](#infourl), [all_name](#all_name), [all_icon](#all_icon)*
 
 ##### "Tags"
 Defines what attributes your item can be filtered by in BEE.
