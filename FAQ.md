@@ -88,6 +88,14 @@ This is in progress. See issue [#95](https://github.com/BEEmod/BEE2-items/issues
 
 Styles take a lot of work to create and maintain. A list of planned styles can be found on the [[Upcoming Features]] page, though these have no set release dates.
 
+#### What happened to the signage list that appeared when right-clicking it, how do I know what timer value corresponds to what sign?
+
+It's now possible to customize the available signages. In the Style/Item Properties window, go to the Items tab and choose Customize Signage. This shows a list of every signage with its timer value, and allows you to customize them.
+
+#### Why doesn't Portal 1 GLaDOS have any lines?
+
+The P1 GLaDOS lines aren't in Portal 2 by default, and as stated [[below|FAQ#can-you-add-custom-voicelines--voicelines-from-mod-x-to-bee24]], it's not possible to pack voice lines into maps. The plan is to use existing lines that are similar to the P1 dialogue, but this hasn't been implemented yet.
+
 ## Disconfirmed Features
 Features which are commonly requested but will not be added to the mod, either due to technical constraints or for other reasons.
 
