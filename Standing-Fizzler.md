@@ -49,5 +49,4 @@ Palette icon:
 
 Custom fields:
 
-![image](https://user-images.githubusercontent.com/5349111/87888023-dfa0c700-c9de-11ea-8dc1-f783eec40f59.png)
-![image](https://user-images.githubusercontent.com/5349111/87888076-31495180-c9df-11ea-92a7-844eb2696a0f.png)
+![image](https://user-images.githubusercontent.com/5349111/87888023-dfa0c700-c9de-11ea-8dc1-f783eec40f59.png) ![image](https://user-images.githubusercontent.com/5349111/87888076-31495180-c9df-11ea-92a7-844eb2696a0f.png)
