@@ -1,13 +1,13 @@
-The **Standing Fizzler** is an item in BEE2.4 created by [Lautaro](http://steamcommunity.com/profiles/76561198046602127/). It is a Fizzler in standing position which is supported by 4x1x1 sized blocks at each side of it, which makes it very much practical since you do not have to add any surfaces on each side just to support their frames. Good if you want to free up geometry space around the fizzler when you have to use it for specific spots.
+The **Standing Fizzler** is an item in BEE2.4 created by [Lautaro](http://steamcommunity.com/profiles/76561198046602127/). It is a fizzler in standing position which is supported by 4x1x1 sized blocks at each side of it, which makes it very much practical since you do not have to add any surfaces on each side just to support their frames. Good if you want to free up geometry space around the fizzler when you have to use it for specific spots.
 
 ## Usage
 
-This item can be used to replace the Fizzler from the vanilla editor for some situations where adding extra block geometry just to support their frames would not look good and would be a waste of geometry space. Here are some basic examples with illustrative pictures, showing the item´s possibilites where it could be used to be placed in a block where the player or test elements are supposed to go across:
+This item can be used to replace the fizzler from the vanilla editor for some situations where adding extra block geometry just to support their frames would not look good and would be a waste of geometry space. Here are some basic examples with illustrative pictures, showing the item´s possibilites where it could be used to be placed in a block where the player or test elements are supposed to go across:
 
 ![20171222131728_1](https://user-images.githubusercontent.com/12244376/34308790-b7ea6446-e72d-11e7-94e8-b2ac87bb37ca.jpg)
 
 
-Also it could be used to stop players from using certain test elemets such as Light Bridges in a specific spot until the fizzler gets disabled via connection/s : 
+Also it could be used to stop players from using certain test elements such as Light Bridges in a specific spot until the fizzler is disabled via connection/s: 
 
 ![20171222131815_1](https://user-images.githubusercontent.com/12244376/34308862-fd4cb534-e72d-11e7-85ba-c408a9cb7c11.jpg)
 
@@ -20,7 +20,7 @@ Another example would be on a corridor made of blocks which conducts the player 
 
 ## Special Features
 
-**Auxiliar pillars and colour of the surface:** each pillar will match the colour of the surface it is mounted on. If the block where the pillar/s is supposed to be attached is not pressent, auxiliar pillar/s with their appropiate size will be added to keep supporting the Fizzler and the colour will be taken from there:
+**Auxiliary pillars and colour of the surface:** each pillar will match the colour of the surface it is mounted on. If the block where the pillar/s is supposed to be attached is not present, auxiliary pillar/s with their appropriate size will be added to keep supporting the fizzler and the colour will be taken from there:
 
 ![20171222192818_1](https://user-images.githubusercontent.com/12244376/34314156-ae377cc8-e74f-11e7-806f-2899ad1c1fd9.jpg)
 
