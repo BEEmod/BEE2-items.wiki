@@ -38,6 +38,7 @@ Another example would be on a corridor made of blocks which conducts the player 
 * It is able to be placed in 8 different positions like a light strip within a block.
 * Connect to... - Used to connect this item to another, through inputs and outputs. *Connection visibility* controls how this connection appears, and *Remove connections* will remove an existing connection.
     * This item supports inputs, to toggle the field on/off.
+    * Set a custom field type by connecting this item to a standard fizzler of that type (which will be removed).
 * Start Enabled - Choose whether or not the fizzler should start active.
 
 ## Gallery
@@ -45,3 +46,8 @@ Another example would be on a corridor made of blocks which conducts the player 
 Palette icon:
 
 ![standing_fizzler](https://raw.githubusercontent.com/BEEmod/BEE2-items/master/packages/Lautaro/standing_reclined_fizzlers/resources/BEE2/items/standing_fizzler/clean/standing_fizzler.png)
+
+Custom fields:
+
+![image](https://user-images.githubusercontent.com/5349111/87888023-dfa0c700-c9de-11ea-8dc1-f783eec40f59.png)
+![image](https://user-images.githubusercontent.com/5349111/87888076-31495180-c9df-11ea-92a7-844eb2696a0f.png)
