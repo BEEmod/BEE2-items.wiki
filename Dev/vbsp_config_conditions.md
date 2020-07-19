@@ -79,9 +79,14 @@ so package conditions can choose a priority to run before or after these
 operations.
 
 
-#### `"find_panel_locs"` (-1000):
+#### `"associate_faith_plates"` (-900):
 
-Find the locations of panels, used for FaithBullseye.
+Parse through the map, collecting all faithplate segments.
+
+Tiling, instancelocs and connections must have been parsed first.
+Once complete all targets have been removed.
+
+This is done as a meta-condition to allow placing tiles we will attach to.
 
 #### `"link_cubes"` (-750):
 
@@ -102,19 +107,11 @@ redundancy, then applies all the outputs to the instances. Before this,
 connection count and inversion values are not valid. After this point,
 items may not have connections altered.
 
-#### `"static_pan"` (-100):
-
-Switches glass angled panels to static instances, if needed.
-
 #### `"set_barrier_frame_type"` (-50):
 
 Set a $type instvar on glass frame.
 
 This allows using different instances on glass and grating.
-
-#### `"mon_remove_bullseyes"` (-5):
-
-Remove bullsyes used for cameras.
 
 #### `"fix_catapult_targets"` (0):
 
@@ -131,17 +128,9 @@ Add the scripts and options for customisable elevator videos to the map.
 
 Add voice lines to the map.
 
-#### `"set_flip_panel_keyvalues"` (100):
-
-Set keyvalues on flip panels.
-
 #### `"add_fog_ents"` (100):
 
 Add the tonemap and fog controllers, based on the skybox.
-
-#### `"mon_camera_script"` (150):
-
-Write out a script containing the arguments to the camera.
 
 #### `"anti_fizz_bump"` (200):
 
@@ -163,6 +152,10 @@ Perform modifications for Aperture Tag.
 #### `"set_player_model"` (400):
 
 Set the player model in SinglePlayer.
+
+#### `"vactube_gen"` (400):
+
+Generate the vactubes, after most conditions have run.
 
 #### `"generate_fizzlers"` (500):
 
@@ -216,9 +209,12 @@ Displays text when executed, for debugging conditions.
 If the text ends with an '=', the instance will also be displayed.
 As a flag, this always evaluates as true.
 
-#### `LockingIO`:
+#### `FaithType`:
 
-This flag is no longer used.
+Determine the type of faith plate used.
+
+The value can be set to 'straight', 'straightup', 'angled',
+or 'any' to detect those types of plates.
 
 #### `FizzlerType`:
 
@@ -227,6 +223,10 @@ Check if a fizzler is the specified type name.
 #### `random`:
 
 Randomly is either true or false.
+
+#### `LockingIO`:
+
+This result is no longer used.
 
 ---------
 
@@ -381,18 +381,21 @@ Current traits:
     * `cube_ball`: Edgeless Safety Cube.
     * `cube_reflect`: Discouragment Redirection Cube.
     * `cube_franken`: FrankenTurret.
-* `coop_corridor`: A Coop exit Corridor.
-* `sp_corridor`: SP entry or exit corridor.
-* `corridor_frame`: White/black door frame.
-* `corridor_1`-`7`: The specified entry/exit corridor.
-* `elevator`: An elevator instance.
-* `entry_elevator`: Entry Elevator.
-* `exit_elevator`: Exit Elevator.
-* `entry_corridor`: Entry SP Corridor.
-* `exit_corridor`: Exit SP/Coop Corridor.
+* `preplaced`: The various pre-existing instances:
+    * `coop_corridor`: A Coop exit Corridor.
+    * `sp_corridor`: SP entry or exit corridor.
+    * `corridor_frame`: White/black door frame.
+    * `corridor_1`-`7`: The specified entry/exit corridor.
+    * `elevator`: An elevator instance.
+    * `entry_elevator`: Entry Elevator.
+    * `exit_elevator`: Exit Elevator.
+    * `entry_corridor`: Entry SP Corridor.
+    * `exit_corridor`: Exit SP/Coop Corridor.
 * `fizzler`: A fizzler item:
     * `fizzler_base`: Logic instance.
     * `fizzler_model`: Model instance.
+    * `cust_shape`: Set if the fizzler has been moved to a custom position
+      by ReshapeFizzler.
 * `locking_targ`: Target of a locking pedestal button.
 * `locking_btn`: Locking pedestal button.
 * `paint_dropper`: Gel Dropper:
@@ -419,6 +422,14 @@ the `$`.
 The operator can be any of `=`, `==`, `<`, `>`, `<=`, `>=`, `!=`.
 If omitted, the operation is assumed to be `==`.
 If only the variable name is present, it is tested as a boolean flag.
+
+#### `offsetDist`:
+
+Check if the given instance is in an offset position.
+
+This computes the distance between the instance location and the center
+of the voxel.
+The value can be the distance for an exact check, '< x', '> $var', etc.
 
 ---------
 
@@ -461,7 +472,7 @@ Check that a instance is pointed in a direction.
 The value should be either just the angle to check, or a block of
 options:
 
-- `Angle`: A unit vector (XYZ value) pointing in a direction, or some
+- `direction`: A unit vector (XYZ value) pointing in a direction, or some
     keywords: `+z`, `-y`, `N`/`S`/`E`/`W`, `up`/`down`, `floor`/`ceiling`, or `walls` for any wall side.
 - `From_dir`: The direction the unrotated instance is pointed in.
     This lets the flag check multiple directions.
@@ -470,23 +481,33 @@ options:
 
 #### `posIsSolid`:
 
-Checks to see if a wall is present at the given location.
+Checks to see if a tile is present at the given location.
 
-- `Pos` is the position of the brush, where `0 0 0` is the floor-position
+- `Pos` is the position of the tile, where `0 0 0` is the floor-position
    of the brush.
-- `Dir` is the normal the face is pointing. `(0 0 -1)` is up.
+- `Dir` is the normal the face is pointing. `(0 0 1)` is up.
+- `Pos2`: If set, checks all the tiles in a bounding box.
 - `Type` defines the type the brush must be:
-  - `Any` requires either a black or white brush.
-  - `None` means that no brush must be present.
-  - `White` requires a portalable surface.
-  - `Black` requires a non-portalable surface.
+    - `Any` requires some sort of surface.
+    - `Tile` allows a black/white tile of some kind.
+    - `None` means that no surface must be present.
+    - `White` requires a portalable surface.
+    - `Black` requires a non-portalable surface.
+    - `4x4` requires a tile that forces the 4x4 size.
+    - `1x1` requires a tile that does not force a size.
+- `Mode` specifies how the check is done, if `Pos2` is provided:
+    - `avg`/`average` (default): The tiles will be averaged together.
+    if there is an equal number of white/black tiles, black wins.
+    - `and`: The check must pass on all tiles.
+    - `or`: The check must pass on any tile.
+    - `same`: Checks to see if all tiles are the same. `Type` is ignored.
+    - `diff`/`different`: Checks to see if there are multiple tile types.
+      `Type` is ignored.
 - `SetVar` defines an instvar which will be given a value of `black`,
-  `white` or `none` to allow the result to be reused.
+  `white` or `none` depending on the average colour of tiles.
 - If `gridPos` is true, the position will be snapped so it aligns with
   the 128 grid (Useful with fizzler/light strip items).
-- `RemoveBrush`: If set to `1`, the brush will be removed if found.
-  Only do this to `EmbedFace` brushes, since it will remove the other
-  sides as well.
+- `RemoveTile`: If set to `1`, the tile will be removed if found.
 
 #### `PosIsGoo`:
 
@@ -500,7 +521,7 @@ Determine the type of a grid position.
 
 If the value is single value, that should be the type.
 Otherwise, the value should be a block with 'offset' and 'type' values.
-The offset is in block increments, with 0 0 0 equal to the mounting surface.
+The offset is in block increments, with 0 0 0 equal to the mounting voxel.
 If 'offset2' is also provided, all positions in the bounding box will
 be checked.
 
@@ -538,6 +559,27 @@ editoritems.
 #### `QuoteEvent`:
 
 Enable a quote event. The given file is the default instance.
+
+#### `SetAreaTex`:
+
+Force an area to use certain textures.
+
+This only works in styles using the clumping texture algorithm.
+
+#### `AddOutput`:
+
+Add an output from an instance to a global or local name.
+
+Values:
+
+- `output`: The output name. Can be `<ITEM_ID:activate>` or `<ITEM_ID:deactivate>`
+  to lookup that item type.
+- `target`: The name of the target entity
+- `input`: The input to give
+- `parm`: Parameters for the input
+- `delay`: Delay for the output
+- `only_once`: True to make the input last only once (overrides times)
+- `times`: The number of times to trigger the input
 
 #### `BreakableGlass`:
 
@@ -644,20 +686,24 @@ Only runs once, and then quits the condition list.
 Create a conveyor belt.
 
 * Options:
-    * `SegmentInst`: Generated at each square. (`track` is the name of the path to attach to.)
+    * `SegmentInst`: Generated at each square. (`track` is the name of the
+      path to attach to.)
     * `TrackTeleport`: Set the track points so they teleport trains to the start.
     * `Speed`: The fixup or number for the train speed.
-    * `MotionTrig`: If set, a trigger_multiple will be spawned that `EnableMotion`s
-      weighted cubes. The value is the name of the relevant filter.
+    * `MotionTrig`: If set, a trigger_multiple will be spawned that
+      `EnableMotion`s weighted cubes. The value is the name of the relevant filter.
     * `EndOutput`: Adds an output to the last track. The value is the same as
       outputs in VMFs.
     `RotateSegments`: If true (default), force segments to face in the
       direction of movement.
     * `BeamKeys`: If set, a list of keyvalues to use to generate an env_beam 
-      travelling from start to end.
-    `RailTemplate`: A template for the track sections. This is made into a non-solid
-      func_brush, combining all sections.
-    * `NoPortalFloor`: If set, add a `func_noportal_volume` on the floor under the track.
+      travelling from start to end. The origin is treated specially - X is
+      the distance from walls, y is the distance to the side, and z is the
+      height.
+    `RailTemplate`: A template for the track sections. This is made into a
+      non-solid func_brush, combining all sections.
+    * `NoPortalFloor`: If set, add a `func_noportal_volume` on the floor
+      under the track.
     * `PaintFizzler`: If set, add a paint fizzler underneath the belt.
 
 #### `CutOutTile`:
@@ -729,9 +775,10 @@ Implement the Signage item.
 
 #### `CustVactube`:
 
-Specialised result to generate vactubes from markers.
+Specialised result to parse vactubes from markers.
 
-Only runs once, and then quits the condition list.
+Only runs once, and then quits the condition list. After priority 400,
+the ents will actually be placed.
 
 ---------
 
@@ -739,11 +786,24 @@ Only runs once, and then quits the condition list.
 
 #### `GenRotatingEnt`:
 
-Generate a `func_rotating`, `func_door_rotating` or any similar entity.
+Properly setup rotating brush entities to match the instance.
 
-This uses the orientation of the instance to detemine the correct
-spawnflags to make it rotate in the correct direction. The brush
-will be 2x2x2 units large, and always set to be non-solid.
+This uses the orientation of the instance to determine the correct
+spawnflags to make it rotate in the correct direction.
+
+This can either modify an existing entity (which may be in an instance),
+or generate a new one. The generated brush will be 2x2x2 units large,
+and always set to be non-solid.
+
+For both modes:
+- `Axis`: specifies the rotation axis local to the instance.
+- `Reversed`: If set, flips the direction around.
+- `Classname`: Specifies which entity, since the spawnflags required varies.
+
+For application to an existing entity:
+- `ModifyTarget`: The local name of the entity to modify.
+
+For brush generation mode:
 
 - `Pos` and `name` are local to the
   instance, and will set the `origin` and `targetname` respectively.
@@ -766,42 +826,20 @@ Permitted entities:
    * [`func_rotating`](https://developer.valvesoftware.com/wiki/func_rotating)
    * [`momentary_rot_button`](https://developer.valvesoftware.com/wiki/momentary_rot_button)
 
-#### `_ResetGridded`:
-
-Temporary result - reset gridded state on a surface.
-
-Used for antline routers to undo ItemLightStrip's 4x4 texturing.
-This should be removed after geometry is done.
-
 #### `AlterTexture`:
 
 **Aliases:** `AlterTex`, `AlterFace`  
 
-Set the brush face at a location to a particular texture.
+Set the tile at a particular place to use a specific texture.
 
-pos is the position, relative to the instance
-  (0 0 0 is the floor-surface).
-dir is the normal of the texture.
-If gridPos is true, the position will be snapped so it aligns with
+This can only be set for an entire voxel side at once.
+
+`pos` is the position, relative to the instance (0 0 0 is the floor-surface).
+`dir` is the normal of the texture (pointing out)
+If `gridPos` is true, the position will be snapped so it aligns with
  the 128 brushes (Useful with fizzler/light strip items).
 
-tex is the texture used.
-If tex begins and ends with `<>`, certain
-textures will be used based on style:
-- `<delete>` will remove the brush entirely (it should be hollow).
-  Caution should be used to ensure no leaks occur.
-- `<special>` the brush will be given a special texture
-  like angled and flip panels.
-- `<white>` and `<black>` will use the regular textures for the
-  given color.
-- `<white-2x2>`, `<white-4x4>`, `<black-2x2>`, `<black-4x4>` will use
-  the given wall-sizes. If on floors or ceilings these always use 4x4.
-- `<2x2>` or `<4x4>` will force to the given wall-size, keeping color.
-- `<special-white>` and `<special-black>` will use a special texture
-   of the given color.
-If tex begins and ends with `[]`, it is an option in the `Textures` list.
-These are composed of a group and texture, separated by `.`. `white.wall`
-are the white wall textures; `special.goo` is the goo texture.
+`tex` is the texture to use.
 
 If `template` is set, the template should be an axis aligned cube. This
 will be rotated by the instance angles, and then the face with the same
@@ -824,7 +862,8 @@ textures as needed.
 
 Import a template VMF file, retexturing it to match orientation.
 
-It will be placed overlapping the given instance.  
+It will be placed overlapping the given instance. If no block is used, only
+ID can be specified.
 Options:
 
 - `ID`: The ID of the template to be inserted. Add visgroups to additionally
@@ -839,18 +878,12 @@ Options:
 - `replace`: A block of template material -> replacement textures.
         This is case insensitive - any texture here will not be altered
         otherwise. If the material starts with a `#`, it is instead a
-        face ID.
-- `replaceBrush`: The position of a brush to replace (`0 0 0`=the surface).
-        This brush will be removed, and overlays will be fixed to use
-        all faces with the same normal. Can alternately be a block:
-
-        - `Pos`: The position to replace.
-        - `additionalIDs`: Space-separated list of face IDs in the template
-          to also fix for overlays. The surface should have close to a
-          vertical normal, to prevent rescaling the overlay.
-        - `removeBrush`: If true, the original brush will not be removed.
-        - `transferOverlay`: Allow disabling transferring overlays to this
-          template. The IDs will be removed instead. (This can be a `$fixup`).
+        list of face IDs separated by spaces. If the result evaluates
+        to "", no change occurs. Both can be $fixups (parsed first).
+- `bindOverlay`: Bind overlays in this template to the given surface, and
+        bind overlays on a surface to surfaces in this template.
+        The value specifies the offset to the surface, where 0 0 0 is the
+        floor position. It can also be a block of multiple positions.
 - `keys`/`localkeys`: If set, a brush entity will instead be generated with
         these values. This overrides force world/detail.
         Specially-handled keys:
@@ -865,27 +898,173 @@ Options:
 - `invertVar`: If this fixup value is true, tile colour will be
         swapped to the opposite of the current force option. This applies
         after colorVar.
-- `visgroup`: Sets how visgrouped parts are handled. If `none` (default),
-        they are ignored. If `choose`, one is chosen. If a number, that
-        is the percentage chance for each visgroup to be added.
+- `visgroup`: Sets how visgrouped parts are handled. Several values are possible:
+        - A property block: Each name should match a visgroup, and the
+          value should be a block of flags that if true enables that group.
+        - 'none' (default): All extra groups are ignored.
+        - 'choose': One group is chosen randomly.
+        - a number: The percentage chance for each visgroup to be added.
 - `visgroup_force_var`: If set and True, visgroup is ignored and all groups
         are added.
+- `pickerVars`:
+        If this is set, the results of colorpickers can be read
+        out of the template. The key is the name of the picker, the value
+        is the fixup name to write to. The output is either 'white',
+        'black' or ''.
 - `outputs`: Add outputs to the brush ent. Syntax is like VMFs, and all names
         are local to the instance.
-
-#### `HollowBrush`:
-
-Hollow out the attached brush, as if EmbeddedVoxel was set.
-
-This just removes the surface if it's already an embeddedVoxel. This allows
-multiple items to embed thinly in the same block without affecting each
-other.
+- `senseOffset`: If set, colorpickers and tilesetters will be treated
+        as being offset by this amount.
 
 #### `CheckpointTrigger`:
 
-Generate a trigger underneath coop checkpoint items
+Generate a trigger underneath coop checkpoint items.
 
     
+
+#### `SetTile`:
+
+**Aliases:** `SetTiles`  
+
+Set 4x4 parts of a tile to the given values.
+
+`Offset` defines the position of the upper-left tile in the grid.
+Each `Tile` section defines a row of the positions to edit like so:
+    "Tile" "bbbb"
+    "Tile" "b..b"
+    "Tile" "b..b"
+    "Tile" "bbbb"
+If `Force` is true, the specified tiles will override any existing ones
+and create the tile if necessary.
+Otherwise they will be merged in - white/black tiles will not replace
+tiles set to nodraw or void for example.
+`chance`, if specified allows producing irregular tiles by randomly not
+changing the tile.
+
+If you need less regular placement (other orientation, precise positions)
+use a bee2_template_tilesetter in a template.
+
+Allowed tile characters:
+- `W`: White tile.
+- `w`: White 4x4 only tile.
+- `B`: Black tile.
+- `b`: Black 4x4 only tile.
+- `g`: The side/bottom of goo pits.
+- `n`: Nodraw surface.
+- `i`: Invert the tile surface, if black/white.
+- `1`: Convert to a 1x1 only tile, if a black/white tile.
+- `4`: Convert to a 4x4 only tile, if a black/white tile.
+- `.`: Void (remove the tile in this position).
+- `_` or ` `: Placeholder (don't modify this space).
+- `x`: Cutout Tile (Broken)
+- `o`: Cutout Tile (Partial)
+
+#### `addPlacementHelper`:
+
+Add a placement helper to a specific tile.
+
+`Offset` and `normal` specify the position and direction out of the surface
+the helper should be added to. If `upDir` is specified, this is the
+direction of the top of the portal.
+
+#### `SetPanelOptions`:
+
+**Aliases:** `SetPanelOpts`, `SetPanOptions`, `SetPanOpts`, `AlterPanelOptions`, `AlterPanelOpts`, `AlterPanOptions`, `AlterPanOpts`  
+
+Modify an existing panel associated with this instance.
+
+See `CreatePanel` to add new ones.
+This is used for panel-type items, allowing them to generate the correct
+brushwork regardless of the kind of tiles used on the surface.
+It can also be used to generate some flat "slabs" protruding from a surface.
+All parameters are optional, using existing values if not set.
+
+Options:
+
+- `normal`: The direction facing out of the surface. This defaults to "up".
+- `pos1`, `pos2`: The position of the tile on two diagnonally opposite
+   corners. This allows only modifying some of the tiles. These default to
+    a full tile.
+- `point`: Alternatively, individually specify each point to to produce
+   irregular shapes.
+- `type`: Change the specially handled behaviours set for the panel.
+   Available options:
+    - `NORMAL`: No special behaviour.
+    - `FLIP_BLACK`: Apply black tiles to the backside of the panel,
+      doubling it in thickness.
+    - `FLIP_INVERT`: Apply the inverse colour to the backside of the panel,
+      doubling it in thickness.
+    - `ANGLED_30`, `ANGLED_45`, `ANGLED_60`: Rotate the panel to match
+      an extended panel of these angles.
+- `thickness`: The thickness of the surface. Must be 2, 4 or 8.
+- `bevel`: If true, angle the sides. Otherwise leave them straight.
+- `nodraw_sides`: If true, apply nodraw to the sides and back instead of
+  squarebeams/backpanels materials.
+- `seal`: If enabled, nodraw tiles will be generated at the original
+  position to seal in the map.
+- `move_bullseye`: If set, this will move any bullseye target on the tile.
+  This only affects the actual trajectory, not the visual
+  (which always appears).
+- `template`: If set, additionally insert this template at the instance's
+  location, merging the brushes into this entity. This can be used for
+  irregularly-shaped tiles, clips or other extra brushes you wish to include.
+  Don't include the sections of panel you're planning to template in the
+  panel's points, or it will generate those tiles as well. Instead use a
+  tile_setter or color_picker to remove them through the template.
+- `offset`: Offset the brush in any direction. It starts flush where a
+  normal surface would be.
+- `keys`, `localkeys`: Make the panel use a brush entity with these options.
+  If not provided or the classname is set to '', the panel is generated as
+  a world brush.
+
+#### `CreatePanel`:
+
+Convert a set of tiles into a dynamic entity.
+
+See `SetPanelOptions` to add new ones.
+This is used for panel-type items, allowing them to generate the correct
+brushwork regardless of the kind of tiles used on the surface.
+It can also be used to generate some flat "slabs" protruding from a surface.
+All parameters are optional.
+
+Options:
+
+- `normal`: The direction facing out of the surface. This defaults to "up".
+- `pos1`, `pos2`: The position of the tile on two diagnonally opposite
+   corners. This allows only modifying some of the tiles. These default to
+    a full tile.
+- `type`: Instructs the panel to use some specially handled behaviours.
+   Available options:
+    - `NORMAL`: No special behaviour.
+    - `FLIP_BLACK`: Apply black tiles to the backside of the panel,
+      doubling it in thickness.
+    - `FLIP_INVERT`: Apply the inverse colour to the backside of the panel,
+      doubling it in thickness.
+    - `ANGLED_30`, `ANGLED_45`, `ANGLED_60`: Rotate the panel to match
+      an extended panel of these angles.
+- `thickness`: The thickness of the surface. Must be 2, 4 or 8.
+- `bevel`: If true, angle the sides. Otherwise leave them straight.
+- `nodraw_sides`: If true, apply nodraw to the sides and back instead of
+  squarebeams/backpanels materials.
+- `seal`: If enabled, nodraw tiles will be generated at the original
+  position to seal in the map.
+- `move_bullseye`: If set, this will move any bullseye target on the tile.
+  This only affects the actual trajectory, not the visual
+  (which always appears).
+- `template`: If set, additionally insert this template at the instance's
+  location, merging the brushes into this entity. This can be used for
+  irregularly-shaped tiles, clips or other extra brushes you wish to include.
+  Don't include the sections of panel you're planning to template in the
+  panel's points, or it will generate those tiles as well. Instead use a
+  tile_setter or color_picker to remove them through the template.
+- `offset`: Offset the brush in any direction. It starts flush where a
+  normal surface would be.
+- `keys`, `localkeys`: Make the panel use a brush entity with these options.
+  If not provided the panel is generated as a world brush.
+
+#### `TransferBullseye`:
+
+Transfer catapult targets and placement helpers from one tile to another.
 
 ---------
 
@@ -896,6 +1075,19 @@ Generate a trigger underneath coop checkpoint items
 **Aliases:** `DropperAddon`  
 
 Attach an addon to an item.
+
+#### `SetDropperOffset`:
+
+Update the position cubes will be spawned at for a dropper.
+
+#### `ChangeCubeType`:
+
+**Aliases:** `SetCubeType`  
+
+Change the cube type of a cube item
+
+This is only valid on `ITEM_BOX_DROPPER`, `ITEM_CUBE`, and instances
+marked as a custom dropperless cube.
 
 #### `CubeFilter`:
 
@@ -962,23 +1154,6 @@ Deprecated, use ChangeIOType.
 
 Deprecated, use ChangeIOType.
 
-#### `faithMods`:
-
-Modify the `trigger_catapult` that is created for `ItemFaithPlate` items.
-
-Values:
-  
-- `raise_trig`: Raise or lower the `trigger_catapult`s by this amount.
-- `angled_targ`, `angled_in`: Instance entity and input for angled plates
-- `straight_targ`, `straight_in`: Instance entity and input for
-  straight plates
-- `instvar`: A $replace value to set to either 'angled' or '
-  'straight'.
-- `enabledVar`: A `$replace` value which will be copied to the main
-  trigger's Start Disabled value (and inverted).
-- `trig_temp`: An ID for a template brush to add. This will be offset by
-  the trigger's position (in the case of the `helper` trigger).
-
 ---------
 
 ### Entities
@@ -1025,6 +1200,32 @@ Place a light for Funnel items.
 
 ---------
 
+### Faith Plates
+
+#### `setFaithAttrs`:
+
+**Aliases:** `setFaith`, `setFaithAttr`  
+
+Modify the `trigger_catapult`s used for `ItemFaithPlate` items.
+
+This can also be used to modify the catapult for bomb-type Gel Droppers.
+
+- `template`: The template used for the catapult trigger. For the additional
+  helper trigger, it will be offset upward.
+- `offset`: Allow shifting the triggers around.
+
+#### `faithMods`:
+
+This result is deprecated.
+
+The functions provided by this have been replaced by other features:
+- `FaithType` can be used to check the type of a plate.
+- `setFaithAttrs` can be used to modify the trigger.
+- Use the `comp_kv_setter` entity to add outputs or modify keyvalues
+  on the trigger(s).
+
+---------
+
 ### Fizzlers
 
 #### `ChangeFizzlerType`:
@@ -1041,8 +1242,11 @@ This allows for different placing of fizzler items.
 that represent the ends of the fizzler.
 * `up_axis` should be set to a normal vector pointing in the new 'upward'
 direction.
-* `default` is the ID of a fizzler type which should be used if no outputs
-are present.
+* If none are connected, a regular fizzler will be synthesized.
+
+The following fixup vars will be set to allow the shape to match the fizzler:
+
+* `$uses_nodraw` will be 1 if the fizzler nodraws surfaces behind it.
 
 ---------
 
@@ -1082,29 +1286,6 @@ Load a config from the item config panel onto a fixup.
 * `resultVar` is the location to store the value into.
 * If `UseTimer` is true, it uses `$timer_delay` to choose the value to use.
 * `Default` is the default value, if the config isn't found.
-
----------
-
-### I/O
-
-#### `AddOutput`:
-
-Add an output from an instance to a global or local name.
-
-Values:
-
-- `output`: The output name. Can be `<ITEM_ID:activate>` or `<ITEM_ID:deactivate>`
-  to lookup that item type.
-- `target`: The name of the target entity
-- `input`: The input to give
-- `parm`: Parameters for the input
-- `delay`: Delay for the output
-- `only_once`: True to make the input last only once (overrides times)
-- `times`: The number of times to trigger the input
-
-#### `MarkLocking`:
-
-This result is no longer used.
 
 ---------
 
@@ -1311,8 +1492,10 @@ Run the same flag multiple times with different arguments.
 
 'method' is the way the search is done - first, last, random, or all.
 'flag' is the name of the flag.
+'seed' sets the randomisation seed for this block, for the random mode.
 Each property group is a case to check - the property name is the flag
 argument, and the contents are the results to execute in that case.
+The special group "<default>" is only run if no other flag is valid.
 For 'random' mode, you can omit the flag to choose from all objects. In
 this case the flag arguments are ignored.
 
@@ -1351,13 +1534,28 @@ Options:
 
 Result for the monitor component.
 
-    
+Options:
+- bullseye_name: If possible to break this, this is the name to give the npc_bullseye.
+- bullseye_loc: This is the position to place the bullseye at.
+- bullseye_parent: This is the parent to give the bullseye.
+
+The fixup variable $is_breakable is set to True if lasers or turrets
+are present to indicate the func_breakable should be added.
 
 #### `Camera`:
 
-Result for the camera component.
+Result for the camera item.
 
-    
+Options:
+- cam_off: The position that the camera yaws around.
+- yaw_off: The offset from cam_off that the camera rotates up/down.
+- pitch_off: The offset from yaw_off that is where the sensor is.
+
+- yaw_inst: The instance to place for the yaw rotation.
+- pitch_inst: The instance to place for the up/down rotation.
+
+- yaw_range: How many degrees can the camera rotate from a forward position?
+- pitch_range: How many degrees can the camera rotate up/down?
 
 ---------
 
@@ -1374,6 +1572,22 @@ Adda single file to the map.
 ---------
 
 ### Positioning
+
+#### `ReadSurfType`:
+
+Read the type of surface at a particular location.
+
+- `Pos` is the position of the tile, where `0 0 0` is the floor-position
+   of the brush.
+- `Dir` is the normal the face is pointing. `(0 0 1)` is up.
+- `Pos2`: If set, causes the check to average the tiles in a bounding box.
+  If no tiles are present they're treated as a lack of them.
+  Otherwise the dominant colour wins, with ties treated as black.
+- `ResultVar` is the variable which is set. This will be set to
+  `black`, `white` or `none` depending on the average colour of tiles.
+- If `gridPos` is true, the position will be snapped so it aligns with
+  the 128 grid (Useful with fizzler/light strip items).
+- `RemoveTile`: If set to `1`, the tile will be removed if found.
 
 #### `SetBlock`:
 
@@ -1472,15 +1686,17 @@ The positions are local to the instance.
 
 ---------
 
-### VBSP
+### Removed
+
+#### `HollowBrush`:
+
+This result is no longer used.
+
+#### `MarkLocking`:
+
+This result is no longer used.
 
 #### `FaithBullseye`:
 
-Replace the bullseye instances with textures instead.
-
-#### `SetAreaTex`:
-
-Force an area to use certain textures.
-
-This only works in styles using the clumping texture algorithm.
+This result is no longer used.
 
