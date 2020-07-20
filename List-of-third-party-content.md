@@ -11,6 +11,10 @@ The [BEE2.4 Discord server](https://discord.gg/hnGFJrz) is now used for sharing 
 * [[BEEmod Music Changer]]
     * A tool which allows easily adding custom music to BEE2.4.
 
+* [BEE Manipulator](https://github.com/ENDERZOMBI102/BEE-manipulator)
+    * An application wich allows to install, update and manage BEE2.4 packages
+    * Allows to install and update BEE2.4 itself easily
+
 ### Discontinued
 
 * [[WASP]]
