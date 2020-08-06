@@ -14,11 +14,14 @@ It can be disabled globally by a style var.
 Remove the glass/grating info_lighting entities.
 This should be used when the border is made of brushes.
 
-## `remove_pedestal_plat` = `False` (True/False)
-Remove the PeTI-generated pedestal button platforms.
-
 ## `remove_exit_signs` = `False` (True/False)
 Remove the exit sign overlays for singleplayer.
+
+## `_tiling_template_` = `'__TILING_TEMPLATE__'` (Text)
+Change the template used for generating brushwork. 
+
+If changing this use caution and only modify texture orientations.
+DO NOT change brush shapes or positions!
 
 ## `rotate_edge` = `False` (True/False)
 Rotate squarebeams textures 90 degrees.
@@ -65,22 +68,10 @@ Set the starting sound for Flip Panel brushes.
 ## `flip_sound_stop` = `'World.a3JumpIntroRotatingPanelArrive'` (Text)
 Set the stopping sound for Flip Panel brushes.
 
-## `staticPan` (Text)
-Folder for static panels.
+## `static_pan_thickness` = `2` (Whole Number)
+Thickness of static angled panel brushes. 
 
-Instances follow the pattern `ang_type.vmf`,
-where ang = (`00`, `30`, `45`, `60`, `90`) and type=(`glass`, `surf`).
-
-## `static_pan_temp_flat` = `'BEE2_STATIC_PAN_FLAT'` (Text)
-Template used for 0-degree static panels.
-
-This should be a panel sticking slightly out of the surface.
-
-## `static_pan_temp_white` = `'BEE2_STATIC_PAN_ANGLED'` (Text)
-Template used for angled portalable static panels.
-
-## `static_pan_temp_black` = `'BEE2_STATIC_PAN_ANGLED'` (Text)
-Template used for angled non-portalable static panels.
+Must be either 2, 4 or 8.
 
 ## `dynamic_pan_temp` (Text)
 If set, replace panel func_brushes with this.
@@ -91,6 +82,15 @@ The top texture should be set to `black_wall_metal_002c`.
 The local name that the panel func_brush should parent to.
 Adding the attachment name to the parent after a comma
 automatically sets the attachment point for the brush.
+
+## `dynamic_pan_thickness` = `2` (Whole Number)
+Thickness of moveable angled panel brushes. 
+
+Must be either 2, 4 or 8.
+
+## `dynamic_pan_nodraw` = `False` (True/False)
+If set, apply nodraw to the side and bottom of dynamic 
+angled panels.
 
 ## `ind_pan_check_switching` = `'custom'` (Text)
 Specify the type of switching behaviour used in the instance.
@@ -243,9 +243,6 @@ Location of the model changer instance (if used).
 Location of global entities.
 
 A 128x128 room is added there, and logic ents are added inside.
-
-## `bee2_loc` (Text)
-(Automatic) The location of the BEE2 application.
 
 ## `game_id` = `'620'` (Text)
 (Automatic) The game's steam ID.
