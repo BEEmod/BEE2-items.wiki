@@ -93,6 +93,7 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 ## Developer Resources
 
 - [[Package Format]]
+- [[Package Basics Adding Your First Item]]
 - [[info.txt]]
 - [[editoritems.txt]]
 - [[vbsp_config]]
