@@ -1,3 +1,5 @@
+In the most recent release (BEE2.4.37.0), Cutout Tiles **are not included**.
+
 **Cutout Tile** is an item in the BEE2.4 Default Pack created by TeamSpen210.  When placed on two corners on the floor, and connected, they will generate broken tiles on the floor. They are always non portable and do not accept much gel. In Overgrown, they appear as a partially  removed floor tile.
 
 
