@@ -117,4 +117,4 @@ Things which still need to be done:
 - Add Packages page (done), individual package pages (partially done), and possibly a section here as well
 - Add pages for all items (partially done)
 - Add [[Voice Lines]] page and pages for all voice packs
-- Add [[Music]], [[Elevator Videos]] and [[Skybox]] pages
+- Add [[Elevator Videos]] and [[Skybox]] pages
