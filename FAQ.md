@@ -52,7 +52,7 @@ We do not support cracked versions of Portal 2. While BEE2.4 may still work, we 
 
 #### When is the next update for BEE2.4?
 
-TeamSpen210, the main developer of the mod, is currently working on a large rewrite of how chambers are generated. This requires updating nearly every item to be compatible, and is planned to be the main new feature of the next update. You can track the progress on that [here](https://github.com/BEEmod/BEE2.4/issues/1181).
+Version 4.38 will likely be released soon to fix some of the problems introduced in 4.37. This has no specific release date, however.
 
 <!-- Original text
 There are no set release dates for BEE2 updates. Sometimes they will be released every few weeks, and sometimes there will be months between updates. Instructions to run development versions of BEE2.4 can be found in the readme, if you want to test new features before they have been released.
