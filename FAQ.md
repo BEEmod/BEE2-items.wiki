@@ -46,9 +46,9 @@ BEE2.4 supports Portal 2 and Aperture Tag. Thinking With Time Machine support is
 
 While the point from above still stands that you shouldn't export the map to Hammer, there is an alternative solution which some mappers have started using recently. Put anything you want to add in instances, then import those into BEE as custom items. This allows you to place them directly into your Puzzlemaker map, instead of having to modify it. The process of creating custom items won't be fully described here, but you can read up on the [[package format]] and the [[custom item tutorial|itemstutorial]] to get started. If you need help with anything, feel free to ask for help in the #development channel on the [Discord server](https://discord.gg/EvC8Fku).
 
-#### I'm using a pirated/cracked version of Portal 2, why won't BEE2.4 work?
+#### I have a pirated/cracked version of Portal 2, can I use BEE2.4?
 
-We do not support cracked versions of Portal 2. If you want to use the BEE2, buy the game.
+We do not support cracked versions of Portal 2. While BEE2.4 may still work, we will not help you if you run into any problems. We highly recommend that you buy the game legally on Steam; Portal 2 only costs $10 USD by default, and is usually on sale for an even lower price.
 
 #### When is the next update for BEE2.4?
 
