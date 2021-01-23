@@ -6,7 +6,7 @@
 
 BM is capable of installing, upgrading and managing BEE2.4 and packages, and some time in the fututre will be able to create them.
 
-Written in Python 3.
+Written in Python 3.7
 
 ## Links
 
