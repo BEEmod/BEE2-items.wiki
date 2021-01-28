@@ -958,6 +958,7 @@ Allowed tile characters:
 - `_` or ` `: Placeholder (don't modify this space).
 - `x`: Cutout Tile (Broken)
 - `o`: Cutout Tile (Partial)
+
 *Note: Cutout Tiles are not currently implemented*
 
 #### `addPlacementHelper`:
