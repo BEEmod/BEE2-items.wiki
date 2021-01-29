@@ -52,15 +52,15 @@ We do not support cracked versions of Portal 2. While BEE2.4 may still work, we 
 
 #### When is the next update for BEE2.4?
 
-Version 4.38 will likely be released soon to fix some of the problems introduced in 4.37. This has no specific release date, however.
-
-<!-- Original text
 There are no set release dates for BEE2 updates. Sometimes they will be released every few weeks, and sometimes there will be months between updates. Instructions to run development versions of BEE2.4 can be found in the readme, if you want to test new features before they have been released.
--->
 	
 #### Why can't I add labels to my issues?
 
 Only [members of the BEEmod organization](https://github.com/orgs/BEEmod/people) are able to add labels. Please don't try to put tags  in the issue title, it looks bad and is just going to be edited out when the actual labels are applied.
+
+#### Will BEE2.4 be compatible with Portal 2: Community Edition, will that make any new things possible?
+
+Theoretically, P2CE would expand what is possible with BEEmod; however, the P2CE developers were unable to obtain the Puzzlemaker source code from Valve, so it won't be included. They will likely implement their own puzzlemaker from scratch at some point in the future, but it is not currently being worked on and would likely be incompatible with BEE.
 
 ## Items and Styles
 
