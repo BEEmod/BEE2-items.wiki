@@ -9,7 +9,7 @@ The [BEE2.4 Discord server](https://discord.gg/hnGFJrz) is now used for sharing 
 ## Tools
 
 * [[BEEmod Music Changer]]
-    * A tool which allows easily adding custom music to BEE2.4.
+    * A tool which allows easily adding custom music to BEE2.4
 
 * [[BEE Manipulator]]
     * An application wich allows to install, update and manage BEE2.4 packages
@@ -18,5 +18,5 @@ The [BEE2.4 Discord server](https://discord.gg/hnGFJrz) is now used for sharing 
 ### Discontinued
 
 * [[WASP]]
-    * A package creation tool used to compile packages into BPK files, and extract them.
-    * Currently in early alpha, no longer being developed.
+    * A package creation tool used to compile packages into BPK files, and extract them
+    * Currently in early alpha, no longer being developed
