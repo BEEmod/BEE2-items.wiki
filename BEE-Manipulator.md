@@ -4,9 +4,9 @@
 
 [BEE Manipulator](https://github.com/ENDERZOMBI102/BEE-manipulator) (or BM) is a third-party tool for BEE2.4. It can be used to easily install BEE2.4 and user created packages. It is being developed by [ENDERZOMBI102](https://steamcommunity.com/id/ENDERZOMBI102/).
 
-BM is capable of installing, upgrading and managing BEE2.4 and packages, and some time in the fututre will be able to create them.
+BM is capable of installing, upgrading and managing BEE2.4 and packages, ~~and some time in the future will be able to create them.~~ Feature moved to [BPM](https://github.com/ENDERZOMBI102/BEEPackageMaker).
 
-Written in Python 3.7
+Written in Python 3.8
 
 ## Links
 
