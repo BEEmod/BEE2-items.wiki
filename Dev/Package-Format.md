@@ -145,5 +145,5 @@ ItemConfigs attach to a specific item ID, and allow appending additional config 
 ## `"PackList"`
 This defines a list of files which can be packed into the map. 
 
-## `BrushTemplate`
+## [`BrushTemplate`](Templates)
 Templates are a variant of instances, which are pre-processed and may be manually imported directly into the map by the compiler. This provides several benefits - brushes may be retextured automatically based on context, and affect or be affected by other nearby items. In future, these will be automatically detected and not require a definition.

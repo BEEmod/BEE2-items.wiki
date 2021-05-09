@@ -1,5 +1,6 @@
 * [[Home]]
 * [[Package Format]]
+    * [[Templates]]
 * [[editoritems.txt]]
 * [[info.txt]]
 * [[vbsp_config]]
