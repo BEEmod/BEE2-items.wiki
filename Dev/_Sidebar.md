@@ -1,6 +1,7 @@
 * [[Home]]
 * [[Package Format]]
     * [[Templates]]
+* [[images|UI Image options]]
 * [[editoritems.txt]]
 * [[info.txt]]
 * [[vbsp_config]]
