@@ -134,6 +134,16 @@ Set the size of the sign overlays.
 ## `signPack` (Text)
 Packlist to use when `signInst` is added.
 
+## `signExitInst` (Text)
+Use an instance for a double exit sign instead of overlays.
+
+The instance is placed at the midpoint of the two overlays, and two vars
+are set:
+- $orient is set to "horizontal" or "vertical" to indicate if the pair
+  is positioned horizontally or vertically.
+- $arrow is set to "north", "south", "east" or "west" to indicate the 
+  direction the arrow should point relative to the sign.
+
 ## `broken_antline_chance` = `0.0` (Decimal Number)
 The chance an antline will be 'broken'.
 
@@ -177,6 +187,9 @@ A template for rotation and scaling for `goo_wall` textures.
 
 It should be a single brush cube - the wall is set to the same
 rotation as the matching side. (The bottom is ignored).
+
+## `generate_tidelines` = `False` (True/False)
+Generate tideline overlays around the outside of goo pits.
 
 ## `glass_floorbeam_temp` (Text)
 Template for beams in the middle of large glass floors.
@@ -243,6 +256,11 @@ Location of the model changer instance (if used).
 Location of global entities.
 
 A 128x128 room is added there, and logic ents are added inside.
+
+## `dev_mode` = `False` (True/False)
+Whether 'development mode' is enabled in the app.
+
+This enables extra outputs for assisting with package development.
 
 ## `game_id` = `'620'` (Text)
 (Automatic) The game's steam ID.

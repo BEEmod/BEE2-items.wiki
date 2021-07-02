@@ -113,12 +113,12 @@ Set a $type instvar on glass frame.
 
 This allows using different instances on glass and grating.
 
-#### `"fix_catapult_targets"` (0):
+#### `"position_exit_signs"` (-10):
 
-Set faith plate targets to transmit to clients.
+Configure exit signage.
 
-This fixes some console spam in coop, and might improve trajectories
-for faith plates.
+If "remove_exit_signs" is set, then delete them. Otherwise if "signExitInst"
+is set, overlay the specified instance on top of the sign pair.
 
 #### `"set_elev_videos"` (50):
 
@@ -243,6 +243,8 @@ The value should be the ID of a cube type, or the following special values:
 * `<any>`: Any kind of cube item
 * `<none>`: Not a cube item
 * `<companion>`: A cube marked as companion-like.
+* `<sphere>` or `<ball>`: A sphere-type cube.
+* `<reflection>` or `<reflect>`: A reflection-type cube.
 * `<dropper>`: The dropper half of a pair.
 * `<cube>`: The cube half of a pair.
 
@@ -417,11 +419,11 @@ Current traits:
 
 Checks if the $replace value matches the given value.
 
-The flag value follows the form `$start_enabled == 1`, with or without
-the `$`.
+The flag value follows the form `A == B`, with any of the three permitted
+to be variables.
 The operator can be any of `=`, `==`, `<`, `>`, `<=`, `>=`, `!=`.
 If omitted, the operation is assumed to be `==`.
-If only the variable name is present, it is tested as a boolean flag.
+If only a single value is present, it is tested as a boolean flag.
 
 #### `offsetDist`:
 
@@ -869,6 +871,9 @@ Options:
 - `ID`: The ID of the template to be inserted. Add visgroups to additionally
         add after a colon, comma-seperated (`temp_id:vis1,vis2`).
         Either section, or the whole value can be a `$fixup`.
+- `angles`: Override the instance rotation, so it is always rotated this much.
+- `rotate`: Apply the specified rotation before the instance's rotation.
+- `offset`: Offset the template from the instance's position.
 - `force`: a space-seperated list of overrides. If 'white' or 'black' is
          present, the colour of tiles will be overridden. If `invert` is
         added, white/black tiles will be swapped. If a tile size
@@ -916,6 +921,10 @@ Options:
 - `senseOffset`: If set, colorpickers and tilesetters will be treated
         as being offset by this amount.
 
+#### `MarkAntigel`:
+
+Implement the Antigel marker.
+
 #### `CheckpointTrigger`:
 
 Generate a trigger underneath coop checkpoint items.
@@ -958,8 +967,6 @@ Allowed tile characters:
 - `_` or ` `: Placeholder (don't modify this space).
 - `x`: Cutout Tile (Broken)
 - `o`: Cutout Tile (Partial)
-
-*Note: Cutout Tiles are not currently implemented*
 
 #### `addPlacementHelper`:
 
@@ -1177,7 +1184,7 @@ Options:
 Create an entity.
 
 * `keys` and `localkeys` defines the new keyvalues used.
-* `Origin` will be used to offset the given amount from the current location.
+* `origin` and `angles` are local to the instance.
 
 #### `WaterSplash`:
 
@@ -1332,8 +1339,8 @@ Values:
     `<piston_start>` will set it to the starting position, and
     `<piston_end>` will set it to the ending position of the Piston
     Platform's handles.
-- `angles`: If set, overrides the base instance angles. This does
-        not affect the offset property.
+- `rotation`: Rotate the instance by this amount.
+- `angles`: If set, overrides `rotation` and the instance angles entirely.
 - `fixup`/`localfixup`: Keyvalues in this block will be copied to the
         overlay entity.
     - If the value starts with `$`, the variable will be copied over.
@@ -1379,6 +1386,8 @@ Pass either the variable name, or a set of value->suffix pairs for a
 lookup.
 
 #### `setInstVar`:
+
+**Aliases:** `assign`  
 
 Set an instance variable to the given value.
 
@@ -1435,6 +1444,7 @@ Arguments:
 - `Output`: The name of the output, defaulting to `OnTrigger`. Ignored
     if Name is not set.
 - `Param`: The parameter for the output.
+- `AlsoOnLoad`: If output is firing on map spawn, also fire it on save load too.
 
 Alternatively pass a string VMF-style output, which only provides
 OnMapSpawn functionality.
@@ -1593,10 +1603,24 @@ Read the type of surface at a particular location.
 
 #### `SetBlock`:
 
-Set a block to the given value.
+Set a block to the given value, overwriting the existing value.
 
-This should be used only if you know what is in the position.
-The offset is in block increments, with `0 0 0` equal to the mounting surface.
+- `type` is the type of block to set:
+    * `VOID` (Outside the map)
+    * `SOLID` (Full wall cube)
+    * `EMBED` (Hollow wall cube)
+    * `AIR` (Inside the map, may be occupied by items)
+    * `OCCUPIED` (Known to be occupied by items)
+    * `PIT_SINGLE` (one-high)
+    * `PIT_TOP`
+    * `PIT_MID`
+    * `PIT_BOTTOM`
+    * `GOO_SINGLE` (one-deep goo)
+    * `GOO_TOP` (goo surface)
+    * `GOO_MID`
+    * `GOO_BOTTOM` (floor)
+- `offset` is in block increments, with `0 0 0` equal to the mounting surface.
+- If 'offset2' is also provided, all positions in the bounding box will be set.
 
 #### `forceUpright`:
 
@@ -1629,6 +1653,15 @@ Alternately it is set by `ResultVar`, and `offset` adds or subtracts to the valu
 ignored.
 `GooAdjust` means additionally if the space is goo, the distance will
 be modified so that it specifies the surface of the goo.
+
+#### `RotateInst`:
+
+Rotate the instance around an axis.
+
+If `axis` is specified, it should be a normal vector and the instance will
+be rotated `angle` degrees around it.
+Otherwise, `angle` is a pitch-yaw-roll angle which is applied.
+`around` can be a point (local, pre-rotation) which is used as the origin.
 
 ---------
 
