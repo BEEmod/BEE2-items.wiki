@@ -28,7 +28,15 @@ Some versions of BEE2.4 are more prone to leaks than others. Versions v4.37.0 th
 
 ## Analyzing and Fixing Leaks
 
-#### There are two main ways to analyze and fix a leak: analyzing it in hammer, and trial-and-error
+#### There are three main ways to analyze and fix a leak: analyzing it in hammer, and trial-and-error
+
+### Switching styles
+
+If you are using any non-clean style, you should generally start with this. This will determine whether it is a style-specific leak, or not.
+
+1. Exit Portal 2 and open the BEEmod application
+2. Change style to clean and re-export
+3. Attempt to *publish* the map. Publishing will always catch leaks, whereas building normally may not.
 
 ### Analyzing a puzzlemaker map in hammer
 
@@ -38,7 +46,7 @@ Your map, if you just tried to build it, can be found inside `steamapps/common/P
 1. Open the `.vmf` file inside [Hammer](https://developer.valvesoftware.com/wiki/Valve_Hammer_Editor)
 2. Load the pointfile from the toolbar. (If it says that the default pointfile could not be found, it is unlikely that your map leaked in the first place.)
 3. Follow the red line that appeared after loading the pointfile. Wherever it leads to/from is where the leak originated.
-4. Remove, move, or replace the item that leaked. If it didn't come from an item, try changing the style.
+4. Remove, move, or replace the item that leaked.
 
 ### Trial-And-Error in the Puzzlemaker
 
