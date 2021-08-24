@@ -14,9 +14,6 @@ It can be disabled globally by a style var.
 Remove the glass/grating info_lighting entities.
 This should be used when the border is made of brushes.
 
-## `remove_exit_signs` = `False` (True/False)
-Remove the exit sign overlays for singleplayer.
-
 ## `_tiling_template_` = `'__TILING_TEMPLATE__'` (Text)
 Change the template used for generating brushwork. 
 
@@ -143,6 +140,16 @@ are set:
   is positioned horizontally or vertically.
 - $arrow is set to "north", "south", "east" or "west" to indicate the 
   direction the arrow should point relative to the sign.
+
+## `remove_exit_signs` = `False` (True/False)
+Remove the exit sign overlays for singleplayer.
+
+This does not apply if signExitInst is set and the overlays are next to
+each other.
+
+## `remove_exit_signs_dual` = `True` (True/False)
+Remove the exit sign overlays if signExitInst is set and they're 
+next to each other.
 
 ## `broken_antline_chance` = `0.0` (Decimal Number)
 The chance an antline will be 'broken'.

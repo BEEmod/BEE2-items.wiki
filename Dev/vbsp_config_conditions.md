@@ -107,12 +107,6 @@ redundancy, then applies all the outputs to the instances. Before this,
 connection count and inversion values are not valid. After this point,
 items may not have connections altered.
 
-#### `"set_barrier_frame_type"` (-50):
-
-Set a $type instvar on glass frame.
-
-This allows using different instances on glass and grating.
-
 #### `"position_exit_signs"` (-10):
 
 Configure exit signage.
@@ -334,7 +328,8 @@ Check to see if either exit sign is present.
 Check if an Item Config Panel value matches another value.
 
 * `ID` is the ID of the group.
-* `Name` is the name of the widget.
+* `Name` is the name of the widget, or "name[timer]" to pick the value for
+  timer multi-widgets.
 * If `UseTimer` is true, it uses `$timer_delay` to choose the value to use.
 * `Value` is the value to compare to.
 
@@ -652,7 +647,7 @@ This is executed once to modify all instances.
 Create the spawn point for ATLAS in the entry corridor.
 
 It produces either an instance or the normal spawn entity. This is required since ATLAS may need to have the paint gun logic.
-The two parameters `origin` and `facing` must be set to determine the required position.
+The two parameters `origin` and `angles` must be set to determine the required position, or `facing` can be set for older files.
 If `global` is set, the spawn point will be absolute instead of relative to the current instance.
 
 #### `TagFizzler`:
@@ -698,7 +693,7 @@ Create a conveyor belt.
       outputs in VMFs.
     `RotateSegments`: If true (default), force segments to face in the
       direction of movement.
-    * `BeamKeys`: If set, a list of keyvalues to use to generate an env_beam 
+    * `BeamKeys`: If set, a list of keyvalues to use to generate an env_beam
       travelling from start to end. The origin is treated specially - X is
       the distance from walls, y is the distance to the side, and z is the
       height.
@@ -889,6 +884,7 @@ Options:
         bind overlays on a surface to surfaces in this template.
         The value specifies the offset to the surface, where 0 0 0 is the
         floor position. It can also be a block of multiple positions.
+- `alignBindOverlay`: If set, align the bindOverlay offsets to the grid.
 - `keys`/`localkeys`: If set, a brush entity will instead be generated with
         these values. This overrides force world/detail.
         Specially-handled keys:
@@ -1291,9 +1287,10 @@ This places it as a `prop_dynamic_override`.
 Load a config from the item config panel onto a fixup.
 
 * `ID` is the ID of the group.
-* `Name` is the name of the widget.
-* `resultVar` is the location to store the value into.
+* `Name` is the name of the widget, or "name[timer]" to pick the value for
+  timer multi-widgets.
 * If `UseTimer` is true, it uses `$timer_delay` to choose the value to use.
+* `resultVar` is the location to store the value into.
 * `Default` is the default value, if the config isn't found.
 
 ---------
@@ -1629,6 +1626,13 @@ Position an instance to orient upwards while keeping the normal.
 The result angle will have pitch and roll set to 0. Vertical
 instances are unaffected.
 
+#### `switchOrientation`:
+
+Apply an alternate orientation.
+
+"wall" makes the attaching surface in the -X direction, making obs rooms,
+corridors etc easier to place.
+
 #### `setAngles`:
 
 Set the orientation of an instance to a certain angle.
@@ -1655,6 +1659,8 @@ ignored.
 be modified so that it specifies the surface of the goo.
 
 #### `RotateInst`:
+
+**Aliases:** `RotateInstance`  
 
 Rotate the instance around an axis.
 
@@ -1689,12 +1695,12 @@ Two properties should be given:
 
 Any variant has a chance of weight/sum(weights) of being chosen:
 A weight of `2, 1, 1` means the first instance has a 2/4 chance of
-being chosen, and the other 2 have a 1/4 chance of being chosen.  
+being chosen, and the other 2 have a 1/4 chance of being chosen.
 The chosen variant depends on the position, direction and name of
 the instance.
 
-Alternatively, you can use `"variant" "number"` to choose from equally-weighted
-options.
+Alternatively, you can use `"variant" "number"` to choose from
+equally-weighted options.
 
 #### `RandomNum`:
 
