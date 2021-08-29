@@ -1,5 +1,12 @@
 **BTS Style** is a package in the BEE2.4 Default Pack. It contains the Behind the Scenes Style, as well the 3D Factory skybox and BTS Announcer. It is located inside of the `styles` folder.
 
+---
+
+## Notice:
+As of BEE2.4 v4.40.3, the BTS style has been removed from the default package set.
+
+---
+
 ## Contents
 
 ### Items
