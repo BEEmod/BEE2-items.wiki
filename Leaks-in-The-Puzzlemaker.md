@@ -28,7 +28,8 @@ Some versions of BEE2.4 are more prone to leaks than others. Versions v4.37.0 th
 
 ## Analyzing and Fixing Leaks
 
-#### There are three main ways to analyze and fix a leak: analyzing it in hammer, and trial-and-error
+#### There are three main ways to analyze and fix a leak: switching styles, analyzing it in hammer, and trial-and-error
+Analyzing in hammer is the most sure-fire way of finding a leak, but the other two are much faster
 
 ### Switching styles
 
