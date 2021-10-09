@@ -6,7 +6,7 @@ Most of the BEE2.4 Default Pack items were created by TeamSpen210. See [[Develop
 
 Have a question about BEE2.4? Check the [FAQ](https://github.com/BEEmod/BEE2.4/blob/master/FAQ.md), or ask on [Discord](https://discord.gg/hnGFJrz).
 
-Want to suggest an item or style, or report a bug? Please check the [BEEmod Contributing Guidelines](https://github.com/BEEmod/BEE2-items/blob/master/.github/contributing.md) and the [[list of known issues|Known Issues]] before posting. **Not following these guidelines might result in your issue getting closed and, in extreme cases, your account getting banned.**
+Want to suggest an item or style, or report a bug? Please check the [BEEmod Contributing Guidelines](https://github.com/BEEmod/.github/blob/master/contributing.md) and the [[list of known issues|Known Issues]] before posting. **Not following these guidelines might result in your issue getting closed and, in extreme cases, your account getting banned.**
 
 This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/Home#to-do) at the bottom of the page for what still needs to be done.
 
