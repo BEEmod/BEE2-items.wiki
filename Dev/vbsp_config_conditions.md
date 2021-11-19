@@ -94,6 +94,10 @@ Determine the cubes set based on instance settings.
 
 This sets data, but doesn't implement the changes.
 
+#### `"link_items"` (-300):
+
+Take the defined linked items, and actually link them together.
+
 #### `"mon_camera_link"` (-275):
 
 Link cameras to monitors.
@@ -213,6 +217,24 @@ or 'any' to detect those types of plates.
 #### `FizzlerType`:
 
 Check if a fizzler is the specified type name.
+
+#### `CheckMarker`:
+
+Check if markers are present at a position.
+
+Parameters:
+    * `name`: The name to look for. This can contain one `*` to match prefixes/suffixes.
+    * `nameVar`: If found, set this variable to the actual name.
+    * `pos`: The position to check.
+    * `pos2`: If specified, the position is a bounding box from 1 to 2.
+    * `radius`: Check markers within this distance. If this is specified, `pos2` is not permitted.
+    * `global`: If true, positions are an absolute position, ignoring this instance.
+    * `removeFound`: If true, remove the found marker. If you don't need it, this will improve
+      performance.
+    * `copyto`: Copies fixup vars from the searching instance to the one which set the
+      marker. The value is in the form `$src $dest`.
+    * `copyfrom`: Copies fixup vars from the one that set the marker to the searching instance.
+      The value is in the form `$src $dest`.
 
 #### `random`:
 
@@ -545,14 +567,6 @@ The type should be a space-seperated list of locations:
 <!------->
 ### Ungrouped Conditions
 
-#### `ChangeIOType`:
-
-Switch an item to use different inputs or outputs.
-
-Must be done before priority level -250.
-The contents are the same as that allowed in the input BEE2 block in
-editoritems.
-
 #### `QuoteEvent`:
 
 Enable a quote event. The given file is the default instance.
@@ -562,21 +576,6 @@ Enable a quote event. The given file is the default instance.
 Force an area to use certain textures.
 
 This only works in styles using the clumping texture algorithm.
-
-#### `AddOutput`:
-
-Add an output from an instance to a global or local name.
-
-Values:
-
-- `output`: The output name. Can be `<ITEM_ID:activate>` or `<ITEM_ID:deactivate>`
-  to lookup that item type.
-- `target`: The name of the target entity
-- `input`: The input to give
-- `parm`: Parameters for the input
-- `delay`: Delay for the output
-- `only_once`: True to make the input last only once (overrides times)
-- `times`: The number of times to trigger the input
 
 #### `BreakableGlass`:
 
@@ -589,6 +588,52 @@ Parameters:
 * `border_size`: Distance on borders to inset by (so the shatter effects
       appear on the border.)
 * `material`: Name of the func_breakable_surf material.
+
+#### `LinkedItem`:
+
+Marks the current instance for linkage together into a chain.
+
+At priority level -300, the sequence of similarly-marked items this links
+to is grouped together, and given fixup values to allow linking them.
+
+Every instance has `$type` set to `loop`, `start`, `mid` or `end` depending on its role.
+For each group of linked items, `$group` is set to a unique number. Then for each item, `$ind`
+is set to a unique index (starting at 1), and if it is not an endpoint `$next` is set to the
+index of the next item. This should be used by naming items `@itemtype_track_$group_$ind`, and
+then connecting that to `@itemtype_track_$group_$next`. See the Unstationary Scaffold package
+for an example usage.
+
+Parameters:
+* Group: Should be set to a unique name. All calls with this name can be
+  linked together. If not used, only this specific result call will link.
+* AllowLoop: If true, allow constructing a loop of items. In this situation, the
+  indexes will start at some item at random, and proceed around. The last will then
+  link to the first.
+* TransferIO: If true (default), all inputs and outputs are transferred to the first
+  item (index = 1). This instance can then forward the results to the other items in the group.
+* StartLogic/MidLogic/EndLogic/LoopLogic: These instances will be overlaid on the
+  instance, depending on whether it starts/ends or is in the middle of the
+  path. If the item loops, all use LoopLogic.
+* Antlines: Controls what happens to antlines linking between the items.
+  If one of the items outputs to a non-linked item, those antlines must be
+  kept. Three behaviours are available:
+  * `remove` (default): Completely remove the antlines.
+  * `keep`: Leave them untouched.
+  * `move`: Move them all to the first item.
+* EndcapInst: Special instance for Unstationary Scaffolds. If the item is
+  facing upwards, and is the end for a mostly horizontal beam it is switched
+  to this instance, and rotated to face towards the previous track.
+* endcap_free_rotate: If true, the endcap can point in any angle, otherwise
+  it points in the nearest 90 degree angle.
+
+#### `SetMarker`:
+
+Set a marker at a specific position.
+
+Parameters:
+    * `global`: If true, the position is an absolute position, ignoring this instance.
+    * `name`: A name to store to identify this marker/item.
+    * `pos`: The position or offset to use for the marker.
 
 #### `PistonPlatform`:
 
@@ -635,6 +680,13 @@ They have limited utility otherwise.
 #### `GlassHole`:
 
 Add Glass/grating holes. The value should be 'large' or 'small'.
+
+#### `UnstScaffold`:
+
+The pre-2.4.40 version of the condition used to generate Unstationary Scaffolds.
+
+This has since been swapped to use the LinkedItems result, but this is kept for package
+compatiblity.
 
 #### `AntLaser`:
 
@@ -724,9 +776,9 @@ Generate random quarter tiles, like in Destroyed or Retro maps.
 
 #### `ResizeableTrigger`:
 
-Replace two markers with a trigger brush.  
+Replace two markers with a trigger brush.
 
-This is run once to affect all of an item.  
+This is run once to affect all of an item.
 Options:
 
 * `markerInst`: <ITEM_ID:1,2> value referencing the marker instances, or a filename.
@@ -751,12 +803,6 @@ Options:
     will be set automatically.
 * `localkeys`: The same as above, except values will be changed to use
     instance-local names.
-
-#### `UnstScaffold`:
-
-The condition to generate Unstationary Scaffolds.
-
-This is executed once to modify all instances.
 
 #### `SendificatorLaser`:
 
@@ -867,7 +913,7 @@ Options:
         add after a colon, comma-seperated (`temp_id:vis1,vis2`).
         Either section, or the whole value can be a `$fixup`.
 - `angles`: Override the instance rotation, so it is always rotated this much.
-- `rotate`: Apply the specified rotation before the instance's rotation.
+- `rotation`: Apply the specified rotation before the instance's rotation.
 - `offset`: Offset the template from the instance's position.
 - `force`: a space-seperated list of overrides. If 'white' or 'black' is
          present, the colour of tiles will be overridden. If `invert` is
@@ -1295,6 +1341,37 @@ Load a config from the item config panel onto a fixup.
 
 ---------
 
+### I/O
+
+#### `AddOutput`:
+
+Add an output from an instance to a global or local name.
+
+Values:
+
+- `output`: The output name. Can be `<ITEM_ID:activate>` or `<ITEM_ID:deactivate>`
+  to lookup that item type.
+- `target`: The name of the target entity
+- `input`: The input to give
+- `parm`: Parameters for the input
+- `delay`: Delay for the output
+- `only_once`: True to make the input last only once (overrides times)
+- `times`: The number of times to trigger the input
+
+#### `ChangeIOType`:
+
+Switch an item to use different inputs or outputs.
+
+Must be done before priority level -250.
+The contents are the same as that allowed in the input BEE2 block in
+editoritems.
+
+#### `AppendIO`:
+
+Append additional inputs/outputs to an item's connection.
+
+---------
+
 ### Instance Generation
 
 #### `addGlobal`:
@@ -1343,6 +1420,23 @@ Values:
     - If the value starts with `$`, the variable will be copied over.
     - If this is present, `copy_fixup` will be disabled.
 
+#### `addShuffleGroup`:
+
+Pick from a pool of instances to randomise decoration.
+
+For each sub-condition that succeeds, a random instance is placed, with
+a fixup set to a value corresponding to the condition.
+
+Parameters:
+    - Var: The fixup variable to set on each item. This is used to tweak it
+      to match the condition.
+    - Conditions: Each value here is the value to produce if this instance
+      is required. The contents of the block is then a condition flag to
+      check.
+    - Pool: A list of instances to randomly allocate to the conditions. There
+      should be at least as many pool values as there are conditions.
+    - Seed: Value to modify the seed with before placing.
+
 #### `addCavePortrait`:
 
 A variant of AddOverlay for adding Cave Portraits.
@@ -1384,7 +1478,7 @@ lookup.
 
 #### `setInstVar`:
 
-**Aliases:** `assign`  
+**Aliases:** `assign`, `setFixupVar`  
 
 Set an instance variable to the given value.
 
@@ -1431,7 +1525,7 @@ removed.
 
 Trigger an input either on map spawn, or when a relay is triggered.
 
-Arguments:  
+Arguments:
 
 - `Input`: the input to use, either a name or an `instance:` command.
 - `Target`: If set, a local name to send commands to. Otherwise, the instance itself.
@@ -1631,7 +1725,9 @@ instances are unaffected.
 Apply an alternate orientation.
 
 "wall" makes the attaching surface in the -X direction, making obs rooms,
-corridors etc easier to place.
+corridors etc easier to build. The Z axis points in the former +X direction.
+"ceiling" flips the instance, making items such as droppers easier to build.
+The X axis remains unchanged.
 
 #### `setAngles`:
 
@@ -1669,6 +1765,9 @@ be rotated `angle` degrees around it.
 Otherwise, `angle` is a pitch-yaw-roll angle which is applied.
 `around` can be a point (local, pre-rotation) which is used as the origin.
 
+Tip: If you want to match angled panels, rotate with an axis of `0 -1 0`
+and an around value of `0 -64 -64`.
+
 ---------
 
 ### Randomisation
@@ -1688,10 +1787,11 @@ executed in order.
 This allows using a random instance from a weighted group.
 
 A suffix will be added in the form `_var4`.
-Two properties should be given:
+Two or three properties should be given:
 
 - `Number`: The number of random instances.
 - `Weights`: A comma-separated list of weights for each instance.
+- `seed`: Optional seed to disambiuate multiple options.
 
 Any variant has a chance of weight/sum(weights) of being chosen:
 A weight of `2, 1, 1` means the first instance has a 2/4 chance of

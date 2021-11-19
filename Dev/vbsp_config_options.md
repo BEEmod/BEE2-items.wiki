@@ -198,6 +198,8 @@ rotation as the matching side. (The bottom is ignored).
 ## `generate_tidelines` = `False` (True/False)
 Generate tideline overlays around the outside of goo pits.
 
+The material used is configured by `overlays.tideline`.
+
 ## `glass_floorbeam_temp` (Text)
 Template for beams in the middle of large glass floors.
 
