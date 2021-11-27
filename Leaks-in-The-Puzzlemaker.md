@@ -51,4 +51,4 @@ Your map, if you just tried to build it, can be found inside `steamapps/common/P
 
 ### Trial-And-Error in the Puzzlemaker
 
-For this method, the user must delete every item individually, and see if the map compiles after each item deletion. If it still leaks, replace the deleted item and move on to the next item.
+For this method, the user must delete every item individually, and see if the map compiles after each item deletion. If it still leaks, replace the deleted item and move on to the next item. It is best to start by removing UCP items, items near the walls of the chamber, and any items that have already been reported as broken/buggy in the issues tab.
