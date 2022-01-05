@@ -31,7 +31,7 @@ By default, collisions will be inferred from `OccupiedVoxel` definitions, using 
 * `COLLIDE_GLASS`: `GLASS`
 * `COLLIDE_BRIDGE`: `BRIDGE`
 * `COLLIDE_FIZZLER`: `FIZZLER`
-* `COLLIDE_PHYSICS`: `TEMPORARY`
+* `COLLIDE_PHYSICS`: `TEMPORARY` + `SOLID`
 * `COLLIDE_ANTLINES`: `ANTLINE`
 * `COLLIDE_EVERYTHING`: `EVERYTHING`
 
@@ -39,30 +39,26 @@ If these are not accurate, you can replace these entirely by defining a `Collisi
 ```js 
 "Collisions"
 	{
-	"sides block"
+	"BBox"
 		{
-		"BBox"
-			{
-			"Type" "SOLID ANTLINE"
-			"Pos1" "-64 -64 -32"
-			"Pos2" "-32 64 -16"
-			}
-		"BBox"
-			{
-			"Type" "SOLID ANTLINE"
-			"Pos1" "-32 -64 -32"
-			"Pos2" "64 64 -16"
-			}
+		"Type" "SOLID ANTLINE"
+		"Pos1" "-64 -64 -32"
+		"Pos2" "-32 64 -16"
 		}
-	"middle block"
+	"BBox"
 		{
-		"BBox"
-			{
-			"Type" "SOLID ANTLINE"
-			"Pos1" "-32 -64 -32"
-			"Pos2" "32 64 -16"
-			}
+		"Type" "SOLID ANTLINE"
+		"tags" "a_tag"
+		"Pos1" "-32 -64 -32"
+		"Pos2" "64 64 -16"
+		}
+	"BBox"
+		{
+		"Type" "SOLID ANTLINE"
+		"tag"  "tag one two three"
+		"Pos1" "-32 -64 -32"
+		"Pos2" "32 64 -16"
 		}
 	}
 ```
-Each block inside `Collisions` is a space-separated list of tags to apply to those bounding boxes. For items which place multiple instances like Excursion Funnels and Track Platforms, the collisions are only added for the location of the "main" instance. For resizing items like platforms and fizzlers, these must be defined using conditions.
+`Tag`/`Tags` are an optional space-separated list of tags to apply. For items which place multiple instances like Excursion Funnels and Track Platforms, the collisions are only added for the location of the "main" instance. For resizing items like platforms and fizzlers, these must be defined using conditions.
