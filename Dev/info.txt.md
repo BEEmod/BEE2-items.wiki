@@ -45,8 +45,7 @@ The concept below is taken from the Half Grate item as an easy way to describe h
 "BEE2_OVERGROWN" "half_grate_over" //        ""       ""
 "BEE2_1950s" "half_grate_50s"  //            ""       ""
 "BEE2_1980s" "half_grate_80s"  //            ""       ""
-"BEE2_PORTAL_1" "half_grate_p1" //           ""       ""
-"BEE2_BTS" "half_grate_bts"  //              ""       ""     
+"BEE2_PORTAL_1" "half_grate_p1" //           ""       ""     
 } 
 }    <---- These three closing brackets are required to split between other things such as new items additions on this file.
 }

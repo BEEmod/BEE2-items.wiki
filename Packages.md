@@ -14,7 +14,6 @@ This is a list of packages in the Default Pack as of Pre-Release 23.
 | [[Aperture Tag Items]] | `APERTURE_TAG_ITEMS` | `tagItems` |
 | [[Aperture Tag Voicelines]] | `APERTURE_TAG_VOICE` | `tagVO` |
 | [Block items](https://github.com/BEEmod/BEE2-items/wiki/Block-items-%28package%29) | `BEE2_BLOCKS` | `blocks` |
-| [BTS Style](https://github.com/BEEmod/BEE2-items/wiki/BTS-Style-%28package%29) | `BEE2_BTS` | `bts_style` |
 | [Catwalk](https://github.com/BEEmod/BEE2-items/wiki/Catwalk-%28package%29) | `BEE2_CATWALK` | `catwalk` |
 | [Clean Style](https://github.com/BEEmod/BEE2-items/wiki/Clean-Style-%28package%29) | `BEE2_CLEAN_STYLE` | `clean_style` |
 | [Conveyor](https://github.com/BEEmod/BEE2-items/wiki/Conveyor-%28package%29) | `BEE2_CONVEYOR` | `conveyor` |

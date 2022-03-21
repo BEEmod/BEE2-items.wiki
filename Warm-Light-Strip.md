@@ -2,8 +2,8 @@ The **Warm Light Strip** is an item in BEE2.4 made by BenVlodgi and Rantis. This
 
 
 ## Gallery
-![](https://cdn.discordapp.com/attachments/344658119701561355/475842003033260032/light_strip_warm.png)![](https://cdn.discordapp.com/attachments/344658119701561355/475842190753660928/heatlamp.PNG)![](https://cdn.discordapp.com/attachments/344658119701561355/475842440637710356/HeatingLights.PNG)![](https://cdn.discordapp.com/attachments/344658119701561355/475842707370278953/Heatbar.PNG)
-![](https://cdn.discordapp.com/attachments/344658119701561355/475842958185463809/Heatofthe80.PNG)
+![](https://cdn.discordapp.com/attachments/344658119701561355/475842003033260032/light_strip_warm.png)![](https://cdn.discordapp.com/attachments/344658119701561355/475842440637710356/HeatingLights.png)![](https://cdn.discordapp.com/attachments/344658119701561355/475842707370278953/Heatbar.png)
+![](https://cdn.discordapp.com/attachments/344658119701561355/475842958185463809/Heatofthe80.png)
 
 
-Clean, BTS, P1, 50's-70's, and 80's Warm Light Strip pallete icons
+Clean, P1, 50's-70's, and 80's Warm Light Strip pallete icons

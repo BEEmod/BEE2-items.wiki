@@ -13,6 +13,7 @@
 | Allow Adding Goo Mist | Adds mist particles above goo in Overgrown and Portal 1. Although this looks good, it can increase the entity count with large amounts of goo. |
 | Light Reversible Excursion Funnels | Funnels emit a small amount of light, which can cause problems with multiple reversible funnels near each other. Disable this to remove those lights. Non-reversible funnels do not have this issue. |
 | Enable Shape Framing | When more than 10 Signage connections are used, the signs will repeat. Enable this to add colored frames around repeated signages. |
+| Restart When Reaching Exit | When enabled, the map will restart when exiting the chamber, like in the default PeTI. Disable this to examine the exit corridor and elevator. |
 
 ### Specific styles only
 
@@ -20,7 +21,6 @@
 | - | - | - |
 | Goo Debris | Adds junk such as metal beams into goo. | Overgrown |
 | Door Cameras | Adds cameras above the entry and exit doors. | Clean, Portal 1 |
-| Restart When Reaching Exit | When enabled, the map will restart when exiting the chamber, like in the default PeTI. Disable this to examine the exit corridor and elevator. | All except BTS |
 | Open Enrichment Sphere | The upper parts of the enrichment sphere are missing, showing the test shaft and the sphere above. This option greatly increases compile times, however. | 1980s |
 | Flickering Overgrown Funnel | When enabled, the Overgrown Excursion Funnel will randomly shut off for a brief period of time. | Overgrown |
 | Use P1 Portal Gun | Uses the Portal 1 portal gun model and sounds in SP. It is cleaner and has different animations. | Portal 1 |

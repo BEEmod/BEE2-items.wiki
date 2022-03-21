@@ -82,7 +82,6 @@ This wiki is incomplete! See [To-do](https://github.com/BEEmod/BEE2-items/wiki/H
 
 - [[Clean]]
 - [[Overgrown]]
-- [[Behind the Scenes (BTS)|BTS]]
 - [[Portal 1]]
 
 ### [[Old Aperture]]

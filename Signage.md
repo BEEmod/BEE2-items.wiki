@@ -7,9 +7,9 @@ Signage helps indicate unseen elements or hint to solutions for puzzles.
 • Set Start Enabled to add an arrow pointing in a direction.
 • Set Start Reversed to point towards the center of the block instead.
 ### Gallery
-![](https://cdn.discordapp.com/attachments/344658119701561355/475863935200002048/signage.png)![](https://cdn.discordapp.com/attachments/344658119701561355/475864130578808852/btssignage.PNG)![](https://cdn.discordapp.com/attachments/344658119701561355/475864229539217411/Overgrown_Signage.PNG)![](https://cdn.discordapp.com/attachments/344658119701561355/475864491167318038/50s_signage.PNG)![](https://cdn.discordapp.com/attachments/344658119701561355/475864507546206218/70s.PNG)
+![](https://cdn.discordapp.com/attachments/344658119701561355/475863935200002048/signage.png)![](https://cdn.discordapp.com/attachments/344658119701561355/475864229539217411/Overgrown_Signage.png)![](https://cdn.discordapp.com/attachments/344658119701561355/475864491167318038/50s_signage.png)![](https://cdn.discordapp.com/attachments/344658119701561355/475864507546206218/70s.png)
 
-Clean, P1, & 80's, BTS, Overgrown, 50's & 60's, and lastly, 70's signage pallete icons
+Clean, P1, & 80's, Overgrown, 50's & 60's, and lastly, 70's signage pallete icons
 
 ## Connection Signage
 Allows manually placing the signage used for antline connections.

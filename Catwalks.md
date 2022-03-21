@@ -15,6 +15,6 @@ Catwalks can be placed on the floor and walls. A single catwalk on a wall will f
 ## Gallery
 
 
-![resize_vactubes](https://github.com/BEEmod/BEE2-items/blob/master/packages/catwalk/resources/BEE2/items/bts/BEE2/catwalk.png)
+![resize_vactubes](https://github.com/BEEmod/BEE2-items/blob/master/packages/catwalk/resources/BEE2/items/clean/BEE2/catwalk.png)
 
 Catwalks icon in the palette.
