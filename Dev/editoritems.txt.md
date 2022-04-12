@@ -168,7 +168,7 @@ Sound Types:
 		
 If the input `BEE2` block is present instead of the normal `CONNECTION_STANDARD` block, new-style inputs are used - the compiler dynamically combines things. All options can be put in either `BEE2` block (both are available for convenience/logical separation).
 
-### Options:
+### Input Options:
 * `Type`: Specifies how inputs behave. Can be swapped at runtime with `ChangeInputType`.
 	* `Default`: Normal PeTI, via proxy.
 	* `DUAL`: Provides both a primary and secondary input, with AND functionality.
@@ -190,18 +190,20 @@ If the input `BEE2` block is present instead of the normal `CONNECTION_STANDARD`
 	* `B`: Target the 'B' part of the item.
 	* `Both`: Target both at the same time.
 	* Not set: Target either, as set by the item defaults.
+### Output Options:  
 * `Out_Activate`, `Out_Deactivate`: `instance:` command for output (instead of `CONNECTION_STANDARD`).
 * `Timer_Sound_Pos`: If set, this is an offset from the instance. The item should have a `TimerDelay` property. From this location, tick-tock sounds will be played for the period while it is active (the sound is set in the style). 
-* `Timer_Done_Cmd`: VMF-style outputs to fire once the timer delay has elapsed. This allows resetting the item or similar behaviors. 
+* `Timer_Done_Cmd`: VMF-style outputs to fire once the timer delay has elapsed. This allows resetting the item or similar behaviors.  
 
 `_LOGIC` types are special - the instance is converted to a `math_counter`. If redundant (no inputs, outputs) the item is removed. If possible, outputs are redirected to the target (if it would cause the same effect). This is done repeatedly if needed.
 
 Dual input items do not use `$connection_count` (it's deleted). Instead they use `$conn_count_a` and `$conn_count_b`. As a special case TBeams are treated as a dual-input item, with the two channels corresponding to the two input types.
 
 ### Locking Pedestal buttons:
-This feature allows a 'reverse' IO pair fired from the target to the button. It only occurs when a 1:1 connection between a Pedestal Button and a target item. The button stays pressed until the target item `unlock`s them. It may also remotely press the button.
-* `out_lock`, `out_unlock`: The `instance:` command to press and release the button, respectively.
-* `lock_cmd`, `unlock_cmd`: VMF-style outputs to perform these operations on the pedestal button.
+This feature allows a 'reverse' IO pair fired from the target to the button. It only occurs when a 1:1 connection between a Pedestal Button and a target item exists. The button stays pressed until the target item `unlock`s them. It may also remotely press the button.
+
+* `out_lock`, `out_unlock`: Present target items, the `instance:` command to press and release the button, respectively. 
+* `lock_cmd`, `unlock_cmd`: Present on pedestal buttons, VMF-style outputs to perform these operations on the pedestal button. 
 
 
 ## Unclassed Properties
