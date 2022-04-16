@@ -63,8 +63,8 @@ Corridors are specified as a group in `info.txt` as shown below. Groups can be r
 * `config`: This specifies a configuration file in `items/` cnontaining configuration for VBSP (such as [[Conditions|vbsp_config_conditions]]).
 * `name`: The name to display for this corridor.
 * `authors`: Comma-separated list of authors for the corridor.
-* `image`: [[images|Path for screenshots]] to display for the corridor. Any number can be shown. They should be 4:3 in size and at least 256x192.
-* `icon`: [[images|Path for the icon]] to display in the corridor selector. This should ideally be 144x96. If not specified, the first screenshot is used.
+* `image`: [[Path for screenshots|images]] to display for the corridor. Any number can be shown. They should be 4:3 in size and at least 256x192.
+* `icon`: [[Path for the icon|images]] to display in the corridor selector. This should ideally be 144x96. If not specified, the first screenshot is used.
 * `DefaultIndex`: This should be specified for original corridors only - it controls which corridors are selected originally.
 * `Legacy`: Preferably don't use this, if set it uses the original orientation for the instance.
 * `Fixups`: Each fixup variable specified here is set on the corridor instance. This can be used to indicate how to configure the corridor.
