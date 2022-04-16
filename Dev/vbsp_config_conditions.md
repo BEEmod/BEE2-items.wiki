@@ -130,6 +130,10 @@ Add voice lines to the map.
 
 Add the tonemap and fog controllers, based on the skybox.
 
+#### `"make_barriers"` (150):
+
+Make barrier entities. get_tex is vbsp.get_tex.
+
 #### `"anti_fizz_bump"` (200):
 
 Create portal_bumpers and noportal_volumes surrounding fizzlers.
@@ -321,6 +325,14 @@ a voice pack with `Cave Johnson`.
 
 Checks to see if the Cave Portrait option is set for the given voice pack.
     
+
+#### `entryCorridor`:
+
+Check the selected entry corridor matches this filename.
+
+#### `entryCorridor`:
+
+Check the selected exit corridor matches this filename.
 
 #### `ifMode`:
 
@@ -576,6 +588,24 @@ Enable a quote event. The given file is the default instance.
 Force an area to use certain textures.
 
 This only works in styles using the clumping texture algorithm.
+
+#### `Collisions`:
+
+Modify conditions on the current item. Each block inside is applied one by one:
+
+- BBox: Add a new collision box for this item:
+    - type: Space-seperated list of collision types this collision will contain.
+    - tags: Space-seperated list of 'tags' to associate with these collisions.
+    - pos1, pos2: The two positions for this bounding box.
+    - off1, off2: May be repeated in any order, to apply shifts to the positions.
+      Each must have a 'dir' and 'dist' value pair. The direction is scaled by the distance,
+      then added to the position.
+- Remove: Remove bounding boxes from this item if they have all the tags specified in this value.
+    Alternatively specify "*" to remove all bounding boxes from this item.
+- TrackPlat: Add a bounding box across the whole of a track platform's movement volume. This
+    takes the same parameters as BBox, but the orientation is relative to the tracks not the
+    platform. The volume is placed relative to each track end instance, then those are combined
+    so it "sweeps" from the first to the last.
 
 #### `BreakableGlass`:
 
@@ -1135,7 +1165,7 @@ Update the position cubes will be spawned at for a dropper.
 
 **Aliases:** `SetCubeType`  
 
-Change the cube type of a cube item
+Change the cube type of a cube item.
 
 This is only valid on `ITEM_BOX_DROPPER`, `ITEM_CUBE`, and instances
 marked as a custom dropperless cube.
@@ -1270,7 +1300,7 @@ This can also be used to modify the catapult for bomb-type Gel Droppers.
 This result is deprecated.
 
 The functions provided by this have been replaced by other features:
-- `FaithType` can be used to check the type of a plate.
+- `FaithType` can be used to check the type of the plate.
 - `setFaithAttrs` can be used to modify the trigger.
 - Use the `comp_kv_setter` entity to add outputs or modify keyvalues
   on the trigger(s).
@@ -1366,9 +1396,16 @@ Must be done before priority level -250.
 The contents are the same as that allowed in the input BEE2 block in
 editoritems.
 
-#### `AppendIO`:
+#### `AppendConnInputs`:
 
-Append additional inputs/outputs to an item's connection.
+Append additional outputs to an item's connections, which are fired when inputs change.
+
+Must be done before priority level -250. This has the same format of the editoritems BEE2 block,
+but only accepts any number of the following:
+- `enable_cmd`
+- `disable_cmd`
+- `sec_enable_cmd`
+- `sec_disable_cmd`
 
 ---------
 

@@ -203,7 +203,7 @@ The material used is configured by `overlays.tideline`.
 ## `glass_floorbeam_temp` (Text)
 Template for beams in the middle of large glass floors.
 
-The template should be two brushes for the texture scaling.
+The template must be a single brush, aligned on the X axis.
 
 ## `glass_floorbeam_sep` = `2` (Whole Number)
 Number of blocks between beams.
