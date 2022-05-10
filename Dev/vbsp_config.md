@@ -47,7 +47,6 @@ In addition, there are a number of special predefined name lists (delimited by `
 * `[elevatorExit]`, `[spExit]`: Exit Elevator
 * `[spExitCorr]`, `[spEntryCorr]`: SP entry or exit corridors.
 * `[coopCorr]`: Coop exit corridors.
-* `[spExitCorrUp]`, `[spEntryCorrDown]`, `[coopCorrDown]` etc: Special variants, when corridors are placed in the floor or ceiling. The direction is the direction the player travels - Up is on the floor for entrance, the ceiling for exit.
 
 * `[indToggle]`: Antline toggle instance.
 * `[indPanCheck]`, `[indPanTimer]`: Different indicator panel types. Default PeTI doesn't do this, but these can be different instances.
