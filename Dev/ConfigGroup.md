@@ -90,3 +90,19 @@ This produces a specialised widget, allowing picking a duration value in `minute
 This is a special option. Instead of setting a specific value, this produces a dropdown which allows selecting which "version" an item is using. 
 
 * `ItemID`: Required value, the ID of the item this controls.
+
+## `Dropdown`
+
+Dropdowns allow selecting from a fixed set of values.
+
+`Options`: This block specifies the options available, where each key name is the value stored, and the value is then displayed in the UI. For example:
+
+	```keyvalues
+	"Options"
+		{
+		"-1" "Infinite"
+		"1" "One"
+		"3" "Three"
+		"5" "Five"
+		}
+	```
