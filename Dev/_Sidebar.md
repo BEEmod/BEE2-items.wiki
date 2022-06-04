@@ -4,6 +4,7 @@
     * [[Templates]]
     * [[Items|ItemObj]]
     * [[Corridors]]
+    * [[ConfigGroup]]
 * [[UI Image options|images]]
 * [[Collisions]]
 * [[editoritems.txt]]
