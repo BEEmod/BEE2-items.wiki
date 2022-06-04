@@ -24,7 +24,7 @@ Up/down indicates the direction players move to get into the map - so `sp_entry_
 
 Corridors are specified as a group in `info.txt` as shown below. Groups can be repeated in multiple packages, and are merged together.
 
-```js
+```keyvalues
 "CorridorGroup"
 	{
 	"ID" "<style_id>"

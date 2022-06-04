@@ -4,48 +4,50 @@ ConfigGroup allows for defining customisable widgets which appear in the "Item P
 
 The general layout is as follows in `info.txt`:
 
-	"ConfigGroup"
+```keyvalues
+"ConfigGroup"
+	{
+	"ID" "GROUP_ID"
+	"Name" "Name of group"
+	
+	"Widget"
 		{
-		"ID" "GROUP_ID"
-		"Name" "Name of group"
+		"ID"      "WidgetID"
+		"Type"    "checkbox"
+		"Default" "1"
+		"UseTimer" "0"
+		"Label"   "Some Option"
 		
-		"Widget"
-			{
-			"ID"      "WidgetID"
-			"Type"    "checkbox"
-			"Default" "1"
-			"UseTimer" "0"
-			"Label"   "Some Option"
-			
-			"Tooltip" "A long description of this item."
-			}
-
-		"Widget"
-			{
-			"ID"       "SecondWidgetID"
-			"Type"     "string"
-			"Label"    "Some Option"
-			"UseTimer" "1"
-			"HasInf"   "1"
-			"Default"
-				{
-				"inf" "Infinite"
-				"3" "Three"
-				"4" "Four"
-				"5" "Five"
-				"6" "Six"
-				"7" "Seven"
-				...
-				"27" "Twenty-Seven"
-				"28" "Twenty-Eight"
-				"29" "Twenty-Nine"
-				"30" "Thirty"
-				}
-			
-			"Tooltip" "A long description of this item."
-			}
-		...
+		"Tooltip" "A long description of this item."
 		}
+
+	"Widget"
+		{
+		"ID"       "SecondWidgetID"
+		"Type"     "string"
+		"Label"    "Some Option"
+		"UseTimer" "1"
+		"HasInf"   "1"
+		"Default"
+			{
+			"inf" "Infinite"
+			"3" "Three"
+			"4" "Four"
+			"5" "Five"
+			"6" "Six"
+			"7" "Seven"
+			...
+			"27" "Twenty-Seven"
+			"28" "Twenty-Eight"
+			"29" "Twenty-Nine"
+			"30" "Thirty"
+			}
+		
+		"Tooltip" "A long description of this item."
+		}
+	...
+	}
+```
 
 * `ID`: This is the ID of the group of widgets, used to organise them and access them later. If another definition shares the ID, they will be merged.
 * `Name`: A friendly name for the group to display in the UI.
@@ -97,12 +99,12 @@ Dropdowns allow selecting from a fixed set of values.
 
 `Options`: This block specifies the options available, where each key name is the value stored, and the value is then displayed in the UI. For example:
 
-	```keyvalues
-	"Options"
-		{
-		"-1" "Infinite"
-		"1" "One"
-		"3" "Three"
-		"5" "Five"
-		}
-	```
+```keyvalues
+"Options"
+	{
+	"-1" "Infinite"
+	"1" "One"
+	"3" "Three"
+	"5" "Five"
+	}
+```

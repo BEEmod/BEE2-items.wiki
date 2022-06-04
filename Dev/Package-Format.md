@@ -63,23 +63,25 @@ Many of the object types (Styles, Music, Quote Packs, Skyboxes and Elevators) sh
 ## [`"Item"`](ItemObj)
 Items define items that can appear on the palette. The `ID` matches the `Type` in `editoritems.txt`.
 
-	"Item"
+```keyvalues
+"Item"
+	{
+	"ID" "ITEM_XXX"
+	"Description" ...
+	"AllDescLast" "0"
+	"needsUnlock" "0"
+	
+	"Version"
 		{
-		"ID" "ITEM_XXX"
-		"Description" ...
-		"AllDescLast" "0"
-		"needsUnlock" "0"
-		
-		"Version"
+		"ID"   "VER_DEFAULT"
+		"Name" "Regular"
+		"Styles"
 			{
-			"ID"   "VER_DEFAULT"
-			"Name" "Regular"
-			"Styles"
-				{
-				"STYLE_ID" "folder_name"
-				}
+			"STYLE_ID" "folder_name"
 			}
 		}
+	}
+```
 
 ## `"Style"`
 
@@ -88,28 +90,30 @@ These define styles which can be chosen. This is generally paired with `Item` ov
 ## `Music`
 `Music` blocks define a specific background music, along with any additional context-specific tracks. WAV files are stored relative to `resources/sound/`, and are usually in the `music/` subfolder of that.
 
-		"Music"
+```keyvalues
+"Music"
+{
+"ID"            "VALVE_SPACE_PHASE"
+"Sample"        "p2/mainmenu/portal2_background05.ogg"
+"SoundScript"	
+	{
+	"Base" "music/blah.wav"
+	"tBeam" "music/sp_a4_tb_intro_tbin.wav"
+	"sync_funnel" "1"
+	"BounceGel"
 		{
-		"ID"            "VALVE_SPACE_PHASE"
-		"Sample"        "p2/mainmenu/portal2_background05.ogg"
-		"SoundScript"	
-			{
-			"Base" "music/blah.wav"
-			"tBeam" "music/sp_a4_tb_intro_tbin.wav"
-			"sync_funnel" "1"
-			"BounceGel"
-				{
-				"snd" "music/sp_a3_jump_intro_z1.wav"
-				"snd" "music/sp_a3_jump_intro_z1b.wav"
-				"snd" "music/sp_a3_jump_intro_z1c.wav"
-				}
-			....
-			}
-		"Children"
-			{
-			"SpeedGel" "VALVE_CAUSE_SCIENCE"
-			}
+		"snd" "music/sp_a3_jump_intro_z1.wav"
+		"snd" "music/sp_a3_jump_intro_z1b.wav"
+		"snd" "music/sp_a3_jump_intro_z1c.wav"
 		}
+	....
+	}
+"Children"
+	{
+	"SpeedGel" "VALVE_CAUSE_SCIENCE"
+	}
+}
+```
 
 * `Sample`: A short OGG version of the audio file, for preview inside the BEE2. This is saved relative to `resources/music_samp/`.
 * `Soundscript`: Specifies the music to play. Each child block is a category of audio to switch in and out. It may either be a single WAV filename, or a block of multiple names (in this case one will be randomly chosen each time it's played). Alternatively a single filename may be provided for the whole block to just define a single `Base` track.

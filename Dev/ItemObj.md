@@ -44,7 +44,7 @@ It may be the case where "contaimination" across versions is undesirable. You ca
 
 Often, the different style variations only differ slightly from each other. For this reason, a block can be provided for a style to reuse an existing definition with modifications:
 
-``` 
+```keyvalues
 	"Item"
 		{
 		"ID" "ITEM_XXX"
