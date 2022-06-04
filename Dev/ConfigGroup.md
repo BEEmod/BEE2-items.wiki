@@ -1,6 +1,6 @@
 # `ConfigGroup`
 
-ConfigGroup allows for defining customisable widgets which appear in the "Item Properties" section of the app. These let you offer config settings for items, styles, etc. They are organised into groups, which generally correspond to a package, and then you can have multiple widgets inside that. For item-specific configuration, widgets can be specified to have 30 different value sets, which are picked via the item's timer widget in the editor. In `vbsp_config` files, the chosen value can be tested using the [[`ItemConfig`|vbsp_config_conditions#ItemConfig]] flag, or by using the [[`GetItemConfig`|vbsp_config_conditions#GetItemConfig]] result to retrieve it into a `$fixup` value.
+ConfigGroup allows for defining customisable widgets which appear in the "Item Properties" section of the app. These let you offer config settings for items, styles, etc. They are organised into groups, which generally correspond to a package, and then you can have multiple widgets inside that. For item-specific configuration, widgets can be specified to have 30 different value sets, which are picked via the item's timer widget in the editor. In `vbsp_config` files, the chosen value can be tested using the [`ItemConfig`](vbsp_config_conditions#ItemConfig) flag, or by using the [`GetItemConfig`](vbsp_config_conditions#GetItemConfig) result to retrieve it into a `$fixup` value.
 
 The general layout is as follows in `info.txt`:
 
