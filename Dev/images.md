@@ -4,12 +4,14 @@ Several places in the BEE configuration allow specifying images to load for use 
 ## Source locations
 Files are checked relative to the following paths:
 
-* `resources/BEE2/` (for UI-specific resources)
+* `resources/BEE2/` (use this for UI-specific resources)
 * `resources/materials/` (VTFs also used ingame)
 * `resources/materials/models/props_map_editor/` (so that palette icons can be found)
 
+Note that depending on where you specify images, an additional subfolder may be added to help organise images - item icons are found in `BEE2/items`, styles in `BEE2/styles`, etc.
+
 ## From files
-The simplest definition is the path to a PNG or VTF resource in the package. If no extension is specified, PNGs are looked for. To read a file from another package, the form `PACK_ID:path/to/file` should be used, though the app will fall back to checking every package to allow old packages to still function.
+The simplest definition is the path to a PNG or VTF resource in the package. If no extension is specified, PNGs are looked for. To read a file from another package, the form `PACK_ID:path/to/file` should be used, though the app will fall back to checking every package to allow old packages to still function. 
 
 ## Compound images
 Using a property block, multiple source images can be specified, which will then be composited together. Each prop must be named `img`, `image` or `layer` (to allow additional types in the future). As an example, this would merge a translucent image onto a backdrop, then add a number:
