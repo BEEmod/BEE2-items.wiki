@@ -8,6 +8,7 @@
 * [[UI Image options|images]]
 * [[Collisions]]
 * [[editoritems.txt]]
+* [[Chamber Attributes|chamber_attributes]]
 * [[vbsp_config]]
     * [[Conditions|vbsp_config_conditions]]
     * [[Style Options|vbsp_config_options]]
