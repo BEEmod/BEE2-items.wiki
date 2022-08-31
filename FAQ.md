@@ -1,1 +1,1 @@
-[The FAQ has been moved.](https://github.com/BEEmod/BEE2.4/blob/master/FAQ.md)
+[The FAQ has been moved.](https://github.com/BEEmod/.github/blob/master/FAQ.md)
