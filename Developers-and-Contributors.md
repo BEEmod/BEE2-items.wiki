@@ -6,8 +6,8 @@ These are people who developed the BEE2.4 app, or parts of it.
 
 | Name | Description |
 | ---- | ---- |
-| [TeamSpen210](https://github.com/TeamSpen210) | Main developer. |
-| [BenVlodgi](https://github.com/BenVlodgi) | Original creator of BEEmod, now works on other things. |
+| [Spencer](https://github.com/TeamSpen210) ([TeamSpen210](https://steamcommunity.com/id/TeamSpen210)) | Main developer. |
+| [Benjamin Thomas Blodgett](https://github.com/BenVlodgi) ([BenVlodgi](https://github.com/BenVlodgi)) | Original creator of [BEEMod](https://github.com/BEEmod/BEEMOD) & [BEE2.2](https://github.com/BEEmod/BEE2.2), now works on [other things](https://benvlodgi.github.io/#games-mods). |
 
 ## Package Developers
 These are people who developed content for the BEE2.4 Default Pack.
@@ -15,8 +15,8 @@ These are people who developed content for the BEE2.4 Default Pack.
 <!--The main developers will usually end up adding a lot more than the contributors below, so we don't list everything they've developed, just a few examples.-->
 | Name | Description |
 | ---- | ---- |
-| [TeamSpen210](https://github.com/TeamSpen210) | Most of the items in the Default Pack. |
-| [BenVlodgi](https://github.com/BenVlodgi) | The original BEE items such as the Crusher and the High Energy Pellet items. |
+| [Spencer](https://github.com/TeamSpen210) ([TeamSpen210](https://steamcommunity.com/id/TeamSpen210)) | Most of the items in the Default Pack. |
+| [Benjamin Thomas Blodgett](https://github.com/BenVlodgi) ([BenVlodgi](https://github.com/BenVlodgi)) | The original BEE items and Aperture Tag items. |
 | [Lautaro](http://steamcommunity.com/profiles/76561198046602127/) | Variants of existing items such as the Working Coop Grates, Protruding Pedestal Button and Standing Fizzler. |
 
 ### Contributors
@@ -34,14 +34,14 @@ Additionally, the following people have created custom test elements in Hammer, 
 
 | Name | Description | First appearance of content |
 | ---- | ---- | ---- |
-| Ben Bryant (Mevious) | Developer of the Rexaura mod, created the Cube Deflector, Positronic Energy Orb and Radiative Flux Field. | Rexaura |
-| WrathOfMobius, Vordwann | Created the Conductive Plate. | Unknown |
-| LpFreaky90 | Created the Death Fizzler. | Unknown, possibly in Portal Stories: Mel or on TWP |
-| HMW | Created the Sendificator, as well as the visible Logic Gates, Warm Square Lights, Portal Magnet and Save Point. | The Sendificate series and HMW's PeTI mod |
-| FourthReaper | Created the Compressed Smoke Field, Force Deflection Field and Matter Inquisition Field. | Unknown |
-| Skotty | Created the BumbleBall and ported the High Energy Pellet and Rocket Turret to Portal 2. | ThinkingWithPortals.com |
-| Rantis | Created the editor models for the original BEE items. | Self-explanatory |
-| Carl Kenner | Created the Partial Blocks and the original Stylemod, which the BEE2 styles are based off of. | BEE2.2 |
-| Felix Griffin | Created the Physics Repulsion Field. | [This map](http://steamcommunity.com/sharedfiles/filedetails/?id=87155578) |
-| Motanum | Developer of the Aperture Tag mod, created the original Paint Gun Activation Field. | Aperture Tag |
+| Ben Bryant ([Mevious](https://steamcommunity.com/profiles/76561197970484475)) | Developer of the Rexaura mod, created the Cube Deflector, Positronic Energy Orb and Radiative Flux Field. | Rexaura |
+| WrathOfMobius, [Vordwann](https://steamcommunity.com/id/Vordwann) | Created the Conductive Plate. | Unknown |
+| Anna ([LpFreaky90](https://steamcommunity.com/id/lpfreaky90)) | Created the Death Fizzler. | [Thinking With Portals](https://www.thinking.withportals.com/view-download/?id=1727) |
+| [HMW](https://steamcommunity.com/id/portal_HMW) | Created the Sendificator, as well as the visible Logic Gates, Warm Square Lights, Portal Magnet and Save Point. | The [Sendificate](https://www.thinking.withportals.com/view-download/?id=1683) series and [HMW's PeTI mod](https://www.thinking.withportals.com/forum/topic/puzzle-creator-tech-info-hacks-and-laughs-t6168/?part=8#postid-77612) |
+| [FourthReaper](https://steamcommunity.com/id/FourthReaper) | Created the Compressed Smoke Field, Force Deflection Field and Matter Inquisition Field. | Unknown |
+| Erik ([Skotty](https://www.thinking.withportals.com/forum/profile/skotty/)) | Created the BumbleBall and ported the High Energy Pellet and Rocket Turret to Portal 2. | Thinking With Portals and his [website](http://www.erikszeug.de/?p=downloads&maincategory=12&subcategory=5) |
+| [August Loolam](http://augustloolam.com/) ([Rantis](https://steamcommunity.com/id/shad0w440)) | Created the editor models for the original BEE items. | [BEEMod](https://github.com/BEEmod/BEEMOD) |
+| [Carl Kenner](https://steamcommunity.com/profiles/76561197995944628) | Created the Partial Blocks and the original Stylemod, which the BEE2 styles are based off of. | [Style Changer](https://steamcommunity.com/workshop/discussions/-1/882953189045851829/?appid=620), [BEE2.2](https://github.com/BEEmod/BEE2.2) |
+| [Felix Griffin](https://steamcommunity.com/id/FelixGriffin) | Created the Physics Repulsion Field. | [This map](http://steamcommunity.com/sharedfiles/filedetails/?id=87155578) & [Mod](https://www.thinking.withportals.com/view-download/?id=2410)([Thread](https://www.thinking.withportals.com/forum/topic/felix-griffin-s-editor-mod-t7519/)) |
+| [Eugenio Roman](https://twitter.com/motanumr) ([Motanum](https://steamcommunity.com/id/Motanum)) | Developer of the Aperture Tag mod, created the original Paint Gun Activation Field. | [Aperture Tag: The Paint Gun Testing Initiative](https://store.steampowered.com/app/280740/Aperture_Tag_The_Paint_Gun_Testing_Initiative/) |
 | tuleby (CZ) | Created the Portalgun On/Off Buttons and the Bomb Cube | An addon pack for BEE2.4 |
