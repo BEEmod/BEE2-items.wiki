@@ -6,6 +6,10 @@
     * [[Music]]
     * [[Stylevars and Itemvars]]
     * [[Upcoming Features]]
+	* Games
+		* [[Portal 2]]
+		* [[Aperture Tag]]
+		* [[(Unsupported) TWTM|Thinking with Time Machine]]
 * Tutorials
     * [[Updating Beemod]]
     * [[BEE2.4 on Mac]]
@@ -13,6 +17,8 @@
     * [[How to create a BEE2 Brush Template]]
     * [[How to report compiler errors]]
     * [[Package Basics - Adding Your First Item|Package-Basics-Adding-Your-First-Item]]
+	* [[Srctools Installation]]
+	* [[(Not Recommended) How to Edit BEE2 Maps in Hammer|How-to-Edit-BEE2-Maps-in-Hammer]]
 * Useful Information
 	* [FAQ](https://github.com/BEEmod/.github/blob/master/FAQ.md)
 	* [Contributing Guidelines](https://github.com/BEEmod/.github/blob/master/contributing.md)
