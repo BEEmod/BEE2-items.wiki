@@ -1,4 +1,9 @@
 * [[Home]]
+* Useful Information
+	* [FAQ](https://github.com/BEEmod/.github/blob/master/FAQ.md)
+	* [Contributing Guidelines](https://github.com/BEEmod/.github/blob/master/contributing.md)
+	* [[Known Issues|Known-Issues]]
+	* [[Developers and Contributors|Developers-and-Contributors]]
 * Features
     * [[Items]]
     * [[Styles]]
@@ -19,11 +24,6 @@
     * [[Package Basics - Adding Your First Item|Package-Basics-Adding-Your-First-Item]]
 	* [[Srctools Installation]]
 	* [[(Not Recommended) How to Edit BEE2 Maps in Hammer|How-to-Edit-BEE2-Maps-in-Hammer]]
-* Useful Information
-	* [FAQ](https://github.com/BEEmod/.github/blob/master/FAQ.md)
-	* [Contributing Guidelines](https://github.com/BEEmod/.github/blob/master/contributing.md)
-	* [[Known Issues|Known-Issues]]
-	* [[Developers and Contributors|Developers-and-Contributors]]
 * Development
 	* [[Package Format]]
 		* [[info.txt|infotxt]]
