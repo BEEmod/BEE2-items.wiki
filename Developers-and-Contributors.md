@@ -18,6 +18,8 @@ These are people who developed content for the BEE2.4 Default Pack.
 | [Spencer](https://github.com/TeamSpen210) ([TeamSpen210](https://steamcommunity.com/id/TeamSpen210)) | Most of the items in the Default Pack. |
 | [Benjamin Thomas Blodgett](https://github.com/BenVlodgi) ([BenVlodgi](https://github.com/BenVlodgi)) | The original BEE items and Aperture Tag items. |
 | [Lautaro](http://steamcommunity.com/profiles/76561198046602127/) | Variants of existing items such as the Working Coop Grates, Protruding Pedestal Button and Standing Fizzler. |
+| [Luke18033](https://github.com/Luke18033) | Various fixes and organization. |
+| [Konclan](https://github.com/Konclan) | Various fixes and styling items. Maker of the Sendificator Slim, Ant Laser, and more. |
 
 ### Contributors
 These are people who developed BEE2.4 content and then submitted it to the Default Pack via a pull request.
@@ -26,6 +28,16 @@ These are people who developed BEE2.4 content and then submitted it to the Defau
 | ---- | ---- |
 | JargonJC | Added the Partial Windows. |
 | [TheDarkBomber](https://github.com/TheDarkBomber) | Added Felix Griffin's Physics Repulsion Field and the custom Closed Solid Field. |
+| [Critfish](https://github.com/Critfish) | Updated Old Aperture spheres. |
+| [Alfe5](https://github.com/Alfe5) | Added laser-cube dropper signage. |
+| [Wii2](https://github.com/The1stWii2) | Old Aperture signage. |
+| [Hugo](https://github.com/HugoBDesigner) | Icons, UI, and other small changes. |
+| [saismee](https://github.com/seagemgames) | Old Aperture editor textures. |
+| [SCIENTIST2004](https://github.com/SCIENTIST2004) | Item Icons. |
+| [Flash4433](https://github.com/Flash4433) | Item icons. |
+| [Helder Barboza](https://github.com/helderbarboza) | Item icons. |
+| [GiovanH](https://github.com/GiovanH) | Various fixes. |
+| [Zack Runkle](https://github.com/Byzarru) | Icons and app images. |
 
 Additionally, the following people have created custom test elements in Hammer, which were then ported to BEEmod, usually by TeamSpen210.
 
