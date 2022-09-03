@@ -37,7 +37,7 @@ These are people who developed BEE2.4 content and then submitted it to the Defau
 | [Flash4433](https://github.com/Flash4433) | Item icons. |
 | [Helder Barboza](https://github.com/helderbarboza) | Item icons. |
 | [GiovanH](https://github.com/GiovanH) | Various fixes. |
-| [Zack Runkle](https://github.com/Byzarru) | Icons and app images. |
+| [Zack Runkle](https://github.com/Byzarru) (Byzarru) | Icons and app images. |
 
 Additionally, the following people have created custom test elements in Hammer, which were then ported to BEEmod, usually by TeamSpen210.
 
