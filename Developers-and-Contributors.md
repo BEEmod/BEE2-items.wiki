@@ -24,8 +24,8 @@ These are people who developed BEE2.4 content and then submitted it to the Defau
 
 | Name | Description |
 | ---- | ---- |
-| JargonJC | Added the [[Partial Windows]]. |
-| [TheDarkBomber](https://github.com/TheDarkBomber) | Added Felix Griffin's [[Physics Repulsion Field]] and the custom [[Closed Solid Field]]. |
+| JargonJC | Added the Partial Windows. |
+| [TheDarkBomber](https://github.com/TheDarkBomber) | Added Felix Griffin's Physics Repulsion Field and the custom Closed Solid Field. |
 
 Additionally, the following people have created custom test elements in Hammer, which were then ported to BEEmod, usually by TeamSpen210.
 
@@ -38,8 +38,8 @@ Additionally, the following people have created custom test elements in Hammer, 
 | WrathOfMobius, Vordwann | Created the Conductive Plate. | Unknown |
 | LpFreaky90 | Created the Death Fizzler. | Unknown, possibly in Portal Stories: Mel or on TWP |
 | HMW | Created the Sendificator, as well as the visible Logic Gates, Warm Square Lights, Portal Magnet and Save Point. | The Sendificate series and HMW's PeTI mod |
-| FourthReaper | Created the [[Compressed Smoke Field]], [[Force Deflection Field]] and [[Matter Inquisition Field]]. | Unknown |
-| Skotty | Created the BumbleBall and ported the [[High Energy Pellet]] and [[Rocket Turret]] to Portal 2. | ThinkingWithPortals.com |
+| FourthReaper | Created the Compressed Smoke Field, Force Deflection Field and Matter Inquisition Field. | Unknown |
+| Skotty | Created the BumbleBall and ported the High Energy Pellet and Rocket Turret to Portal 2. | ThinkingWithPortals.com |
 | Rantis | Created the editor models for the original BEE items. | Self-explanatory |
 | Carl Kenner | Created the Partial Blocks and the original Stylemod, which the BEE2 styles are based off of. | BEE2.2 |
 | Felix Griffin | Created the Physics Repulsion Field. | [This map](http://steamcommunity.com/sharedfiles/filedetails/?id=87155578) |
