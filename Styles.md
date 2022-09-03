@@ -2,20 +2,20 @@
 
 ## Styles
 
-- [[Clean]] \- Clean chambers after GLaDOS has finished cleaning the facility.
-- [[Overgrown]] \- Plant-filled chambers like at the beginning of Portal 2, before GLaDOS was reawakened.
-- [[Portal 1]] \- Portal 1 style. Looks like the first game.
+- Clean \- Clean chambers after GLaDOS has finished cleaning the facility.
+- Overgrown \- Plant-filled chambers like at the beginning of Portal 2, before GLaDOS was reawakened.
+- Portal 1 \- Portal 1 style. Looks like the first game.
 
 ### Old Aperture Styles
 
-- [[1950s]] \- Aperture from the 1950s, like in the chapter *The Fall* in Portal 2.
-- [[1960s]] \- Aperture from the 1960s. This time period doesn't appear in Portal 2.
-- [[1970s]] \- Aperture from the 1970s, like in the chapter *The Reunion* in Portal 2.
-- [[1980s]] \- Aperture from the 1980s, like in the end of the chapter *The Reunion* in Portal 2
+- 1950s \- Aperture from the 1950s, like in the chapter *The Fall* in Portal 2.
+- 1960s \- Aperture from the 1960s. This time period doesn't appear in Portal 2.
+- 1970s \- Aperture from the 1970s, like in the chapter *The Reunion* in Portal 2.
+- 1980s \- Aperture from the 1980s, like in the end of the chapter *The Reunion* in Portal 2
 
 ## Stylevars
 
-**Main article:** [[Stylevars and Itemvars]]
+**Main article:** [[Stylevars and Itemvars|Stylevars-and-Itemvars]]
 
 Stylevars, or Style Variables, are used to configure styles.
 

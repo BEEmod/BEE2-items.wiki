@@ -1,3 +1,0 @@
-A version of Angled Blocks that permits joining around a corner nicely.
-It behaves the same as the original item.
-It is used to make chambers look professional, better, and good looking.
