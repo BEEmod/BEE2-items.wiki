@@ -1,20 +1,29 @@
 * [[Home]]
+
+***
+
 * Useful Information
 	* [FAQ](https://github.com/BEEmod/.github/blob/master/FAQ.md)
 	* [Contributing Guidelines](https://github.com/BEEmod/.github/blob/master/contributing.md)
 	* [[Known Issues|Known-Issues]]
 	* [[Developers and Contributors|Developers-and-Contributors]]
+
+***
+
 * Features
+    * Games
+        * [[Portal 2]]
+        * [[Aperture Tag]]
+        * [[(Unsupported) TWTM|Thinking with Time Machine]]
     * [[Items]]
     * [[Styles]]
     * [[Packages]]
     * [[Music]]
     * [[Stylevars and Itemvars]]
     * [[Upcoming Features]]
-	* Games
-		* [[Portal 2]]
-		* [[Aperture Tag]]
-		* [[(Unsupported) TWTM|Thinking with Time Machine]]
+
+***
+
 * Tutorials
     * [[Updating Beemod]]
     * [[BEE2.4 on Mac]]
@@ -24,6 +33,9 @@
     * [[Package Basics - Adding Your First Item|Package-Basics-Adding-Your-First-Item]]
 	* [[Srctools Installation]]
 	* [[(Not Recommended) How to Edit BEE2 Maps in Hammer|How-to-Edit-BEE2-Maps-in-Hammer]]
+
+***
+
 * Development
 	* [[Package Format]]
 		* [[info.txt|infotxt]]
