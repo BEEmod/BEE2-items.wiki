@@ -9,7 +9,11 @@ There is a special way to get a fixed angle using Model Viewer which allow us to
 1. Launch Model Viewer:  
  
 ![Image](https://user-images.githubusercontent.com/12244376/33600087-f9b10268-d986-11e7-9901-4000bbc8e972.png) 
- 
+
+Color:
+* RGB = 229, 233, 233
+* HEX = #e5e9e9
+
 2. Load the Clean version of the model and set the desired angle by dragging **Left Click** on the model, and use **Right Click** to **Zoom in/out:**   
  
 ![sin titulo](https://user-images.githubusercontent.com/12244376/33601275-7ab4a0ec-d98a-11e7-8e9e-972e291e1984.png) 
