@@ -1,6 +1,7 @@
 **To-do:** This guide is over-complicated, you don't need to decompile and recompile everything, you can just rename the files or edit the registry to change which model the camera data is associated with. Update the article with these methods.
 
 **To-do:** It's possible to use Blender to create infinite-perspective renders of things (this is what the Minecraft Wiki does for its [block renders](https://minecraft.gamepedia.com/Minecraft_Wiki:Standardized_views)). Look into this, it would probably work better than screenshotting the model.
+
 **Note:** Konclan has started work on a blender plugin for rendering icons https://github.com/BEEmod/Icon-Maker-Addon
 
 ---
