@@ -1,5 +1,5 @@
 # Image definitions
-Several places in the BEE configuration allow specifying images to load for use in the UI. These have a variety of special options for generating and combining images.
+Several places in the BEE configuration allow specifying images to load for use in the UI. These have a variety of special options for generating and combining images. Images may contain transparent components - when rendered in the UI, they are overlaid on top of the PeTI palette background color (<span style="background: rgb(229, 233, 233); width:1em; height:1em; display: inline-block; vertical-align: middle;" aria-label="square color preview"></span>).
 
 ## Source locations
 Files are checked relative to the following paths:
@@ -14,11 +14,16 @@ Note that depending on where you specify images, an additional subfolder may be 
 The simplest definition is the path to a PNG or VTF resource in the package. If no extension is specified, PNGs are looked for. To read a file from another package, the form `PACK_ID:path/to/file` should be used, though the app will fall back to checking every package to allow old packages to still function. 
 
 ## Compound images
-Using a property block, multiple source images can be specified, which will then be composited together. Each prop must be named `img`, `image` or `layer` (to allow additional types in the future). As an example, this would merge a translucent image onto a backdrop, then add a number:
+Using a property block, multiple source images can be specified, which will then be composited together. Each keyvalue is a layer, with value a filename, and the name controlling how it behaves:
+
+- `img`, `image` or `layer`: The image (with alpha) is composited onto the below layers.
+- `noalpha` or `stripalpha`: The image is placed on top, with fully opaque alpha. All lower layers are therefore ignored.
+
+As an example, this would merge a translucent image onto a backdrop, then add a number:
 ```keyvalues
 "Image"
 	{
-	"layer" "<special>:bg"
+	"layer" "<color>:FF05EE"
 	"layer" "overlays/some_overlay.vtf"
 	"layer" "num_01"
 	}
