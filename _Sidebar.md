@@ -31,8 +31,9 @@
     * [[How to create a BEE2 Brush Template]]
     * [[How to report compiler errors]]
     * [[Package Basics - Adding Your First Item|Package-Basics-Adding-Your-First-Item]]
-	* [[Srctools Installation]]
-	* [[(Not Recommended) How to Edit BEE2 Maps in Hammer|How-to-Edit-BEE2-Maps-in-Hammer]]
+    * [[Srctools Installation]]
+    * [[(Not Recommended) How to Edit BEE2 Maps in Hammer|How-to-Edit-BEE2-Maps-in-Hammer]]
+    * [[How to make palette icons|Palette Icons]]
 
 ***
 
