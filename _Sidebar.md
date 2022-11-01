@@ -44,6 +44,7 @@
 		* [[Items|Item-Obj]]
 		* [[Corridors]]
 		* [[Config Group]]
+		* [[Localisation]]
 	* [[UI Image options|UI-Images]]
 	* [[Collisions]]
 	* [[editoritems.txt|editoritemstxt]]
