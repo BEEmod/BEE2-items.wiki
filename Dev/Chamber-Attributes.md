@@ -61,7 +61,7 @@ This is an non-exhastive list of attributes used by the default packages. If mul
 * `DualPortalGun`: Set if a dual-colour Portalgun Pedestal is present.
 * `SinglePortalGun`: Set if a single-colour Portalgun Pedestal is present.
 * `AutoPortal`: Set if either Autoportal is present.
-* `PortalGunOnOff`: Implies `NeedsPortalMan`, enables the Portalgun On/Off functionality. If set, Checkpoints and exit corridors switch to using an Absolute Fizzler, and contain an orange button dissolver trigger.
+* `PortalGunOnOff`: Implies `NeedsPortalMan`, enables the Portalgun On/Off functionality.
 * `PortalGunOnOffBlue`: Set if the blue player-only Portalgun On/Off button is present.
 * `PortalGunOnOffOrange`: Set if the orange player/cube Portalgun On/Off button is present.
 * `PortalGunOnOffDissolver`: Set if the Portalgun On/Off dissolver trigger is present. This causes the fizzling trigger to be added to orange buttons.
@@ -78,6 +78,7 @@ This is an non-exhastive list of attributes used by the default packages. If mul
 * `Physler`: Set for the Physics Repulsion Field.
 * `ProLifeformSensor`: Set for the Lifeform Sensor.
 * `DeathFizzler`: Set by the Death Fizzler, in addition to `Fizzler` and `LaserField`.
+* `NeedsAbsFizz`: Set by Portalgun On/Off buttons. This causes Checkpoints and SP Exit Corridors to switch to using an Absolute Fizzler, and for checkpoints contain an orange pgun button dissolver trigger.
 
 ## Supercolliding Super Buttons
 * `FloorButton`: Set by all three variants of Super Buttons.
@@ -88,11 +89,11 @@ This is an non-exhastive list of attributes used by the default packages. If mul
 * `ButtonAcceptsBall`: Set by both the regular and Ball Buttons.
 
 ### Pellets
-* `Pellet`: Set by both the HEP Launcher and standalone Infinite HEP.
+* `Pellet`: Set by both the HEP Launcher and stand-alone Infinite HEP.
 * `PelletCatcher`: HEP Catcher.
 * `TimedPelletCatcher`: The Rexaura High Energy Pellet Catcher variant which resets automatically.
 * `PelletLauncher`: Set by the HEP Launcher.
-* `InfinitePellet`: Set by the HEP Launcher in infinite mode, and the standalone Infinite HEP.
+* `InfinitePellet`: Set by the HEP Launcher in infinite mode, and the stand-alone Infinite HEP.
 
 ### Cube attributes
 Each cube item should set a `HasName`, which is used to set many attributes automatically. In addition to this specific name, some generic names are set:
