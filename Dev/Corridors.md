@@ -60,11 +60,11 @@ Corridors are specified as a group in `info.txt` as shown below. Groups can be r
 * `ID`: This must match that of the style the corridors are used in.
 * `<kind>`: Each block defines one corridor and its type, in any order. If the orientation is omitted it defaults to `horizontal`, the direction (`entry`/`exit`) and game mode (`sp`/`coop`) must be supplied.
 * `instance`: This specifies the instance used for this corridor. It must be unique!
-* `config`: This specifies a configuration file in `items/` cnontaining configuration for VBSP (such as [[Conditions|vbsp_config_conditions]]).
+* `config`: This specifies a configuration file in `items/` containing configuration for VBSP (such as [[Conditions|vbsp_config-conditions]]).
 * `name`: The name to display for this corridor.
 * `authors`: Comma-separated list of authors for the corridor.
-* `image`: [[Path for screenshots|images]] to display for the corridor. Any number can be shown. They should be 4:3 in size and at least 256x192.
-* `icon`: [[Path for the icon|images]] to display in the corridor selector. This should ideally be 144x96. If not specified, the first screenshot is used.
+* `image`: [[Path for screenshots|UI-Images]] to display for the corridor. Any number can be shown. They should be 4:3 in size and at least 256x192.
+* `icon`: [[Path for the icon|UI-Images]] to display in the corridor selector. This should ideally be 144x96. If not specified, the first screenshot is used.
 * `DefaultIndex`: This should be specified for original corridors only - it controls which corridors are selected originally.
 * `Legacy`: Preferably don't use this, if set it uses the original orientation for the instance.
 * `Fixups`: Each fixup variable specified here is set on the corridor instance. This can be used to indicate how to configure the corridor.
