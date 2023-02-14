@@ -27,7 +27,8 @@ Corridors are specified as a group in `info.txt` as shown below. Groups can be r
 ```keyvalues
 "CorridorGroup"
 	{
-	"ID" "<style_id>"
+	"ID" "<group_id>"
+	"inherit" "<group_id>"
 	"<kind>"
 		{
 		"instance" "instances/BEE2/style/corridor_blah.vmf"
@@ -57,7 +58,8 @@ Corridors are specified as a group in `info.txt` as shown below. Groups can be r
 	}
 ```
 
-* `ID`: This must match that of the style the corridors are used in.
+* `ID`: This identifies the group of corridors. Usually this will match the ID of a style, to associate this group with that style. Otherwise, the group will not be directly visable - another group needs to use `Inherit` to make the defintions usable. This could be used to share some common corridors among styles.
+* `Inherit`: This specifies the ID of another corridor group, whose corridors will be copied to this one. Multiple can be specified.
 * `<kind>`: Each block defines one corridor and its type, in any order. If the orientation is omitted it defaults to `horizontal`, the direction (`entry`/`exit`) and game mode (`sp`/`coop`) must be supplied.
 * `instance`: This specifies the instance used for this corridor. It must be unique!
 * `config`: This specifies a configuration file in `items/` containing configuration for VBSP (such as [[Conditions|vbsp_config-conditions]]).
