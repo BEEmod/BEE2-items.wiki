@@ -11,7 +11,7 @@ Files are checked relative to the following paths:
 Note that depending on where you specify images, an additional subfolder may be added to help organise images - item icons are found in `BEE2/items`, styles in `BEE2/styles`, etc.
 
 ## From files
-The simplest definition is the path to a PNG or VTF resource in the package. If no extension is specified, PNGs are looked for. To read a file from another package, the form `PACK_ID:path/to/file` should be used, though the app will fall back to checking every package to allow old packages to still function. 
+The simplest definition is the path to a PNG or VTF resource in the package. If no extension is specified, PNGs are looked for. To read a file from another package, the form `PACK_ID:path/to/file` should be used, though the app will fall back to checking every package to allow old packages to still function. To allow for easy theming, a `file.light.png`/`file.dark.png` file will be used instead of `file.png` if specified and that theme is being used.
 
 ## Compound images
 Using a property block, multiple source images can be specified, which will then be composited together. Each keyvalue is a layer, with value a filename, and the name controlling how it behaves:
@@ -41,3 +41,9 @@ The following names load builtin resources:
 
 ## Colors
 `<rgb>`, `<color>` or `<colour>` allows using a single-colour image. After the colon, a RGB or RRGGBB hex value may be specified, a `r, g, b` decimal value, or finally a colour name from [TK's](http://tcl.tk/man/tcl8.6/TkCmd/colors.htm) list. For instance `<color>:#0E0`, `<color>:#00EE00` and `<rgb>:0, 238,0` are all equivalent.
+
+
+## Image creation tips
+
+* The background in Puzzlemaker is RGB `(229, 233, 233) = #E5E8E9`.
+* The shadow corresponds to a 50% blend of `(113, 115, 115) = #717373`.
