@@ -179,8 +179,8 @@ If the input `BEE2` block is present instead of the normal `CONNECTION_STANDARD`
 	* `DaisyChain`: Inputs are moved to the output item, and we keep our input to them as well.
 * `InvertVar`: Does it 'start enabled'? Set to `True`, `False`to always enable, `$var` to lookup, `!$var` to use the inverse of the variable.
 * `Enable_Cmd`, `Disable_Cmd`: VMF-style, required. Replaces original `CONNECTION_STANDARD` values.
-* `Sec_InvertVar`, `Sec_Enable_Cmd`, `Sec_Enable_Cmd`: Same functionality for the secondary input. The item needs to be able to handle both channels switching in the same frame.
 * `SpawnFire`: Fire the `Enable`/`Disable` command when the map starts, to initialize the item. This correctly handles an actual input being fired before the map start command fires. The value may be set to `always` to always add the output, or `dynamic` to only add it if an input is connected to the item.
+* `Sec_InvertVar`, `Sec_Enable_Cmd`, `Sec_Enable_Cmd`, `Sec_SpawnFire`: Same functionality for the secondary input.
 * `Default_Dual`: Specify how the input behaves when it doesn't have a set A/B type.
 	* `A`: Toggle the 'A' part, and ignore B.
 	* `B`: Toggle the 'B' part, and ignore A.
@@ -190,6 +190,12 @@ If the input `BEE2` block is present instead of the normal `CONNECTION_STANDARD`
 	* `B`: Target the 'B' part of the item.
 	* `Both`: Target both at the same time.
 	* Not set: Target either, as set by the item defaults.
+
+
+### Dual-Input items:
+Specifying `type DUAL` makes the item eligable to use the Input A/B system to accept two independent inputs. This replicates how Excursion Funnels operate - the special editor behaviour isn't functional for custom items.
+These items do not use `$connection_count` (it's deleted). Instead they use `$conn_count_a` and `$conn_count_b`. As a special case TBeams are treated as a dual-input item, with the two channels corresponding to the two input types. Note that the item needs to be prepared to handle both channels switching in the same frame, which can happen if both are connected to the same input.
+
 ### Output Options:  
 * `Out_Activate`, `Out_Deactivate`: `instance:` command for output (instead of `CONNECTION_STANDARD`).
 * `Timer_Sound_Pos`: If set, this is an offset from the instance. The item should have a `TimerDelay` property. From this location, tick-tock sounds will be played for the period while it is active (the sound is set in the style). 
@@ -197,7 +203,7 @@ If the input `BEE2` block is present instead of the normal `CONNECTION_STANDARD`
 
 `_LOGIC` types are special - the instance is converted to a `math_counter`. If redundant (no inputs, outputs) the item is removed. If possible, outputs are redirected to the target (if it would cause the same effect). This is done repeatedly if needed.
 
-Dual input items do not use `$connection_count` (it's deleted). Instead they use `$conn_count_a` and `$conn_count_b`. As a special case TBeams are treated as a dual-input item, with the two channels corresponding to the two input types.
+
 
 ### Locking Pedestal buttons:
 This feature allows a 'reverse' IO pair fired from the target to the button. It only occurs when a 1:1 connection between a Pedestal Button and a target item exists. The button stays pressed until the target item `unlock`s them. It may also remotely press the button.
