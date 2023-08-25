@@ -169,6 +169,11 @@ Color of lights in bottomless pits.
 These are added at in the skybox and in the map, to blend together the
 lighting. It should be set to the ambient light color.
 
+## `superposition_ghost_alpha` = `50` (Whole Number)
+The amount of transparency to give Quantum Superposition Ghost Cubes.
+
+Ranges from 0-255.
+
 ## `glass_hole_temp` (Text)
 Template used to generate glass/grating holes. This should have 
 'large' and 'small' visgroup sections. It should range from x=60-64.
@@ -267,7 +272,7 @@ Location of global entities.
 A 128x128 room is added there, and logic ents are added inside.
 
 ## `dev_mode` = `False` (True/False)
-Whether 'development mode' is enabled in the app.
+(Automatic) Whether 'development mode' is enabled in the app.
 
 This enables extra outputs for assisting with package development.
 
@@ -275,36 +280,39 @@ This enables extra outputs for assisting with package development.
 (Automatic) The game's steam ID.
 
 ## `music_instance` (Text)
-The instance for the chosen music.
+(Automatic) The instance for the chosen music.
+
+## `error_translations` = `''` (Text)
+(Automatic) Set to the `.mo` translation to use for error text.
 
 ## `music_looplen` = `0` (Whole Number)
-If set, re-trigger music after this number of seconds.
+(Automatic) If set, re-trigger music after this number of seconds.
 
 ## `music_sync_tbeam` = `False` (True/False)
-If set, funnel music syncs with the main track.
+(Automatic) If set, funnel music syncs with the main track.
 
 ## `skybox` = `'sky_black'` (Text)
-The skybox name to use for the map.
+(Automatic) The skybox name to use for the map.
 
 ## `elev_type` = `'RAND'` (Text)
-What type of elevator script to use:
+(Automatic) What type of elevator script to use:
 
 This should be set to one of `RAND`, `FORCE`, `NONE` or `BSOD`
 
 ## `elev_horiz` (Text)
-The horizontal elevator video to use.
+(Automatic) The horizontal elevator video to use.
 
 ## `elev_vert` (Text)
-The vertical elevator video to use.
+(Automatic) The vertical elevator video to use.
 
 ## `voice_id` = `'<NONE>'` (Text)
-The ID of the selected voice pack.
+(Automatic) The ID of the selected voice pack.
 
 ## `voice_char` (Text)
-Comma-separated list of characters in the pack.
+(Automatic) Comma-separated list of characters in the pack.
 
 ## `cave_port_skin` (Whole Number)
-If a Cave map, indicate which portrait to use.
+(Automatic) If a Cave map, indicate which portrait to use.
 
 * 0: 50's Cave
 * 1: 80's Cave
@@ -312,25 +320,25 @@ If a Cave map, indicate which portrait to use.
 * 3: 70's Cave with Caroline
 
 ## `voice_studio_inst` (Text)
-Instance to use for monitor backdrop.
+(Automatic) Instance to use for monitor backdrop.
 
 ## `voice_studio_inter_chance` = `0.0` (Decimal Number)
-Chance to switch to the voice character.
+(Automatic) Chance to switch to the voice character.
 
 ## `voice_studio_cam_loc`(`0 0 0`) (Vector)
-Offset for the camera in the studio.
+(Automatic) Offset for the camera in the studio.
 
 ## `voice_studio_cam_pitch` = `0.0` (Decimal Number)
-Pitch direction of the camera.
+(Automatic) Pitch direction of the camera.
 
 ## `voice_studio_cam_yaw` = `0.0` (Decimal Number)
-Yaw direction of the camera.
+(Automatic) Yaw direction of the camera.
 
 ## `voice_studio_actor` (Text)
-Indicates that an actor is in the instance.
+(Automatic) Indicates that an actor is in the instance.
 
 If set, no bullseye is output with this name in voicelines.
 
 ## `voice_studio_should_shoot` = `False` (True/False)
-Should turrets shoot at this character when shown?
+(Automatic) Should turrets shoot at this character when shown?
 

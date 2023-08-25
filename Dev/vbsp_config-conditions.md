@@ -102,6 +102,10 @@ Take the defined linked items, and actually link them together.
 
 Link cameras to monitors.
 
+#### `"legacy_scaffold_link"` (-250.0001):
+
+Apply the legacy scaffold logic.
+
 #### `"gen_item_outputs"` (-250):
 
 Create outputs for all items with connections.
@@ -330,7 +334,7 @@ Checks to see if the Cave Portrait option is set for the given voice pack.
 
 Check the selected entry corridor matches this filename.
 
-#### `entryCorridor`:
+#### `exitCorridor`:
 
 Check the selected exit corridor matches this filename.
 
@@ -536,9 +540,12 @@ Checks to see if a tile is present at the given location.
       `Type` is ignored.
 - `SetVar` defines an instvar which will be given a value of `black`,
   `white` or `none` depending on the average colour of tiles.
-- If `gridPos` is true, the position will be snapped so it aligns with
+- If `gridPos` is true, the position will be snapped, so it aligns with
   the 128 grid (Useful with fizzler/light strip items).
 - `RemoveTile`: If set to `1`, the tile will be removed if found.
+- `Debug`: If "Developer Mode" is enabled in BEE options, the location sampled will be marked
+  in the VMF. This key will be written into the comment field to assist with identifying the
+  relevant condition.
 
 #### `PosIsGoo`:
 
@@ -607,6 +614,22 @@ Modify conditions on the current item. Each block inside is applied one by one:
     platform. The volume is placed relative to each track end instance, then those are combined
     so it "sweeps" from the first to the last.
 
+#### `Error`:
+
+When executed, this causes the compilation to immediately fail with a custom message.
+
+This can be used when an item is configured in an incorrect manner.
+
+Parameters:
+    * `ID`: A `package:id` pair specifying a `TransToken` in `info.txt`, containing the actual
+      base message to display. HTML can be used to mark up things like specific keywords or fixups.
+    * `Marker`: Each of these blocks adds a highlight for a specific location in the map.
+        * `Type`: Either `voxel` (to label the whole voxel), or `point` (for a smaller location).
+        * `Offset`: Specifies the position, relative to this instance.
+    * `Parameters`: This allows substituting fixup values into the message. In this block, each
+      key is a name which should match a `{field}` in the original message. The value is then
+      substituted for that field, if present. These values will always be HTML-escaped.
+
 #### `BreakableGlass`:
 
 Adds breakable glass to the map.
@@ -634,27 +657,30 @@ then connecting that to `@itemtype_track_$group_$next`. See the Unstationary Sca
 for an example usage.
 
 Parameters:
-* Group: Should be set to a unique name. All calls with this name can be
+* `Group`: Should be set to a unique name. All calls with this name can be
   linked together. If not used, only this specific result call will link.
-* AllowLoop: If true, allow constructing a loop of items. In this situation, the
+* `AllowLoop`: If true, allow constructing a loop of items. In this situation, the
   indexes will start at some item at random, and proceed around. The last will then
   link to the first.
-* TransferIO: If true (default), all inputs and outputs are transferred to the first
+* `AllowStart`, `AllowEnd`, `AllowMid`: If false, disallows this item to be used in this role.
+  This defaults to true.
+* `TransferIO`: If true (default), all inputs and outputs are transferred to the first
   item (index = 1). This instance can then forward the results to the other items in the group.
-* StartLogic/MidLogic/EndLogic/LoopLogic: These instances will be overlaid on the
+* `StartLogic`/`MidLogic`/`EndLogic`/`LoopLogic`: These instances will be overlaid on the
   instance, depending on whether it starts/ends or is in the middle of the
-  path. If the item loops, all use LoopLogic.
-* Antlines: Controls what happens to antlines linking between the items.
+  path. If the item loops, all use LoopLogic. If `MidLogic` is not specified, an error is
+  produced if the chain is longer than 2 items.
+* `Antlines`: Controls what happens to antlines linking between the items.
   If one of the items outputs to a non-linked item, those antlines must be
   kept. Three behaviours are available:
   * `remove` (default): Completely remove the antlines.
   * `keep`: Leave them untouched.
   * `move`: Move them all to the first item.
-* EndcapInst: Special instance for Unstationary Scaffolds. If the item is
+* `EndcapInst`: Special instance for Unstationary Scaffolds. If the item is
   facing upwards, and is the end for a mostly horizontal beam it is switched
   to this instance, and rotated to face towards the previous track.
-* endcap_free_rotate: If true, the endcap can point in any angle, otherwise
-  it points in the nearest 90 degree angle.
+* `endcap_free_rotate`: If true, the endcap can point in any angle, otherwise
+  it points in the nearest 90-degree angle.
 
 #### `SetMarker`:
 
@@ -668,6 +694,51 @@ Parameters:
 #### `PistonPlatform`:
 
 Generates piston platforms with optimized logic.
+
+This does assume the item behaves similar to the original platform, and will use that VScript.
+
+The first thing this result does is determine if the piston is able to move (has inputs, or
+automatic mode is enabled). If it cannot, the entire piston can use `prop_static` props,
+so a single  "full static" instance is used. Otherwise, it will need to move, so
+`func_movelinears` must be generated. In this case, 4 pistons are generated. The ones below
+the bottom point set for the piston (if any) aren't going to move, so they can still be static.
+But the moving sections must be dynamic.
+
+So further user logic can react to the piston being static, in this case `$bottom_level` and
+`$top_level` are changed to be set to the same value - the height of the piston.
+
+Quite a number of instances are required. These can either be provided in the result
+configuration directly, or the "itemid" option can be provided. In that case, instances will
+be looked up under the `<ITEM_ID:bee2_pist_XXX>` names.
+
+Instances:
+    * `fullstatic_0` - `fullstatic_4`: A fully assembled piston at the specified height, used
+      when it will not move at all. The template below is not used, so this should be included
+      in the instance.
+    * `static_1` - `static_3`: Single piston section, below the moving ones and therefore
+      doesn't need to move. 4 isn't present since if the piston is able to move, the tip/platform
+      will always be moving.
+    * `dynamic_1` - `dynamic_4`: Single piston section, which can move and is parented to
+       `pistX`. These should probably be identical to the corresponding `static_X` instance, but
+       just movable.
+
+Parameters:
+    * `itemid`: If set, instances will be looked up on this item, as mentioned above.
+    * `has_dn_fizz`: If true, enable the VScript's Think function to enable/disable fizzler
+      triggers.
+    * `auto_var`: This should be a 0/1 (or fixup variable containing the same) to indicate if
+      the piston has automatic movement, and so cannot use the "full static" instances.
+    * `source_ent`: If sounds are used, set this to the name of an entity which is used as the
+      source location for the sounds.
+    * `snd_start`, `snd_stop`: Soundscript / raw WAV played when the piston starts/stops moving.
+    * `snd_loop`: Looping soundscript / raw WAV played while the piston moves.
+    * `speed`: Speed of the piston in units per second. Defaults to 150.
+    * `template`: Specifies a brush template ID used to generate the `func_movelinear`s. This
+       should contain brushes for collision, each with different visgroups. This is then
+       offset as required to the starting position, and tied to the appropriate entities.
+       Static parts are made `func_detail`.
+    * `visgroup_1`-`visgroup_3`, `visgroup_top`: Names of the visgroups in the template for each
+       piston segment. Defaults to `pist_1`-`pist_4`.
 
 #### `Python`:
 
@@ -728,9 +799,10 @@ This is executed once to modify all instances.
 
 Create the spawn point for ATLAS in the entry corridor.
 
-It produces either an instance or the normal spawn entity. This is required since ATLAS may need to have the paint gun logic.
-The two parameters `origin` and `angles` must be set to determine the required position, or `facing` can be set for older files.
-If `global` is set, the spawn point will be absolute instead of relative to the current instance.
+It produces either an instance or the normal spawn entity. This is required since ATLAS may
+need to have the paint gun logic. The two parameters `origin` and `angles` must be set to
+determine the required position, or `facing` can be set for older files. If `global` is set,
+the spawn point will be absolute instead of relative to the current instance.
 
 #### `TagFizzler`:
 
@@ -880,7 +952,7 @@ For brush generation mode:
 
 - `Pos` and `name` are local to the
   instance, and will set the `origin` and `targetname` respectively.
-- `Keys` are any other keyvalues to be be set.
+- `Keys` are any other keyvalues to be set.
 - `Flags` sets additional spawnflags. Multiple values may be
    separated by `+`, and will be added together.
 - `Classname` specifies which entity will be created, as well as
@@ -909,7 +981,7 @@ This can only be set for an entire voxel side at once.
 
 `pos` is the position, relative to the instance (0 0 0 is the floor-surface).
 `dir` is the normal of the texture (pointing out)
-If `gridPos` is true, the position will be snapped so it aligns with
+If `gridPos` is true, the position will be snapped, so it aligns with
  the 128 brushes (Useful with fizzler/light strip items).
 
 `tex` is the texture to use.
@@ -933,15 +1005,18 @@ textures as needed.
 
 #### `TemplateBrush`:
 
+**Aliases:** `BrushTemplate`  
+
 Import a template VMF file, retexturing it to match orientation.
 
 It will be placed overlapping the given instance. If no block is used, only
-ID can be specified.
+the ID can be specified.
 Options:
 
-- `ID`: The ID of the template to be inserted. Add visgroups to additionally
-        add after a colon, comma-seperated (`temp_id:vis1,vis2`).
-        Either section, or the whole value can be a `$fixup`.
+- `ID`: The ID of the template to be inserted. Visgroups can be specified after
+        a colon, comma-seperated (`temp_id:vis1,vis2`).
+        `$fixup` variables can be used for any part. As a convenience, if the
+        ID is totally blank this will do nothing.
 - `angles`: Override the instance rotation, so it is always rotated this much.
 - `rotation`: Apply the specified rotation before the instance's rotation.
 - `offset`: Offset the template from the instance's position.
@@ -952,7 +1027,7 @@ Options:
         be switched to that size (if not a floor/ceiling). If 'world' or
         'detail' is present, the brush will be forced to that type.
 - `replace`: A block of template material -> replacement textures.
-        This is case insensitive - any texture here will not be altered
+        This is case-insensitive - any texture here will not be altered
         otherwise. If the material starts with a `#`, it is instead a
         list of face IDs separated by spaces. If the result evaluates
         to "", no change occurs. Both can be $fixups (parsed first).
@@ -1011,19 +1086,24 @@ Set 4x4 parts of a tile to the given values.
 
 `Offset` defines the position of the upper-left tile in the grid.
 Each `Tile` section defines a row of the positions to edit like so:
-    "Tile" "bbbb"
-    "Tile" "b..b"
-    "Tile" "b..b"
-    "Tile" "bbbb"
-If `Force` is true, the specified tiles will override any existing ones
-and create the tile if necessary.
-Otherwise they will be merged in - white/black tiles will not replace
-tiles set to nodraw or void for example.
-`chance`, if specified allows producing irregular tiles by randomly not
+```c
+"SetTile"
+    {
+    "Offset" "-48 48 0"
+    "Tile" "BBBB"
+    "Tile" "B..B"
+    "Tile" "B..B"
+    "Tile" "BBBB"
+    }
+```
+* `Force`, if true, will make the specified tiles override any existing ones and
+  create the tile if necessary. Otherwise, they will be merged in - `white`/`black`
+  tiles will not replace tiles set to `nodraw` or `void` for example.
+* `chance`, if specified allows producing irregular tiles by randomly not
 changing the tile.
 
 If you need less regular placement (other orientation, precise positions)
-use a bee2_template_tilesetter in a template.
+use a `bee2_template_tilesetter` in a template.
 
 Allowed tile characters:
 - `W`: White tile.
@@ -1058,16 +1138,18 @@ See `CreatePanel` to add new ones.
 This is used for panel-type items, allowing them to generate the correct
 brushwork regardless of the kind of tiles used on the surface.
 It can also be used to generate some flat "slabs" protruding from a surface.
-All parameters are optional, using existing values if not set.
+This first finds panels, then applies the various options below if specified.
+
+Search parameters:
+- `normal`: The direction facing out of the surface. This defaults to "up".
+- `pos1`, `pos2`: Search for a panel covering the rectangle covering two
+   diagnonally opposite corners. These default to a full tile.
+- `point`: Alternatively, individually specify each point to search for panels
+   with irregular shapes.
+- `exact`: If true, only panels exactly matching the points will be found. If
+  false, any panel overlapping these will be modified.
 
 Options:
-
-- `normal`: The direction facing out of the surface. This defaults to "up".
-- `pos1`, `pos2`: The position of the tile on two diagnonally opposite
-   corners. This allows only modifying some of the tiles. These default to
-    a full tile.
-- `point`: Alternatively, individually specify each point to to produce
-   irregular shapes.
 - `type`: Change the specially handled behaviours set for the panel.
    Available options:
     - `NORMAL`: No special behaviour.
@@ -1077,8 +1159,9 @@ Options:
       doubling it in thickness.
     - `ANGLED_30`, `ANGLED_45`, `ANGLED_60`: Rotate the panel to match
       an extended panel of these angles.
+    As a convenience, the `ramp_open_XX_deg` animation values will also be accepted.
 - `thickness`: The thickness of the surface. Must be 2, 4 or 8.
-- `bevel`: If true, angle the sides. Otherwise leave them straight.
+- `bevel`: If true, angle the sides. Otherwise, leave them straight.
 - `nodraw_sides`: If true, apply nodraw to the sides and back instead of
   squarebeams/backpanels materials.
 - `seal`: If enabled, nodraw tiles will be generated at the original
@@ -1123,8 +1206,9 @@ Options:
       doubling it in thickness.
     - `ANGLED_30`, `ANGLED_45`, `ANGLED_60`: Rotate the panel to match
       an extended panel of these angles.
+    As a convenience, the `ramp_open_XX_deg` animation values will also be accepted.
 - `thickness`: The thickness of the surface. Must be 2, 4 or 8.
-- `bevel`: If true, angle the sides. Otherwise leave them straight.
+- `bevel`: If true, angle the sides. Otherwise, leave them straight.
 - `nodraw_sides`: If true, apply nodraw to the sides and back instead of
   squarebeams/backpanels materials.
 - `seal`: If enabled, nodraw tiles will be generated at the original
@@ -1165,7 +1249,7 @@ Update the position cubes will be spawned at for a dropper.
 
 **Aliases:** `SetCubeType`  
 
-Change the cube type of a cube item.
+Change the cube-type of a cube item.
 
 This is only valid on `ITEM_BOX_DROPPER`, `ITEM_CUBE`, and instances
 marked as a custom dropperless cube.
@@ -1311,7 +1395,7 @@ The functions provided by this have been replaced by other features:
 
 #### `ChangeFizzlerType`:
 
-Change the type of a fizzler. Only valid when run on the base instance.
+Change the type of the fizzler. Only valid when run on the base instance.
 
 #### `ReshapeFizzler`:
 
@@ -1633,7 +1717,7 @@ Run the same flag multiple times with different arguments.
 `method` is the way the search is done - `first`, `last`, `random`, or `all`.
 `flag` is the name of the flag.
 `seed` sets the randomisation seed for this block, for the random mode.
-Each property group is a case to check - the property name is the flag
+Each keyvalues group is a case to check - the Keyvalues name is the flag
 argument, and the contents are the results to execute in that case.
 The special group `"<default>"` is only run if no other flag is valid.
 For `random` mode, you can omit the flag to choose from all objects. In
@@ -1722,12 +1806,15 @@ Read the type of surface at a particular location.
 - `Dir` is the normal the face is pointing. `(0 0 1)` is up.
 - `Pos2`: If set, causes the check to average the tiles in a bounding box.
   If no tiles are present they're treated as a lack of them.
-  Otherwise the dominant colour wins, with ties treated as black.
+  Otherwise, the dominant colour wins, with ties treated as black.
 - `ResultVar` is the variable which is set. This will be set to
   `black`, `white` or `none` depending on the average colour of tiles.
 - If `gridPos` is true, the position will be snapped so it aligns with
   the 128 grid (Useful with fizzler/light strip items).
 - `RemoveTile`: If set to `1`, the tile will be removed if found.
+- `Debug`: If "Developer Mode" is enabled in BEE options, the location sampled will be marked
+  in the VMF. This key will be written into the comment field to assist with identifying the
+  relevant condition.
 
 #### `SetBlock`:
 
@@ -1788,7 +1875,7 @@ The value is stored in the `$var` specified by the property value.
 Alternately it is set by `ResultVar`, and `offset` adds or subtracts to the value.
 `GooCollide` means that it will stop when goo is found, otherwise it is
 ignored.
-`GooAdjust` means additionally if the space is goo, the distance will
+`GooAdjust` means additionally if the space is GOO, the distance will
 be modified so that it specifies the surface of the goo.
 
 #### `RotateInst`:
@@ -1801,6 +1888,8 @@ If `axis` is specified, it should be a normal vector and the instance will
 be rotated `angle` degrees around it.
 Otherwise, `angle` is a pitch-yaw-roll angle which is applied.
 `around` can be a point (local, pre-rotation) which is used as the origin.
+
+As a convenience, the `ramp_open_XX_deg` animations are also permitted in axis mode.
 
 Tip: If you want to match angled panels, rotate with an axis of `0 -1 0`
 and an around value of `0 -64 -64`.
@@ -1843,18 +1932,27 @@ equally-weighted options.
 
 Generate a random number and save in a fixup value.
 
-If 'decimal' is true, the value will contain decimals. 'max' and 'min' are
-inclusive. 'ResultVar' is the variable the result will be saved in.
-If 'seed' is set, it will be used to keep the value constant across
-map recompiles. This should be unique.
+Parameters:
+
+- `decimal`: If true, the value will contain decimals, otherwise it is integer only.
+- `ResultVar` is the `$fixup` variable the result will be saved in.
+- `seed`: If this is set, it will be used to keep the value constant across map recompiles.
+   This should be unique to this use of `RandomVec`.
+- `min`, `max` etc: These are used to define the range to generate (inclusive). If the min
+   and max are equal that number will always be used instead.
 
 #### `RandomVec`:
 
-A modification to RandomNum which generates a random vector instead.
+A variant of `RandomNum` which generates a random vector instead.
 
-`decimal`, `seed` and `ResultVar` work like RandomNum. `min_x`, `max_y` etc
-are used to define the boundaries. If the min and max are equal that number
-will be always used instead.
+Parameters:
+
+- `decimal`: If true, the value will contain decimals, otherwise it is integer only.
+- `ResultVar` is the `$fixup` variable the result will be saved in.
+- `seed`: If this is set, it will be used to keep the value constant across map recompiles.
+   This should be unique to this use of `RandomVec`.
+- `min_x`, `max_y` etc: These are used to define the range to generate (inclusive). If the min
+   and max are equal that number will always be used instead.
 
 #### `randomShift`:
 
