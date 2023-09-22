@@ -86,7 +86,7 @@ The format is very simple:
 		"Option Name" "Value"
 		}
 
-[[List of all options|vbsp_config_options]]
+[[List of all options|vbsp_config options]]
 
 # Conditions
 Conditions are the primary means of modifying items and instances. Conditions effectively work like basic IF statements, where Flags refer to the various conditions required to succeed, and Results define the outcome. The syntax is:  
