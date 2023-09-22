@@ -124,7 +124,7 @@ All of the toplevel Flags must evaluate to true for the condition to be executed
 
 Two special results are the `Condition` and `Switch` results. `Condition` tests a sub-condition after the parent succeeds. This allows for trees of decisions to be performed. `Switch` tests a single flag with multiple configurations, and exectutes different results for each.  As a special case, `Condition`, `ElseCondition`, `Switch` and `ElseSwitch` can be placed on the same level as a `Result` block to reduce excessive indentation in files. The `Else` form triggers if the condition fails instead.
 
-See the [[list of all Conditions|vbsp_config_conditions]] for config options.
+See the [[list of all Conditions|vbsp_config conditions]] for config options.
 
 ## Metaconditions
 
