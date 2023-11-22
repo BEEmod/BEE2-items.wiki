@@ -38,6 +38,7 @@
 ***
 
 * Development
+	* [[Weekly Builds|weekly-builds]]
 	* [[Package Format]]
 		* [[info.txt|infotxt]]
 		* [[Templates]]
