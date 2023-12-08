@@ -42,9 +42,10 @@ Here is a detailed step by step guide.
 ### 5. Enable sound effects
    * For that you will need a copy of FFmpeg
    * You will need to put these in the lib-32 and/or lib-64/ folders (if you are in the BEE2.4 Folder).
-     * Download the [32-bit](https://github.com/sudo-nautilus/FFmpeg-Builds-Win32/releases) 
-     * Or [64-bit](https://github.com/BtbN/FFmpeg-Builds/releases) builds (winXX-lgpl-shared)
+     * Download the [32-bit](https://github.com/sudo-nautilus/FFmpeg-Builds-Win32/releases) (win32-lgpl-shared) 
+     * Or [64-bit](https://github.com/BtbN/FFmpeg-Builds/releases) builds (win64-lgpl-shared)
    * Then copy the contents of the bin folder into the appropriate lib-XX folder mentioned. 
+   * You can try adding the linix64-lgpl-shared if you are on linux but as far as i have seen sound on linux is not working jet
 ### 6. Update the submodules
    * Here just run `git submodule update --init`
 ### 7. Run the pyinstaller
