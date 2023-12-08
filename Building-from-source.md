@@ -28,7 +28,7 @@ Here is a detailed step by step guide.
    * For that go copy the main github repo link (so `https://github.com/BEEmod/BEE2.4`)
    * Then clone the repo (you can also download the zip on the main github repo)
      * Run `git clone --recurse-submodules https://github.com/BEEmod/BEE2.4.git` for the main repo
-     * Alternatively you can run `git clone -b dev --recurse-submodules https://github.com/BEEmod/BEE2.4.git` the get the dev branch
+     * Alternatively you can run `git clone -b dev --recurse-submodules https://github.com/BEEmod/BEE2.4.git` to get the dev branch
 ### 3. Fix a problem for later
    * Here you will need to rename or delete the geocable.py that is not working correctly right now (and is not required anyway)
      * So on Linux run `mv BEE2.4/hammeraddons/transforms/geocable.py BEE2.4/hammeraddons/transforms/geocable.py.disabeled` 
