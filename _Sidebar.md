@@ -34,6 +34,7 @@
     * [[Srctools Installation]]
     * [[(Not Recommended) How to Edit BEE2 Maps in Hammer|How-to-Edit-BEE2-Maps-in-Hammer]]
     * [[How to make palette icons|Palette Icons]]
+    * [[A detailed guide to build from source|Building-from-source]]
 
 ***
 
