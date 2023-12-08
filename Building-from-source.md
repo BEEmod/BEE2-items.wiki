@@ -6,10 +6,10 @@ Here is a detailed step by step guide.
 [Download Dependency's](#4-download-dependencys)  
 [Sound Effects](#5-enable-sound-effects)  
 [Update Submodules](#6-update-the-submodules)  
-[Run Pyinstaller](7-run-the-pyinstaller)  
-[Add BEE Items](8-add-items-to-bee)  
-[Linux Puzzlemaker Fix](9-fix-puzzle-maker-on-linux)  
-[Run BEE 2](10-run-bee2)  
+[Run Pyinstaller](#7-run-the-pyinstaller)  
+[Add BEE Items](#8-add-items-to-bee)  
+[Linux Puzzlemaker Fix](#9-fix-puzzle-maker-on-linux)  
+[Run BEE 2](#10-run-bee2)  
 
 ### 1. Grab Python
 - On Linux   
