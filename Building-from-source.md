@@ -76,4 +76,4 @@ Here is a detailed step by step guide.
      * You can also use this command for that `cp "$HOME/.local/share/Steam/ubuntu12_32/steamapps/content/app_620/depot_661/bin/linux32/filesystem_stdio.so" "$HOME/.local/share/Steam/steamapps/common/Portal 2/bin/linux32/filesystem_stdio.so"`
 ### 10. Run Bee2
    * Finally go back to the BEE2.4/dist/64bit/BEE2/ folder and run the BEE2 file (or 32bit if you used that)
-   * At this point you can do any use BEE2 as you expect it to like setting presets and exporting to portal 2 
+   * At this point you can do any use BEE2 as you expect it to. For example you can set presets and export your setup to portal 2 (Or other suported games like aperture tag)
