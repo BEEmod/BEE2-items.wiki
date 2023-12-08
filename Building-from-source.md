@@ -8,7 +8,7 @@ Here is a detailed step by step guide.
 [Update Submodules](#6-update-the-submodules)  
 [Run Pyinstaller](#7-run-the-pyinstaller)  
 [Add BEE Items](#8-add-items-to-bee)  
-[Linux Puzzlemaker Fix](#9-fix-puzzle-maker-on-linux)  
+[Linux Puzzlemaker Fix](#9-fix-puzzlemaker-on-linux)  
 [Run BEE 2](#10-run-bee2)  
 
 ### 1. Grab Python
