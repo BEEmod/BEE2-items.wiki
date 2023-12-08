@@ -54,7 +54,7 @@ Here is a detailed step by step guide.
      * Here run `pyinstaller --distpath ../dist/64bit/ --workpath ../build_tmp compiler.spec`
      * Also run `pyinstaller --distpath ../dist/64bit/ --workpath ../build_tmp BEE2.spec`
 ### 8. Add Items to BEE
-   * Change directory to ../dist/64bit/BEE2/packages/
+   * Change directory to ../dist/64bit/BEE2/packages/ (relative fron the src directory)
      * So on Linux run `cd ../dist/64bit/BEE2/` 
      * On Windows you will need `cd ..\dist\64bit\BEE2\` 
      * Keep in mind if you build for 32 bit you will need to use the 32bit folder
@@ -71,9 +71,9 @@ Here is a detailed step by step guide.
    * Then run `steam -console` or `steam-native -console`
    * After steam has started click on console
    * Then in there run `download_depot 620 661 2854055004190207766`
-   * Then go to the folder ~/.local/share/Steam/ubuntu12_32/steamapps/content/app_620/depot_661/bin/linux32
-   * There copy the filesystem_stdio.so to ~/.local/share/Steam/steamapps/common/Portal 2/bin/linux32
-     * You can also use this command for that `cp "~/.local/share/Steam/ubuntu12_32/steamapps/content/app_620/depot_661/bin/linux32/filesystem_stdio.so" " ~/.local/share/Steam/steamapps/common/Portal 2/bin/linux32/filesystem_stdio.so"`
+   * Then go to the folder $HOME/.local/share/Steam/ubuntu12_32/steamapps/content/app_620/depot_661/bin/linux32
+   * There copy the filesystem_stdio.so to $HOME/.local/share/Steam/steamapps/common/Portal 2/bin/linux32
+     * You can also use this command for that `cp "$HOME/.local/share/Steam/ubuntu12_32/steamapps/content/app_620/depot_661/bin/linux32/filesystem_stdio.so" "$HOME/.local/share/Steam/steamapps/common/Portal 2/bin/linux32/filesystem_stdio.so"`
 ### 10. Run Bee2
-   * Finally go back to the BEE2.4/dist/64bit/BEE2/ folder and run the BEE2 file
+   * Finally go back to the BEE2.4/dist/64bit/BEE2/ folder and run the BEE2 file (or 32bit if you used that)
    * At this point you can do any use BEE2 as you expect it to like setting presets and exporting to portal 2 
