@@ -10,7 +10,7 @@ Here is a detailed step by step guide.
 [Add BEE Items](#8-add-items-to-bee)  
 [Linux Puzzlemaker Fix](#9-fix-puzzlemaker-on-linux)  
 [Run BEE 2](#10-run-bee2)  
-[Add a shortcut](#11-add-a-shortcut)
+[Add a shortcut](#11-add-a-shortcut)  
 [Automate Building](#12-automate-building-on-linux)  
 
 ### 1. Grab Python
