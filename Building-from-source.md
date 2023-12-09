@@ -131,7 +131,7 @@ pip install -r requirements.txt #This only needs to be run once but if a update 
 pip install -r dev-requirements.txt #Same situation as line above
 git submodule update --init #Update submodules
 cd src/
-pyinstaller --distpath ../dist/64bit/ --workpath ../build_tmp compiler.spec #Compile Bee2 whit pyinstaller
+pyinstaller --distpath ../dist/64bit/ --workpath ../build_tmp compiler.spec #Compile Bee2 with pyinstaller
 pyinstaller --distpath ../dist/64bit/ --workpath ../build_tmp BEE2.spec #Same as line above
 cd ..
 mkdir -p dist/64bit/BEE2/packages #Make directory for packages
