@@ -82,8 +82,8 @@ Here is a detailed step by step guide.
 
 ### 11. Add a Shortcut
    * To add a shortcut on windows rightclick the BEE2.exe and select create shortcut  
-     Now you can copy or move the shorcut to your prefered location
-   * In the following don't forget to replace %yourbeeroot% with the location to the BEE2.4 folder
+   * Now you can copy or move the shorcut to your prefered location
+   * In the following don't forget to replace %yourbeeroot% with the location to the BEE2.4 folder  
      So on Linux create a file named `BEE2.desktop` with the following content
 
 ```.desktop
@@ -99,7 +99,7 @@ Terminal=false
 Type=Application
 ```
 
-     Now copy or move the file to any folder you like to have a shortcut at
+   * Now copy or move the file to any folder you like to have a shortcut at
 
 ### 12. Automate Building on Linux
    * Since the Windows version is getting auto builds you probably only want to build Linux
