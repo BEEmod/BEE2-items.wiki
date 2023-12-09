@@ -10,7 +10,8 @@ Here is a detailed step by step guide.
 [Add BEE Items](#8-add-items-to-bee)  
 [Linux Puzzlemaker Fix](#9-fix-puzzlemaker-on-linux)  
 [Run BEE 2](#10-run-bee2)  
-[Automate Building](#11-automate-building-on-linux)  
+[Add a shortcut](#11-add-a-shortcut)
+[Automate Building](#12-automate-building-on-linux)  
 
 ### 1. Grab Python
 - On Linux   
@@ -79,7 +80,26 @@ Here is a detailed step by step guide.
    * Finally go back to the BEE2.4/dist/64bit/BEE2/ folder and run the BEE2 file (or 32bit if you used that)
    * At this point you can do any use BEE2 as you expect it to. For example you can set presets and export your setup to portal 2 (Or other suported games like aperture tag)
 
-### 11. Automate Building on Linux
+### 11. Add a Shortcut
+   * To add a shortcut on windows rightclick the BEE2.exe and select create shortcut  
+     Now you can move the shorcut to your prefered location
+   * On Linux create a file named `BEE2.desktop` with the following content
+     Also don't forget to replace %yourbeeroot% with the location to the BEE2.4 folder
+
+```.desktop
+[Desktop Entry]
+Exec=%yourbeeroot%/dist/64bit/BEE2/BEE2
+GenericName=BEE2
+Icon=%yourbeeroot%/dist/64bit/BEE/icon/BEE2.ico
+Name=BEE2
+Path=%yourbeeroot%/dist/64bit/BEE2
+StartupNotify=true
+StartupWMClass=BEE2
+Terminal=false
+Type=Application
+```
+
+### 12. Automate Building on Linux
    * Since the Windows version is getting auto builds you probably only want to build Linux
      Here is a way to automate building on Linux
    * Preparation (Only has to be done once)
