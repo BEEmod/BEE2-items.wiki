@@ -80,7 +80,8 @@ Here is a detailed step by step guide.
    * At this point you can do any use BEE2 as you expect it to. For example you can set presets and export your setup to portal 2 (Or other suported games like aperture tag)
 
 ### 11. Automate Building on Linux
-   * Since the Windows version is getting auto builds here is a way to automate building on Linux
+   * Since the Windows version is getting auto builds you probably only want to build Linux
+     Here is a way to automate building on Linux
    * Preparation (Only has to be done once)
      * Add a python venv like it says in here [Grab Python](#1-grab-python) under Linux  
      * Fix the Linux puzzlemaker [Linux Puzzlemaker Fix](#9-fix-puzzlemaker-on-linux) 
