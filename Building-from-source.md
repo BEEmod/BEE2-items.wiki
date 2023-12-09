@@ -114,7 +114,7 @@ Here is a detailed step by step guide.
      * Now in the script don't forget to change the line `source $HOME/Apps/Games/python-env/bin/activate` to your python venv
      * The setup should look like this  
        <img src="https://github.com/BEEmod/BEE2-items/assets/40715852/7e4bb3bf-365c-4d06-9dd4-3fa9b1d29800" width=70% height=70%>  
-     * So go ahead and make a new file in the build root and name it something like `run-bee.sh` then add the following  
+     * So go ahead and make a new file in the build root and name it something like `build-bee.sh` then add the following  
 
 ```bash
 #!/bin/bash
