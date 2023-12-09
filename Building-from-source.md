@@ -10,6 +10,7 @@ Here is a detailed step by step guide.
 [Add BEE Items](#8-add-items-to-bee)  
 [Linux Puzzlemaker Fix](#9-fix-puzzlemaker-on-linux)  
 [Run BEE 2](#10-run-bee2)  
+[Automate Building](#11-automate-building-on-linux)  
 
 ### 1. Grab Python
 - On Linux   
@@ -77,3 +78,85 @@ Here is a detailed step by step guide.
 ### 10. Run Bee2
    * Finally go back to the BEE2.4/dist/64bit/BEE2/ folder and run the BEE2 file (or 32bit if you used that)
    * At this point you can do any use BEE2 as you expect it to. For example you can set presets and export your setup to portal 2 (Or other suported games like aperture tag)
+
+### 11. Automate Building on Linux
+   * Since the Windows version is getting auto builds here is a way to automate building on Linux
+   * Preparation (Only has to be done once)
+     * Add a python venv like it says in here [Grab Python](#1-grab-python) under Linux  
+     * Fix the Linux puzzlemaker [Linux Puzzlemaker Fix](#9-fix-puzzlemaker-on-linux) 
+     * Prepare the following folders
+       * A main folder where your patch files can live  
+         For me that is: $HOME/Documents/Coding/Git/Build-Bee2/
+       * All patch files and the BEE2.4 folder will go in this folder so chose wisely
+       * In this build folder create the following folders in the root
+         Icon, bin, packages, music 
+         You might also need a syslink to $HOME/Documents/Coding/Git/Build-Bee2/BEE2.4/dist that is called dist
+       * Your setup should lock like this (Ignore the folder that says "IGNORE-ME")
+         <img src="https://github.com/BEEmod/BEE2-items/assets/40715852/7e4bb3bf-365c-4d06-9dd4-3fa9b1d29800" width=70% height=70%>
+       * In the icon folder copy the BEE2 icon [master/BEE2.ico](https://github.com/BEEmod/BEE2.4/blob/master/BEE2.ico)  
+         Here you might also want to save a additional PNG version, by converting the ICO (This is for easy use)  
+         The folder should look like this   
+         <img src="https://github.com/BEEmod/BEE2-items/assets/40715852/f61d733d-f4be-4af9-805a-e7203b30c1d8" width=35% height=35%>  
+         This can be skipped if you don't need a icon on your BEE2.desktop file (aka if you don't need a shortcut)  
+         This might be what that a shortcut / BEE2.desktop could look like (Ignore the other files)  
+         <img src="https://github.com/BEEmod/BEE2-items/assets/40715852/97f78b94-7297-4fdf-bab5-3b045b673884" width=35% height=35%>
+       * In the bin folder add the FFMPEG files from [Sound Effects](#5-enable-sound-effects) (optional)
+         But here you will need to put the files from the zib inside the bin folder into the created bin folder
+         Here a screenshot of the setup  
+         <img src="https://github.com/BEEmod/BEE2-items/assets/40715852/cd55c628-e118-4a96-95da-3c71f0f528e5" width=35% height=35%>
+       * Next grab [Add BEE Items](#8-add-items-to-bee), but place them into the packages and the music folders in the build root instead  
+         So now it looks like this in the packages folder  
+         <img src="https://github.com/BEEmod/BEE2-items/assets/40715852/37ecc886-0a59-4b7d-ab3d-d5e4234d8431" width=50% height=50%>  
+         and the music folder looks like this  
+         <img src="https://github.com/BEEmod/BEE2-items/assets/40715852/6c711eb1-3ff7-4b53-8260-cd61a16e0ede" width=55% height=55%>
+   * The Automation Script 
+     * Now in the script don't forget to change the line `source $HOME/Apps/Games/python-env/bin/activate` to your python venv
+     * The setup should look like this  
+       <img src="https://github.com/BEEmod/BEE2-items/assets/40715852/7e4bb3bf-365c-4d06-9dd4-3fa9b1d29800" width=70% height=70%>  
+     * So go ahead and make a new file in the build root and name it something like `run-bee.sh` then add the following  
+
+```bash
+#!/bin/bash
+source $HOME/Apps/Games/python-env/bin/activate
+cd "$(dirname "$0")"
+rm -r ./BEE2.4 #Delete if you don't want to build from scratch
+git clone -b dev --recurse-submodules https://github.com/BEEmod/BEE2.4.git #Only Run once if you don't want to always update 
+cp $HOME/.local/share/Steam/ubuntu12_32/steamapps/content/app_620/depot_661/bin/linux32/filesystem_stdio.so" "$HOME/.local/share/Steam/steamapps/common/Portal 2/bin/linux32/filesystem_stdio.so" #This fixes the puzzlemaker
+mv BEE2.4/hammeraddons/transforms/geocable.py BEE2.4/hammeraddons/transforms/geocable.py.disabeled #Disable geocable.py, as it is not working
+mkdir -p BEE2.4/lib-64/ #Make a directory for ffmepg files
+cp bin/* BEE2.4/lib-64/ #Copy ffmepg files to lib-64 dir
+cd BEE2.4/
+pip install -r requirements.txt #This only needs to be run once but if a update changes this it is going to grab the stuff for it
+pip install -r dev-requirements.txt #Same situation as line above
+git submodule update --init #Update submodules
+cd src/
+pyinstaller --distpath ../dist/64bit/ --workpath ../build_tmp compiler.spec #Compile Bee2 whit pyinstaller
+pyinstaller --distpath ../dist/64bit/ --workpath ../build_tmp BEE2.spec #Same as line above
+cd ..
+mkdir -p dist/64bit/BEE2/packages #Make directory for packages
+cp ../packages/* dist/64bit/BEE2/packages/ #Copy the packages to the package folder 
+cp ../music/* dist/64bit/BEE2/packages/ #Copy the music to the package folder
+cd dist/64bit/BEE2/
+./BEE2 & #Disable this if you don't want bee2 to run on finished compile
+```
+
+   * Your Done
+     * At this point you can run bee from the BEE2.4/dist/64bit/BEE2/ folder (there run the file BEE2)
+   * Adding a Shortcut 
+     * That is also easy add a file named `BEE2.desktop` to your preferred location 
+       Than add the following in that file (also change $HOME/Documents/Coding/Git/Build-Bee2 to your build folder)
+
+```.desktop
+[Desktop Entry]
+Exec=$HOME/Documents/Coding/Git/Build-Bee2/BEE2.4/dist/64bit/BEE2/BEE2
+GenericName=BEE2
+Icon=$HOME/Documents/Coding/Git/Build-Bee2/icon/BEE2.png
+Name=BEE2
+Path=$HOME/Documents/Coding/Git/Build-Bee2/BEE2.4/dist/64bit/BEE2
+StartupNotify=true
+StartupWMClass=BEE2
+Terminal=false
+Type=Application
+```
+
+   * At this point there is nothing to to but to use BEE2 to create some chambers 
