@@ -113,9 +113,9 @@ Type=Application
          For me that is: $HOME/Documents/Coding/Git/Build-Bee2/
        * All patch files and the BEE2.4 folder will go in this folder so chose wisely
        * In this build folder create the following folders in the root  
-         Icon, bin, packages, music 
+         Icon, bin, packages, music  
          You might also need a syslink to $HOME/Documents/Coding/Git/Build-Bee2/BEE2.4/dist that is called dist
-       * Your setup should lock like this (Ignore the folder that says "IGNORE-ME")
+       * Your setup should now look like this (Ignore the folder that says "IGNORE-ME")
          <img src="https://github.com/BEEmod/BEE2-items/assets/40715852/7e4bb3bf-365c-4d06-9dd4-3fa9b1d29800" width=70% height=70%>
        * In the icon folder copy the BEE2 icon [master/BEE2.ico](https://github.com/BEEmod/BEE2.4/blob/master/BEE2.ico)  
          Here you might also want to save a additional PNG version, by converting the ICO (This is for easy use)  
