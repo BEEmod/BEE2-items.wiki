@@ -47,7 +47,8 @@ Here is a detailed step by step guide.
      * Download the [32-bit](https://github.com/sudo-nautilus/FFmpeg-Builds-Win32/releases) (win32-lgpl-shared) 
      * Or [64-bit](https://github.com/BtbN/FFmpeg-Builds/releases) builds (win64-lgpl-shared)
    * Then copy the contents of the bin folder into the appropriate lib-XX folder mentioned. 
-   * You can try adding the linux64-lgpl-shared if you are on linux, but as far as I have seen sound on linux is not working jet
+   * You can try adding the files from the linux64-lgpl-shared bin folder (to the lib-64 folder)  
+     But on linux, as far as I have seen, sound is not working jet
 ### 6. Update the submodules
    * Here just run `git submodule update --init`
 ### 7. Run the pyinstaller
