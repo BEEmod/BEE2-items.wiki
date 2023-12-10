@@ -167,7 +167,7 @@ cd dist/64bit/BEE2/
    * Your Done
      * At this point you can run bee from the BEE2.4/dist/64bit/BEE2/ folder (there run the file BEE2)
    * Adding a Shortcut 
-     * That is also easy add a file named `BEE2.desktop` to your preferred location 
+     * That is also easy, add a file named `BEE2.desktop` to your preferred location 
        Than add the following in that file (also change $HOME/Documents/Coding/Git/Build-Bee2 to your build folder)
 
 ```.desktop
