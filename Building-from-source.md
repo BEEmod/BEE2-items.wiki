@@ -112,7 +112,7 @@ Type=Application
        * A main folder where your patch files can live  
          For me that is: $HOME/Documents/Coding/Git/Build-Bee2/
        * All patch files and the BEE2.4 folder will go in this folder so chose wisely
-       * In this build folder create the following folders in the root
+       * In this build folder create the following folders in the root  
          Icon, bin, packages, music 
          You might also need a syslink to $HOME/Documents/Coding/Git/Build-Bee2/BEE2.4/dist that is called dist
        * Your setup should lock like this (Ignore the folder that says "IGNORE-ME")
