@@ -37,7 +37,7 @@ Items are potentially useable in every style, and BEEMod will always provide som
 * If the version is not the default (`VER_DEFAULT`), whatever is used for this style in the default version.
 * The first style defined for the default version - usually `Clean`.
 
-It may be the case where "contaimination" across versions is undesirable. You can then enable the "isolate" options for the version, which will use the first style defined in that version instead of checking the default version.
+It may be the case where "contamination" across versions is undesirable. You can then enable the "isolate" options for the version, which will use the first style defined in that version instead of checking the default version.
 
 
 # Version modification

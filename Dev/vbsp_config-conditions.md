@@ -204,7 +204,7 @@ Remove instances with a blank file keyvalue.
 This allows conditions to strip the instances when requested.
 
 <!------->
-# Flags
+# Tests
 <!------->
 ### Ungrouped Conditions
 
@@ -213,7 +213,7 @@ This allows conditions to strip the instances when requested.
 Displays text when executed, for debugging conditions.
 
 If the text ends with an '=', the instance will also be displayed.
-As a flag, this always evaluates as true.
+As a test, this always evaluates as true.
 
 #### `FaithType`:
 
@@ -287,13 +287,13 @@ which will have the tint copied into it.
 
 Checks if the given Style Var is true.
 
-Use the NOT flag to invert if needed.
+Use the NOT test or "!styleVar" to invert if needed.
 
 #### `has`:
 
 Checks if the given Voice Attribute is present.
 
-Use the NOT flag to invert if needed.
+Use the NOT test or "!has" to invert if needed.
 
 #### `has_music`:
 
@@ -452,11 +452,11 @@ Current traits:
 
 Checks if the $replace value matches the given value.
 
-The flag value follows the form `A == B`, with any of the three permitted
+The test value follows the form `A == B`, with any of the three permitted
 to be variables.
 The operator can be any of `=`, `==`, `<`, `>`, `<=`, `>=`, `!=`.
 If omitted, the operation is assumed to be `==`.
-If only a single value is present, it is tested as a boolean flag.
+If only a single value is present, it is tested as a boolean.
 
 #### `offsetDist`:
 
@@ -472,27 +472,29 @@ The value can be the distance for an exact check, '< x', '> $var', etc.
 
 #### `AND`:
 
-The AND group evaluates True if all sub-flags are True.
+The AND group evaluates True if all subtests are True.
 
 #### `OR`:
 
-The OR group evaluates True if any sub-flags are True.
+The OR group evaluates True if any subtests are True.
 
 #### `NOT`:
 
-The NOT group inverts the value of it's one sub-flag.
+The NOT group inverts the value of it's one subtest.
+
+Alternatively, simply prefix any test with `!` (`"!instance"`).
 
 #### `XOR`:
 
-The XOR group returns True if the number of true sub-flags is odd.
+The XOR group returns True if the number of true subtests is odd.
 
 #### `NOR`:
 
-The NOR group evaluates True if any sub-flags are False.
+The NOR group evaluates True if any subtests are False.
 
 #### `NAND`:
 
-The NAND group evaluates True if all sub-flags are False.
+The NAND group evaluates True if all subtests are False.
 
 ---------
 
@@ -502,7 +504,7 @@ The NAND group evaluates True if all sub-flags are False.
 
 **Aliases:** `angle`, `angles`, `orient`, `orientation`, `dir`, `direction`  
 
-Check that a instance is pointed in a direction.
+Check that an instance is pointed in a direction.
 
 The value should be either just the angle to check, or a block of
 options:
@@ -510,7 +512,7 @@ options:
 - `direction`: A unit vector (XYZ value) pointing in a direction, or some
     keywords: `+z`, `-y`, `N`/`S`/`E`/`W`, `up`/`down`, `floor`/`ceiling`, or `walls` for any wall side.
 - `From_dir`: The direction the unrotated instance is pointed in.
-    This lets the flag check multiple directions.
+    This lets the test check multiple directions.
 - `Allow_inverse`: If true, this also returns True if the instance is
     pointed the opposite direction .
 
@@ -555,7 +557,7 @@ Check to see if a given location is submerged in goo.
 
 #### `BlockType`:
 
-Determine the type of a grid position.
+Determine the block type at a grid position.
 
 If the value is single value, that should be the type.
 Otherwise, the value should be a block with 'offset' and 'type' values.
@@ -595,24 +597,6 @@ Enable a quote event. The given file is the default instance.
 Force an area to use certain textures.
 
 This only works in styles using the clumping texture algorithm.
-
-#### `Collisions`:
-
-Modify conditions on the current item. Each block inside is applied one by one:
-
-- BBox: Add a new collision box for this item:
-    - type: Space-seperated list of collision types this collision will contain.
-    - tags: Space-seperated list of 'tags' to associate with these collisions.
-    - pos1, pos2: The two positions for this bounding box.
-    - off1, off2: May be repeated in any order, to apply shifts to the positions.
-      Each must have a 'dir' and 'dist' value pair. The direction is scaled by the distance,
-      then added to the position.
-- Remove: Remove bounding boxes from this item if they have all the tags specified in this value.
-    Alternatively specify "*" to remove all bounding boxes from this item.
-- TrackPlat: Add a bounding box across the whole of a track platform's movement volume. This
-    takes the same parameters as BBox, but the orientation is relative to the tracks not the
-    platform. The volume is placed relative to each track end instance, then those are combined
-    so it "sweeps" from the first to the last.
 
 #### `Error`:
 
@@ -825,11 +809,12 @@ Only runs once, and then quits the condition list.
     * `crossJunction`: A X-piece. Connects on all sides.
     * `end`: An end piece. Connects on the East side.
     * `stair`: A stair. Starts East and goes Up and West.
-    * `end_wall`: Connects a West wall to a East catwalk.
+    * `end_wall`: Connects a West wall to an East catwalk.
     * `support_wall`: A support extending from the East wall.
     * `support_ceil`: A support extending from the ceiling.
     * `support_floor`: A support extending from the floor.
     * `support_goo`: A floor support, designed for goo pits.
+    * `support_end_wall`: A support underneath `end_wall`, attaching it to the wall.
     * `single_wall`: A section connecting to an East wall.
 
 #### `ConveyorBelt`:
@@ -924,6 +909,30 @@ Specialised result to parse vactubes from markers.
 
 Only runs once, and then quits the condition list. After priority 400,
 the ents will actually be placed.
+
+Options:
+* `group`: Specifies the group this belongs to. Items with the same group can be connected
+  together.
+* `Instances`: Configuration for a set of instances.
+    * `trig_size`: The width of the automatically generated `trigger_vphysics_motion` and
+      `trigger_push`es. If zero, no triggers will be produced.
+    * `straight_inst`: Instance to use for straight segments. This can itself be a block to
+       specify different length variants - the key should be the length in units (128, 256, 192, etc).
+    * `corner_small_inst`, `corner_medium_inst`, `corner_large_inst`: The instance for each size
+      of corner turn.
+    * `temp_corner_small`, `temp_corner_medium`, `temp_corner_large`: Template IDs
+      (and optionally `:visgroups`) corresponding to these corner instances. These produce a
+      `trigger_vphysics_motion` for the corner.
+    * `support_inst`: For straight segments, up to 4 of these are placed to attach the segment
+      to any walls, if adjacient tiles are present.
+    * `support_ring_inst`: Placed over a straight instance, if any `support_inst` are placed in
+       that voxel.
+    * `entry_floor_inst`: Placed on the start of the tube, if the tube points downward into
+      the floor.
+    * `entry_ceil_inst`: Placed on the start of the tube, if the tube points upward into the
+      ceiling.
+    * `entry_inst`: Placed on the start of the tube, if it faces horizontally.
+    * `exit_inst`: Placed on the end of the tube.
 
 ---------
 
@@ -1051,8 +1060,8 @@ Options:
         swapped to the opposite of the current force option. This applies
         after colorVar.
 - `visgroup`: Sets how visgrouped parts are handled. Several values are possible:
-        - A property block: Each name should match a visgroup, and the
-          value should be a block of flags that if true enables that group.
+        - A keyvalues block: Each name should match a visgroup, and the
+          value should be a block of condition tests that if true enables that group.
         - 'none' (default): All extra groups are ignored.
         - 'choose': One group is chosen randomly.
         - a number: The percentage chance for each visgroup to be added.
@@ -1230,6 +1239,10 @@ Options:
 #### `TransferBullseye`:
 
 Transfer catapult targets and placement helpers from one tile to another.
+
+#### `RotateToPanel`:
+
+Find a panel on the specified surface, then rotate the instance if required to match.
 
 ---------
 
@@ -1552,7 +1565,7 @@ Parameters:
     - Var: The fixup variable to set on each item. This is used to tweak it
       to match the condition.
     - Conditions: Each value here is the value to produce if this instance
-      is required. The contents of the block is then a condition flag to
+      is required. The contents of the block is then a condition test to
       check.
     - Pool: A list of instances to randomly allocate to the conditions. There
       should be at least as many pool values as there are conditions.
@@ -1678,7 +1691,7 @@ Value is the value to set.
 Displays text when executed, for debugging conditions.
 
 If the text ends with an '=', the instance will also be displayed.
-As a flag, this always evaluates as true.
+As a test, this always evaluates as true.
 
 #### `dummy`:
 
@@ -1712,16 +1725,17 @@ The value will be ignored.
 
 #### `switch`:
 
-Run the same flag multiple times with different arguments.
+Run the same test multiple times with different arguments.
 
-`method` is the way the search is done - `first`, `last`, `random`, or `all`.
-`flag` is the name of the flag.
-`seed` sets the randomisation seed for this block, for the random mode.
-Each keyvalues group is a case to check - the Keyvalues name is the flag
+* `method` is the way the search is done - `first`, `last`, `random`, or `all`.
+* `test` is the name of the test. (`flag` is accepted for backwards compatibility.)
+* `seed` sets the randomisation seed for this block, for the random mode.
+
+Each keyvalues group is a case to check - the Keyvalues name is the test
 argument, and the contents are the results to execute in that case.
-The special group `"<default>"` is only run if no other flag is valid.
-For `random` mode, you can omit the flag to choose from all objects. In
-this case the flag arguments are ignored.
+The special group `"<default>"` is only run if no other test is valid.
+For `random` mode, you can omit the test to choose from all objects. In
+this case the test arguments are ignored.
 
 #### `staticPiston`:
 
@@ -1938,7 +1952,7 @@ Parameters:
 - `ResultVar` is the `$fixup` variable the result will be saved in.
 - `seed`: If this is set, it will be used to keep the value constant across map recompiles.
    This should be unique to this use of `RandomVec`.
-- `min`, `max` etc: These are used to define the range to generate (inclusive). If the min
+- `min`, `max`: These are used to define the range to generate (inclusive). If the min
    and max are equal that number will always be used instead.
 
 #### `RandomVec`:
