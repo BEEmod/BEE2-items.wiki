@@ -191,6 +191,7 @@ If the input `BEE2` block is present instead of the normal `CONNECTION_STANDARD`
 	* `Both`: Target both at the same time.
 	* Not set: Target either, as set by the item defaults.
 
+`_LOGIC` types are special - the instance is converted to a `math_counter`. If redundant (no inputs, outputs) the item is removed. If possible, outputs are redirected to the target (if it would cause the same effect). This is done repeatedly if needed.
 
 ### Dual-Input items:
 Specifying `type DUAL` makes the item eligable to use the Input A/B system to accept two independent inputs. This replicates how Excursion Funnels operate - the special editor behaviour isn't functional for custom items.
@@ -201,15 +202,38 @@ These items do not use `$connection_count` (it's deleted). Instead they use `$co
 * `Timer_Sound_Pos`: If set, this is an offset from the instance. The item should have a `TimerDelay` property. From this location, tick-tock sounds will be played for the period while it is active (the sound is set in the style). 
 * `Timer_Done_Cmd`: VMF-style outputs to fire once the timer delay has elapsed. This allows resetting the item or similar behaviors.  
 
-`_LOGIC` types are special - the instance is converted to a `math_counter`. If redundant (no inputs, outputs) the item is removed. If possible, outputs are redirected to the target (if it would cause the same effect). This is done repeatedly if needed.
-
-
-
 ### Locking Pedestal buttons:
 This feature allows a 'reverse' IO pair fired from the target to the button. It only occurs when a 1:1 connection between a Pedestal Button and a target item exists. The button stays pressed until the target item `unlock`s them. It may also remotely press the button.
 
 * `out_lock`, `out_unlock`: Present target items, the `instance:` command to press and release the button, respectively. 
 * `lock_cmd`, `unlock_cmd`: Present on pedestal buttons, VMF-style outputs to perform these operations on the pedestal button. 
+
+### Advanced Timer Control:
+Instead of using the standard countdown behaviour, an alternate version of the timer indicator panel can be used instead. This allows an item to make the timer visually count up or down, independently from the blue/orange state. To opt into the custom timer, one or more `TimerCommand` blocks should be present in the configuration. These specify the name of outputs on the item which will be sent to the custom timer:
+
+```keyvalues
+"TimerCommand"
+	{
+	"output" "instance:timer_rl;OnTrigger"
+	"mode" "countup"
+	"delay" "0.0"
+	"delay_add_timer" "0"
+	"fadetime" "0.0"
+	"fadetime_add_timer" "1"
+	}
+```
+* `output`: An `instance:` command which will cause this output to be fired.
+* `mode`: Determines what the timer will do.
+	* `countdown` behaves like the standard timer, starting full and gradually emptying.
+	* `countup` is the opposite, starting empty and gradually filling.
+	* `resetfull` fades to a full timer from whatever the current state is, over the course of about 0.25 seconds.
+	* `resetempty` does the same, but fades to an empty panel.
+* `delay`: Like regular outputs, adds a delay before this will trigger.
+* `delay_add_timer`: If set, `$timer_delay` will be added to the `delay` value. This allows easily firing a reset at the end of the time, or things like that.
+* `fadetime`: The time taken for the count to occur. Does nothing for the resetting modes.
+* `fadetime_add_timer`: If set, `$timer_delay` will be added to the `fadetime` value. This should be enabled if you want it to match the configured duration.
+
+The blue/orange background of the timer follows the regular output status of the item. Note that a style may not support this feature (but all default styles do). If that is the case, it will be approximated using the standard timer behaviour.
 
 
 ## Unclassed Properties
