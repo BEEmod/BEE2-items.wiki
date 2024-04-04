@@ -68,9 +68,6 @@ In addition, there are a number of special predefined name lists (delimited by `
 * `[white_frames]`: White frames only
 * `[black_frames]`: Black frames only
 
-<!-- Only edit above this line. This is generated from text in the compiler code. -->
-
-
 
 ### Meta-Conditions
 
@@ -79,7 +76,9 @@ so package conditions can choose a priority to run before or after these
 operations.
 
 
-#### `"associate_faith_plates"` (-900):
+<!-- Only edit above this line. This is generated from text in the compiler code. -->
+
+#### `associate_faith_plates` (-900):
 
 Parse through the map, collecting all faithplate segments.
 
@@ -88,25 +87,25 @@ Once complete all targets have been removed.
 
 This is done as a meta-condition to allow placing tiles we will attach to.
 
-#### `"link_cubes"` (-750):
+#### `link_cubes` (-750):
 
 Determine the cubes set based on instance settings.
 
 This sets data, but doesn't implement the changes.
 
-#### `"link_items"` (-300):
+#### `link_items` (-300):
 
 Take the defined linked items, and actually link them together.
 
-#### `"mon_camera_link"` (-275):
+#### `mon_camera_link` (-275):
 
 Link cameras to monitors.
 
-#### `"legacy_scaffold_link"` (-250.0001):
+#### `legacy_scaffold_link` (-250.0001):
 
 Apply the legacy scaffold logic.
 
-#### `"gen_item_outputs"` (-250):
+#### `gen_item_outputs` (-250):
 
 Create outputs for all items with connections.
 
@@ -115,30 +114,30 @@ redundancy, then applies all the outputs to the instances. Before this,
 connection count and inversion values are not valid. After this point,
 items may not have connections altered.
 
-#### `"position_exit_signs"` (-10):
+#### `position_exit_signs` (-10):
 
 Configure exit signage.
 
 If "remove_exit_signs" is set, then delete them. Otherwise if "signExitInst"
 is set, overlay the specified instance on top of the sign pair.
 
-#### `"set_elev_videos"` (50):
+#### `set_elev_videos` (50):
 
 Add the scripts and options for customisable elevator videos to the map.
 
-#### `"add_voice"` (100):
+#### `add_voice` (100):
 
 Add voice lines to the map.
 
-#### `"add_fog_ents"` (100):
+#### `add_fog_ents` (100):
 
 Add the tonemap and fog controllers, based on the skybox.
 
-#### `"make_barriers"` (150):
+#### `make_barriers` (150):
 
-Make barrier entities. get_tex is vbsp.get_tex.
+Make barrier entities.
 
-#### `"anti_fizz_bump"` (200):
+#### `anti_fizz_bump` (200):
 
 Create portal_bumpers and noportal_volumes surrounding fizzlers.
 
@@ -146,7 +145,7 @@ This makes it more difficult to portal-bump through an active fizzler.
 It is only applied to trigger_portal_cleansers with the Client flag
 checked.
 
-#### `"ap_tag_modifications"` (200):
+#### `ap_tag_modifications` (200):
 
 Perform modifications for Aperture Tag.
 
@@ -155,22 +154,22 @@ Perform modifications for Aperture Tag.
 * In singleplayer, override the transition ent instance to have the Gel Gun.
 * Create subdirectories with the user's steam ID to fix a workshop compile bug.
 
-#### `"set_player_model"` (400):
+#### `set_player_model` (400):
 
 Set the player model in SinglePlayer.
 
-#### `"vactube_gen"` (400):
+#### `vactube_gen` (400):
 
 Generate the vactubes, after most conditions have run.
 
-#### `"generate_fizzlers"` (500):
+#### `generate_fizzlers` (500):
 
 Generates fizzler models and the brushes according to their set types.
 
 After this is done, fizzler-related conditions will not function correctly.
 However the model instances are now available for modification.
 
-#### `"set_player_portalgun"` (500):
+#### `set_player_portalgun` (500):
 
 Controls which portalgun the player will be given.
 
@@ -189,19 +188,13 @@ This does not apply to coop. It checks the 'blueportal' and
   device the `@portalgun` manager script is added to enable these features.
   `NeedsPortalMan` still works to add this in Coop.
 
-#### `"generate_cubes"` (750):
+#### `generate_cubes` (750):
 
 After other conditions are run, generate cubes.
 
-#### `"add_screenshot_logic"` (750):
+#### `add_screenshot_logic` (750):
 
 If the screenshot type is 'auto', add in the needed ents.
-
-#### `"remove_blank_inst"` (1000):
-
-Remove instances with a blank file keyvalue.
-
-This allows conditions to strip the instances when requested.
 
 <!------->
 # Tests
@@ -217,6 +210,7 @@ As a test, this always evaluates as true.
 
 #### `FaithType`:
 
+**Valid Priority Levels:** greater than `-900`
 Determine the type of faith plate used.
 
 The value can be set to 'straight', 'straightup', 'angled',
@@ -250,7 +244,8 @@ Randomly is either true or false.
 
 #### `LockingIO`:
 
-This result is no longer used.
+The LockingIO test is no longer used.
+Configure locking items in the enhanced editoritems configuration.
 
 ---------
 
@@ -258,6 +253,7 @@ This result is no longer used.
 
 #### `CubeType`:
 
+**Valid Priority Levels:** greater than `-750`
 Check if an instance is/should be a cube.
 
 This is only valid on `ITEM_BOX_DROPPER`, `ITEM_CUBE`, and items marked as
@@ -274,6 +270,7 @@ The value should be the ID of a cube type, or the following special values:
 
 #### `DropperColor`:
 
+**Valid Priority Levels:** greater than `-750`
 Detect the color of a cube on droppers.
 
 This is `True` if the cube is coloured. The value should be a `$fixup`
@@ -341,14 +338,12 @@ Check the selected exit corridor matches this filename.
 #### `ifMode`:
 
 **Aliases:** `iscoop`, `gamemode`  
-
 Checks if the game mode is `SP` or `COOP`.
     
 
 #### `ifPreview`:
 
 **Aliases:** `preview`  
-
 Checks if the preview mode status equals the given value.
 
 If preview mode is enabled, the player will start before the entry
@@ -382,7 +377,6 @@ Evaluates True if the instance matches the given file.
 #### `instFlag`:
 
 **Aliases:** `InstPart`  
-
 Evaluates True if the instance contains the given portion.
 
 #### `hasInst`:
@@ -503,7 +497,6 @@ The NAND group evaluates True if all subtests are False.
 #### `rotation`:
 
 **Aliases:** `angle`, `angles`, `orient`, `orientation`, `dir`, `direction`  
-
 Check that an instance is pointed in a direction.
 
 The value should be either just the angle to check, or a block of
@@ -590,6 +583,7 @@ The type should be a space-seperated list of locations:
 
 #### `QuoteEvent`:
 
+**Valid Priority Levels:** less than `+100`
 Enable a quote event. The given file is the default instance.
 
 #### `SetAreaTex`:
@@ -597,6 +591,22 @@ Enable a quote event. The given file is the default instance.
 Force an area to use certain textures.
 
 This only works in styles using the clumping texture algorithm.
+
+#### `custAntline`:
+
+**Valid Priority Levels:** less than `-250`
+Customise the output antlines.
+
+Options:
+
+* `wall`: The configuration for antlines on walls. Same as global
+    style options.
+* `floor`: The configuration for floor/ceiling antlines. If not provided,
+    this is assumed to be the same as `wall`.
+* `remove_signs`: If true, remove the indicator signs.
+* `toggle_var`: If set, this item controls the toggle state fully of its
+    antlines. This is a fixup var which will be set to the name of the
+    overlays, for user control.
 
 #### `Error`:
 
@@ -614,20 +624,27 @@ Parameters:
       key is a name which should match a `{field}` in the original message. The value is then
       substituted for that field, if present. These values will always be HTML-escaped.
 
-#### `BreakableGlass`:
+#### `setFaithAttrs`:
 
-Adds breakable glass to the map.
+**Aliases:** `setFaith`, `setFaithAttr`  
+**Valid Priority Levels:** greater than `-900`
+Modify the `trigger_catapult`s used for `ItemFaithPlate` items.
 
-Parameters:
+This can also be used to modify the catapult for bomb-type Gel Droppers.
 
-* `thickness`: Thickness of the collision brushes.
-* `offset`: Distance into the block to place the surface.
-* `border_size`: Distance on borders to inset by (so the shatter effects
-      appear on the border.)
-* `material`: Name of the func_breakable_surf material.
+- `template`: The template used for the catapult trigger. For the additional
+  helper trigger, it will be offset upward.
+- `offset`: Allow shifting the triggers around.
+
+#### `CustomBarrier`:
+
+Convert regular glass/grating into a custom item.
+
+The specified item needs to have an output which will be connected to glass/grating.
 
 #### `LinkedItem`:
 
+**Valid Priority Levels:** less than `-300`
 Marks the current instance for linkage together into a chain.
 
 At priority level -300, the sequence of similarly-marked items this links
@@ -727,7 +744,6 @@ Parameters:
 #### `Python`:
 
 **Aliases:** `Operation`  
-
 Apply a function to a fixup.
 
 #### `trackPlatform`:
@@ -761,13 +777,14 @@ Values:
 These are used to implement complex items which need their own code.
 They have limited utility otherwise.
 
+#### `BarrierHole`:
 
-#### `GlassHole`:
-
-Add Glass/grating holes. The value should be 'large' or 'small'.
+**Aliases:** `GlassHole`  
+Add Glass/grating holes. The value is the ID of a BarrierHole.
 
 #### `UnstScaffold`:
 
+**Valid Priority Levels:** less than `-250.0001`
 The pre-2.4.40 version of the condition used to generate Unstationary Scaffolds.
 
 This has since been swapped to use the LinkedItems result, but this is kept for package
@@ -775,6 +792,7 @@ compatiblity.
 
 #### `AntLaser`:
 
+**Valid Priority Levels:** less than `-250`
 The condition to generate AntLasers and Antline Corners.
 
 This is executed once to modify all instances.
@@ -790,10 +808,11 @@ the spawn point will be absolute instead of relative to the current instance.
 
 #### `TagFizzler`:
 
+**Valid Priority Levels:** less than `-250`
 Add an Aperture Tag Paint Gun activation fizzler.
 
 These fizzlers are created via signs, and work very specially.
-This must be before -250 so it runs before fizzlers and connections.
+This must be before -250 so that it runs before fizzlers and connections.
 
 #### `makeCatwalk`:
 
@@ -863,6 +882,7 @@ Generate random quarter tiles, like in Destroyed or Retro maps.
 
 #### `ResizeableTrigger`:
 
+**Valid Priority Levels:** less than `-250`
 Replace two markers with a trigger brush.
 
 This is run once to affect all of an item.
@@ -893,10 +913,12 @@ Options:
 
 #### `SendificatorLaser`:
 
+**Valid Priority Levels:** less than `-250`
 Record the position of the target for Sendificator Lasers.
 
 #### `Sendificator`:
 
+**Valid Priority Levels:** less than `-250`
 Implement Sendificators.
 
 #### `SignageItem`:
@@ -905,6 +927,7 @@ Implement the Signage item.
 
 #### `CustVactube`:
 
+**Valid Priority Levels:** less than `-250`
 Specialised result to parse vactubes from markers.
 
 Only runs once, and then quits the condition list. After priority 400,
@@ -983,7 +1006,6 @@ Permitted entities:
 #### `AlterTexture`:
 
 **Aliases:** `AlterTex`, `AlterFace`  
-
 Set the tile at a particular place to use a specific texture.
 
 This can only be set for an entire voxel side at once.
@@ -1015,7 +1037,6 @@ textures as needed.
 #### `TemplateBrush`:
 
 **Aliases:** `BrushTemplate`  
-
 Import a template VMF file, retexturing it to match orientation.
 
 It will be placed overlapping the given instance. If no block is used, only
@@ -1090,7 +1111,6 @@ Generate a trigger underneath coop checkpoint items.
 #### `SetTile`:
 
 **Aliases:** `SetTiles`  
-
 Set 4x4 parts of a tile to the given values.
 
 `Offset` defines the position of the upper-left tile in the grid.
@@ -1140,7 +1160,6 @@ direction of the top of the portal.
 #### `SetPanelOptions`:
 
 **Aliases:** `SetPanelOpts`, `SetPanOptions`, `SetPanOpts`, `AlterPanelOptions`, `AlterPanelOpts`, `AlterPanOptions`, `AlterPanOpts`  
-
 Modify an existing panel associated with this instance.
 
 See `CreatePanel` to add new ones.
@@ -1246,22 +1265,54 @@ Find a panel on the specified surface, then rotate the instance if required to m
 
 ---------
 
+### Collisions
+
+#### `Collisions`:
+
+Modify conditions on the current item. Each block inside is applied one by one:
+
+- BBox: Add a new collision box for this item:
+    - type: Space-seperated list of collision types this collision will contain.
+    - tags: Space-seperated list of 'tags' to associate with these collisions.
+    - pos1, pos2: The two positions for this bounding box.
+    - off1, off2: May be repeated in any order, to apply shifts to the positions.
+      Each must have a 'dir' and 'dist' value pair. The direction is scaled by the distance,
+      then added to the position.
+- Remove: Remove bounding boxes from this item if they have all the tags specified in this value.
+    Alternatively specify "*" to remove all bounding boxes from this item.
+- TrackPlat: Add a bounding box across the whole of a track platform's movement volume. This
+    takes the same parameters as BBox, but the orientation is relative to the tracks not the
+    platform. The volume is placed relative to each track end instance, then those are combined
+    so it "sweeps" from the first to the last.
+
+#### `VScriptCollide`:
+
+Mark the specified collision type as being required for VScript code.
+
+All collision volumes containing that type will be written into a VScript database for querying
+at runtime.
+
+The SOLID type is excluded, since TraceLine should handle that, and it'd be a massive table.
+
+---------
+
 ### Cubes/Droppers
 
 #### `CubeAddon`:
 
 **Aliases:** `DropperAddon`  
-
+**Valid Priority Levels:** between `-750` – `+750` (inclusive)
 Attach an addon to an item.
 
 #### `SetDropperOffset`:
 
+**Valid Priority Levels:** between `-750` – `+750` (inclusive)
 Update the position cubes will be spawned at for a dropper.
 
 #### `ChangeCubeType`:
 
 **Aliases:** `SetCubeType`  
-
+**Valid Priority Levels:** between `-750` – `+750` (inclusive)
 Change the cube-type of a cube item.
 
 This is only valid on `ITEM_BOX_DROPPER`, `ITEM_CUBE`, and instances
@@ -1269,6 +1320,7 @@ marked as a custom dropperless cube.
 
 #### `CubeFilter`:
 
+**Valid Priority Levels:** greater than `-750`
 Given a set of cube-type IDs, generate a filter for them.
 
 Each cube should be the name of an ID, with `!` before to exclude it.
@@ -1284,6 +1336,7 @@ The `resultvar` fixup will be set to the name to use.
 
 #### `VScriptCubePredicate`:
 
+**Valid Priority Levels:** greater than `-750`
 Given a set of cube-type IDs, generate VScript code to identify them.
 
 This produces a script to include, which will define the specified function
@@ -1304,33 +1357,6 @@ Config options:
 * `function`: Name of the function - called with an entity as an argument.
 * `filename`: Path to the .nut script, relative to scripts/vscripts/.
 * `Cube`: A cube to include.
-
----------
-
-### Custom Items
-
-#### `custAntline`:
-
-Customise the output antlines.
-
-Options:
-
-* `wall`: The configuration for antlines on walls. Same as global
-    style options.
-* `floor`: The configuration for floor/ceiling antlines. If not provided,
-    this is assumed to be the same as `wall`.
-* `remove_signs`: If true, remove the indicator signs.
-* `toggle_var`: If set, this item controls the toggle state fully of its
-    antlines. This is a fixup var which will be set to the name of the
-    overlays, for user control.
-
-#### `changeOutputs`:
-
-Deprecated, use ChangeIOType.
-
-#### `changeInputs`:
-
-Deprecated, use ChangeIOType.
 
 ---------
 
@@ -1378,40 +1404,16 @@ Place a light for Funnel items.
 
 ---------
 
-### Faith Plates
-
-#### `setFaithAttrs`:
-
-**Aliases:** `setFaith`, `setFaithAttr`  
-
-Modify the `trigger_catapult`s used for `ItemFaithPlate` items.
-
-This can also be used to modify the catapult for bomb-type Gel Droppers.
-
-- `template`: The template used for the catapult trigger. For the additional
-  helper trigger, it will be offset upward.
-- `offset`: Allow shifting the triggers around.
-
-#### `faithMods`:
-
-This result is deprecated.
-
-The functions provided by this have been replaced by other features:
-- `FaithType` can be used to check the type of the plate.
-- `setFaithAttrs` can be used to modify the trigger.
-- Use the `comp_kv_setter` entity to add outputs or modify keyvalues
-  on the trigger(s).
-
----------
-
 ### Fizzlers
 
 #### `ChangeFizzlerType`:
 
+**Valid Priority Levels:** less than `+500`
 Change the type of the fizzler. Only valid when run on the base instance.
 
 #### `ReshapeFizzler`:
 
+**Valid Priority Levels:** less than `-250`
 Convert a fizzler connected via the output to a new shape.
 
 This allows for different placing of fizzler items.
@@ -1444,6 +1446,7 @@ The value should be a set of `SetTrue` and `SetFalse` keyvalues.
 
 #### `has`:
 
+**Valid Priority Levels:** less than `+100`
 Sets a number of Voice Attributes.
 
 Each child property will be set. The value is ignored, but must
@@ -1487,17 +1490,18 @@ Values:
 
 #### `ChangeIOType`:
 
+**Valid Priority Levels:** less than `-250`
 Switch an item to use different inputs or outputs.
 
-Must be done before priority level -250.
 The contents are the same as that allowed in the input BEE2 block in
 editoritems.
 
 #### `AppendConnInputs`:
 
+**Valid Priority Levels:** less than `-250`
 Append additional outputs to an item's connections, which are fired when inputs change.
 
-Must be done before priority level -250. This has the same format of the editoritems BEE2 block,
+This has the same format of the editoritems BEE2 block,
 but only accepts any number of the following:
 - `enable_cmd`
 - `disable_cmd`
@@ -1529,7 +1533,6 @@ Options:
 #### `addOverlay`:
 
 **Aliases:** `overlayinst`  
-
 Add another instance on top of this one.
 
 If a single value, this sets only the filename.
@@ -1586,13 +1589,11 @@ appropriately. Config values match that of addOverlay.
 #### `rename`:
 
 **Aliases:** `changeInstance`  
-
 Set the file to a value.
 
 #### `suffix`:
 
 **Aliases:** `instSuffix`  
-
 Add the specified suffix to the filename.
 
 #### `setKey`:
@@ -1604,7 +1605,6 @@ The name and value should be separated by a space.
 #### `instVar`:
 
 **Aliases:** `instVarSuffix`  
-
 Append the value of an instance variable to the filename.
 
 Pass either the variable name, or a set of value->suffix pairs for a
@@ -1613,7 +1613,6 @@ lookup.
 #### `setInstVar`:
 
 **Aliases:** `assign`, `setFixupVar`  
-
 Set an instance variable to the given value.
 
 Values follow the format `$start_enabled 1`, with or without the `$`.
@@ -1628,13 +1627,11 @@ The first value is the in -> out var, and all following are values to map.
 #### `clearOutputs`:
 
 **Aliases:** `clearOutput`  
-
 Remove the outputs from an instance.
 
 #### `removeFixup`:
 
 **Aliases:** `deleteFixup`, `removeInstVar`, `deleteInstVar`  
-
 Remove a fixup from the instance.
 
 #### `localTarget`:
@@ -1696,7 +1693,6 @@ As a test, this always evaluates as true.
 #### `dummy`:
 
 **Aliases:** `nop`, `do_nothing`  
-
 Dummy result that doesn't do anything.
 
 #### `timedRelay`:
@@ -1718,7 +1714,6 @@ The value will be ignored.
 #### `endCondition`:
 
 **Aliases:** `nextCondition`  
-
 Skip to the next condition.
 
 The value will be ignored.
@@ -1770,6 +1765,7 @@ Options:
 
 #### `Monitor`:
 
+**Valid Priority Levels:** less than `-275`
 Result for the monitor component.
 
 Options:
@@ -1782,6 +1778,7 @@ are present to indicate the func_breakable should be added.
 
 #### `Camera`:
 
+**Valid Priority Levels:** less than `-275`
 Result for the camera item.
 
 Options:
@@ -1874,7 +1871,6 @@ Set the orientation of an instance to a certain angle.
 #### `OffsetInst`:
 
 **Aliases:** `offsetinstance`  
-
 Translate the instance locally by the given amount.
 
 The special values `<piston>`, `<piston_bottom>` and `<piston_top>` can be
@@ -1895,7 +1891,6 @@ be modified so that it specifies the surface of the goo.
 #### `RotateInst`:
 
 **Aliases:** `RotateInstance`  
-
 Rotate the instance around an axis.
 
 If `axis` is specified, it should be a normal vector and the instance will
@@ -1980,13 +1975,37 @@ The positions are local to the instance.
 
 #### `HollowBrush`:
 
-This result is no longer used.
+The HollowBrush result is no longer used.
+The tiling system means this no longer must be done manually.
 
 #### `MarkLocking`:
 
-This result is no longer used.
+The MarkLocking result is no longer used.
+Configure locking items in the enhanced editoritems configuration.
+
+#### `changeOutputs`:
+
+The changeOutputs result is no longer used.
+Use ChangeIOType instead.
+
+#### `changeInputs`:
+
+The changeInputs result is no longer used.
+Use ChangeIOType instead.
 
 #### `FaithBullseye`:
 
-This result is no longer used.
+The FaithBullseye result is no longer used.
+Faith Plate targets are now entirely generated by the compiler.
+
+#### `faithMods`:
+
+The faithMods result is no longer used.
+
+The functions provided by this have been replaced by other features:
+- `FaithType` can be used to check the type of the plate.
+- `setFaithAttrs` can be used to modify the trigger.
+- Use the `comp_kv_setter` entity to add outputs or modify keyvalues
+  on the trigger(s).
+    
 
