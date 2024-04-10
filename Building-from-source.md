@@ -453,7 +453,7 @@ fi
    * The Automation script will do the following
      * Create a folder named: packages, music_packages, bin (for ffmpeg), icon (for the icon) ,dist (this is a link to BEE2.4/dist)
      * The setup should look like this after you run the script   
-       <img src="https://github.com/BEEmod/BEE2-items/assets/40715852/7e4bb3bf-365c-4d06-9dd4-3fa9b1d29800" width=70% height=70%>  
+       <img src="https://github.com/BEEmod/BEE2-items/assets/40715852/8a467cec-e667-4549-a01c-eccc6eac1b57" width=70% height=70%>  
      * It will also grab the newest packages and music_packages put them in the folder and copy them after compile
      * It will do the same for ffmpeg
      * For the icon as well
@@ -505,4 +505,4 @@ Type=Application
 
 </details>
 
-   * At this point there is nothing to to but to use BEE2 to create some chambers 
+   * At this point there is nothing to to but to use BEE2 to create some chambers
