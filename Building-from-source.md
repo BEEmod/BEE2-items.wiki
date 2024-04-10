@@ -455,8 +455,8 @@ fi
      * The setup should look like this after you run the script   
        <img src="https://github.com/BEEmod/BEE2-items/assets/40715852/8a467cec-e667-4549-a01c-eccc6eac1b57" width=70% height=70%>  
      * It will also grab the newest packages and music_packages put them in the folder and copy them after compile
-     * It will do the same for ffmpeg
-     * For the icon as well
+     * It will do the same for ffmpeg (but it will use the bin and not compile)
+     * Download the icon as well
      * And Compile BEE2.4 dev
      * Options for the automation script are:
        * Usage:  [options]
