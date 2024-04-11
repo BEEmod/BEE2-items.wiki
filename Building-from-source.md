@@ -119,7 +119,9 @@ Type=Application
    * The Fully Automated Script 
      * Now in the script don't forget to change the line at the start `pythonenv="%PATH-HERE%"` to your python venv
      * Keep in mind that the building and creating of folders is completely automated 
-     * Also do not run anything that you do not trust, so make sure you somewhat understand what is going on in the script    
+     * Also do not run anything that you do not trust, so make sure you somewhat understand what is going on in the script  
+     * To run the script you will need Bash, Python, Git, Curl, JQ, tar, unzip, pyinstaller, awk, pip  
+       Some of these you probably have installed, if not download them in your package manager   
      * So now go ahead and make a new file in the build root and name it something like `bee-builder.sh` then add the following  
 
 <details>
