@@ -250,21 +250,21 @@ echo "----------"
 echo ""
 
 cd "$(dirname "$0")"
+if [[ $fresh == true ]]
+then
+    echo "Deleting 'BEE2.4' folder"
+    rm -r ./BEE2.4
+    echo "Folder removed"
+    echo "----------"
+    echo ""
+fi
+
 if [[ $distlink == true ]]
 then
     echo "Making link to the dist folder"
     mkdir -p $(pwd)/BEE2.4/dist
     ln -sfn $(pwd)/BEE2.4/dist dist
     echo "Link created"
-    echo "----------"
-    echo ""
-fi
-
-if [[ $fresh == true ]]
-then
-    echo "Deleting 'BEE2.4' folder"
-    rm -r ./BEE2.4
-    echo "Folder removed"
     echo "----------"
     echo ""
 fi
