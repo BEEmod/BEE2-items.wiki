@@ -34,7 +34,7 @@ The options are as follows:
 	* `VALVE_CUBE_SPHERE`
 	* `VALVE_CUBE_FRANKEN`
 * `ItemID`: A lookup value which should point to the instance used for the dropperless cube variant. This will automatically handle the various interactions and generate instances. This instance name will never appear in the final map.
-* `CubeType`: Defines the type of cube it will behave as. This determines which buttons it presses, interactions with lasers, and the skins desired for gel. Valid values are `WEIGHTED`, `COMPANION`, `REFLECTION`, `SPHERE`, `ANIQUE` (for an Old Aperture cube), and `FRANKEN`. Franken-type items are not able to switch model.
+* `CubeType`: Defines the type of cube it will behave as. This determines which buttons it presses, interactions with lasers, and the skins desired for gel. Valid values are `WEIGHTED`, `COMPANION`, `REFLECTION`, `SPHERE`, `ANTIQUE` (for an Old Aperture cube), and `FRANKEN`. Franken-type items are not able to switch model.
 * `HasName`: The name used in voice attributes. This should also be unique. 
 * `isCompanion`: If True, the item will be treated as 'special' for the purposes of voicelines and other logic. This is provided to allow Companion Spheres, for example.
 * `Offset`: The distance from the origin of the model to below its base. This allows cubes to be generated at a consistent height above the floor.
