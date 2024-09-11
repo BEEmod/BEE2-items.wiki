@@ -4,50 +4,186 @@
 # Conditions
 Conditions are the primary means of modifying items and instances. Conditions effectively work like basic IF statements, where Flags refer to the various conditions required to succeed, and Results define the outcome. The syntax is:  
 
-	"Conditions"
+```keyvalues
+"Conditions"
+	{
+	"Condition"  
 		{
-		"Condition"  
-			{
-			"Priority" "0" 
-			"flag1"	"value"  
-			"flag2"	"value"  
-			"result"  
-				{  
-				"Result1"	"value"
-				"Result2"
-					{
-					...
-					}
-				} 
-			"else"
+		"Priority" "0" 
+		"test1"	"value"  
+		"test2"
+            {
+            "test_options" "..."
+            }
+		"result"  
+			{  
+			"Result1"	"value"
+			"Result2"
 				{
-				"Result1"	"value"
-				"Result2"
-					{
-					...
-					}
+				...
 				}
 			} 
-		"Condition"
+		"else"
 			{
-			...
+			"Result1"	"value"
+			"Result2"
+				{
+				...
+				}
 			}
+		} 
+	"Condition"
+		{
+		...
 		}
-All of the toplevel Flags must evaluate to true for the condition to be executed. Every instance in the map has each condition evaluated on it. Some results will be removed if they can only be executed once. If no results are left, the condition itself is deleted. If no flags exist, the condition always executes. If the condition has an `else` block, that section will be executed instead if the condition flags fail. 
+	}
+```
 
-Two special results are the `Condition` and `Switch` results. `Condition` tests a sub-condition after the parent succeeds. This allows for trees of decisions to be performed. `Switch` tests a single flag with multiple configurations, and exectutes different results for each.  As a special case, `Condition`, `ElseCondition`, `Switch` and `ElseSwitch` can be placed on the same level as a `Result` block to reduce excessive indentation in files. The `Else` form triggers if the condition fails instead.
+All of the toplevel 'tests' must evaluate to true for the condition to be executed. Every instance in the map has each condition evaluated on it. If no flags exist, the condition always executes. If the condition has an `else` block, that section will be executed instead of the `result` if the condition flags fail. Multiple `else`/`result` blocks can exist, the contents just executes in the order they were defined.
 
+Two special results are the `Condition` and `Switch` results. `Condition` runs a sub-condition if the parent succeeds. This allows for trees of decisions to be performed. `Switch` runs a test with multiple configurations, executing different results for each. As a special case, `Condition`, `ElseCondition`, `Switch` and `ElseSwitch` can be placed on the same level as a `Result` block to reduce excessive indentation in files.
 
-## Special Filenames:
-In most `vbsp_config` values, special names can be used to refer to instances set in editoritems, so the same config can apply to multiple editoritems. This takes the form:
-	`<ITEM_ID:1,2>, <ITEM_ID_2:standard>`
-The numbers match the number set in the `Instances` section of editoritems. Leave out the numbers and colon to refer to all of a certain ID. In a value, multiple item IDs can also be given. Depending on the function, some items may accept only one instance filename (if setting a value) or multiple (if filtering). For some item types, certain keywords can be used instead of (or in conjunction with) subtype indexes:
+The following compact form:
+```keyvalues
+"Conditions"
+    {
+    "Condition"  
+        {
+        "Priority" "0" 
+        "test1" "value"
+        "result"
+            {
+            "runs_before_condition" "..."
+            }
+        "condition"
+            {
+            "sub_test" "..."
+            "result"
+                {
+                ...
+                }
+            }
+        "elsecondition"
+            {
+            "sub_test2" "..."
+            "result"
+                {
+                ...
+                }
+            }
+        "else"
+            {
+            "runs_after_condition" "..."
+            }
+        }
+    }
+```
+functions identically to:
+```keyvalues
+"Conditions"
+    {
+    "Condition"  
+        {
+        "Priority" "0" 
+        "test1" "value"
+        "Result"
+            {
+            "runs_before_condition" "..."
+            "condition"
+                {
+                "sub_test" "..."
+                "result"
+                    {
+                    ...
+                    }
+                }
+            }
+        "else"
+            {
+            "condition"
+                {
+                "sub_test2" "..."
+                "result"
+                    {
+                    ...
+                    }
+                }
+            "runs_after_condition" "..."
+            }
+        }
+    }
+```
 
-* Cube: `standard`, `companion`, `comp`, `reflect`, `reflection`, `laser`, `sphere`, `edgeless`, `ball`, `franken`, `monster`
-* Floor Button: `weighted_`, `floor_`, `cube_`, `sphere_`, `ball_` and `edgeless_` in `white` and `black` versions for each specific variant. `btn_weighted` etc select the two colors of that type. `btn_black` and `btn_white` select the buttons of that color.
+## Execution order
 
-In addition, there are a number of special predefined name lists (delimited by `[square brackets]`). These are used to identify things like the elevators, instead of remembering the specific indexes and item IDs:
-* `[glass_128]`
+Sometimes, the order in which conditions executes matters. For this purpose, a 'priority' value can be set on toplevel conditions. The default value is zero, smaller numbers execute before larger numbers. If necessary, decimal values like `10.000001` can be used, with infinite precision. The ordering is as follows:
+
+* Each priority level (smallest to largest)
+    * Style configurations
+    * For each item, sorted alphabetically by ID:
+        * `all_config`
+        * style-specific config
+        * Any additional configs `append`ed to the definition.
+        * `ItemConfig` definitions.
+    * Any [[#Meta-Conditions]]
+
+Since the above ordering is somewhat complex, if ordering matters it's better to explicitly set priority levels.
+
+Note that several tests and results require a specific priority level, so that they run before/after certain [[#Meta-Conditions]].
+
+# Instance lookup
+
+## Special Filenames
+
+In many `vbsp_config` values, special names can be used to refer to instances set in editoritems, so the same config can apply to multiple styles and prevent duplicating long strings. This takes the form:
+    `<ITEM_ID>, <ITEM_ID:1,2>, <ITEM_ID_2:subtype>`
+
+When read, the associated item is looked up in `editoritems.txt`, then the reference is replaced by the relevant instances. If no subtype is specified after the colon, then it evaluates to all non-[custom](#custom-names) instances. Multiple subtypes can be specified, as well as multiple `<lookup>` definitions if you need to refer to multiple items. 
+
+The subtype can come in three forms:
+
+### Numeric subtypes
+The simplest is one or more numbers, indicating the instance with that position.
+
+### Builtin keywords
+
+Instead of remembering which number corresponds to which instance, the following set of keywords can be used instead. Some refer to multiple subtypes. No checking is done to see whether the subtype makes sense for the item, this is entirely equivalent to the corresponding number.
+
+* Cube: 
+    * `standard`: Normal cube.
+    * `companion`, `comp`: Companion cube.
+    * `reflect`, `redirect`,  `reflection`, `redirection`, `laser`: Laser cube.
+    * `sphere`, `edgeless`, `ball`: Edgeless Safety Cube.
+    * `franken`, `monster`: FrankenTurret.
+* Floor Button: 
+    * `weighted_`, `floor_`, `cube_`, `sphere_`, `ball_`, `edgeless_` + `white` or `black`: A specific button instance - `ball_white`, etc.
+    * `btn_weighted`, etc: Both colours. 
+    * `btn_black`, `btn_white`: A button of that colour, of any type.
+* Track platforms: 
+    * `track_bottom_grate`: Grating at the base of enclosed platforms.
+    * `track_bottom`, `track_middle`, `track_top`: Three parts of the track.
+    * `track_single`: 1-large track.
+    *  `track_plat`, `track_platform`: Non-oscillating platform. 
+    * `track_platform_oscillate`, `track_plat_oscil`: Oscillating platform.
+    * `track_plats` or `track_platforms` Both platform types.
+    * `track_rail`: Bottom, middle, top and single track components.
+* Funnels:
+    * `fun_emitter`: The functional emitter part.
+    * `fun_white`: White frame.
+    * `fun_black`: Black frame.
+    * `fun_frame`: Frame in either colour.
+* Fizzlers:
+    * `fizz_base`: Base logic.
+    * `fizz_mdl`, `fizz_model`: Emitter model.
+
+### Custom names
+
+If an instance is defined in `editoritems` with a non-numeric name, it is considered a "custom subtype". These are not exported for the editor to use, but can instead be looked up by doing `<ITEM_ID:bee2_name_of_subtype>`. 
+
+## Predefined names
+
+In addition, there are a number of special predefined name lists (delimited by `[square brackets]` instead of angled brackets). These are used to identify things like the elevators, instead of remembering the specific indexes and item IDs. For corridors, add a number to choose a specific version instead of all of that type.
+* `[glass_128]`: Glass/grating clips section.
 * `[glass_left_corner]`
 * `[glass_left_short]`
 * `[glass_left_straight]`
@@ -57,24 +193,30 @@ In addition, there are a number of special predefined name lists (delimited by `
 * `[coopEntry]`: Coop Spawn Room (inside the main map)
 * `[elevatorEntry]`, `[spEntry]`: Entry Elevator
 * `[elevatorExit]`, `[spExit]`: Exit Elevator
-* `[spExitCorr]`
-* `[spEntryCorr]`: SP entry corridors
-* `[coopCorr]`: Coop exit corridors:
-* `[indPanCheck]`
-* `[indPanTimer]`
-* `[indPan]`: Both indicator panel types
-* `[entry_frame]`: Black/white door frames
-* `[exit_frame]`: Black/white door frames at the exit.
+* `[spExitCorr]`, `[spEntryCorr]`: SP entry or exit corridors.
+* `[coopCorr]`: Coop exit corridors.
+
+* `[indToggle]`: Antline toggle instance. These are handled directly by the compiler, so they won't actually appear as instances.
+* `[indPanCheck]`, `[indPanTimer]`: Different indicator panel types. Default PeTI doesn't do this, but these can be different instances.
+* `[indPan]`: Both indicator panel types.
+
+* `[transitionEnts]` : Transition instances for map start and stop, plus some essential globals.
+* `[laserEmitter]`, `[laserCatcher]`, `[laserRelay]`: Both the center and offset instance for those items.
+
+* `[door_frame_sp]`: SP door frames.
+* `[door_frame_coop]`: Coop door frames.
+* `[white_frame_sp]`, `[black_frame_coop]`, etc: Black/White SP/Coop door frames.
+* `[door_frame]`: Any entry/exit door frame.
 * `[white_frames]`: White frames only
 * `[black_frames]`: Black frames only
 
+------------------------------------
+
+# List of all defined conditions
 
 ### Meta-Conditions
 
-Metaconditions are conditions run automatically by the compiler. These exist
-so package conditions can choose a priority to run before or after these 
-operations.
-
+Metaconditions are conditions run automatically by the compiler. They cannot be modified, but package conditions can choose a priority to run before or after these operations. Importantly several tests or results must be run before or after some meta-conditions to function properly.
 
 <!-- Only edit above this line. This is generated from text in the compiler code. -->
 
@@ -91,7 +233,9 @@ This is done as a meta-condition to allow placing tiles we will attach to.
 
 Determine the cubes set based on instance settings.
 
-This sets data, but doesn't implement the changes.
+This sets the cube type used by droppers. Marker items like Cube Colourisers,
+Superposition Entanglers, gel splats (if applied to a dropper) and custom cube items
+will have been removed.
 
 #### `link_items` (-300):
 
@@ -103,7 +247,9 @@ Link cameras to monitors.
 
 #### `legacy_scaffold_link` (-250.0001):
 
-Apply the legacy scaffold logic.
+Apply the legacy [scaffold](#UnstScaffold) logic.
+
+Prefer using [LinkedItems](#LinkedItems) instead.
 
 #### `gen_item_outputs` (-250):
 
@@ -112,13 +258,14 @@ Create outputs for all items with connections.
 This performs an optimization pass over items with outputs to remove
 redundancy, then applies all the outputs to the instances. Before this,
 connection count and inversion values are not valid. After this point,
-items may not have connections altered.
+items may not have connections altered, but the connection count is set,
+checkmark/timer instances exist, etc.
 
 #### `position_exit_signs` (-10):
 
 Configure exit signage.
 
-If "remove_exit_signs" is set, then delete them. Otherwise if "signExitInst"
+If "remove_exit_signs" is set, then delete them. Otherwise, if "signExitInst"
 is set, overlay the specified instance on top of the sign pair.
 
 #### `set_elev_videos` (50):
@@ -190,14 +337,17 @@ This does not apply to coop. It checks the 'blueportal' and
 
 #### `generate_cubes` (750):
 
-After other conditions are run, generate cubes.
+Generates cube instances.
+
+After this point, all the addon instances, cube entities, droppers etc have been
+generated.
 
 #### `add_screenshot_logic` (750):
 
 If the screenshot type is 'auto', add in the needed ents.
 
 <!------->
-# Tests
+## Tests
 <!------->
 ### Ungrouped Conditions
 
@@ -363,8 +513,10 @@ Check if an Item Config Panel value matches another value.
 * `ID` is the ID of the group.
 * `Name` is the name of the widget, or "name[timer]" to pick the value for
   timer multi-widgets.
-* If `UseTimer` is true, it uses `$timer_delay` to choose the value to use.
+* The deprecated option `UseTimer` uses `$timer_delay` for the timer value.
+  Instead, use `name[$timer_delay]`.
 * `Value` is the value to compare to.
+* If the value does not exist, this always fails.
 
 ---------
 
@@ -577,7 +729,7 @@ The type should be a space-seperated list of locations:
     * `GOO_BOTTOM` (floor)
 
 <!------->
-# Results
+## Results
 <!------->
 ### Ungrouped Conditions
 
@@ -638,9 +790,10 @@ This can also be used to modify the catapult for bomb-type Gel Droppers.
 
 #### `CustomBarrier`:
 
-Convert regular glass/grating into a custom item.
+Convert regular glass/grating into a custom barrier type.
 
-The specified item needs to have an output which will be connected to glass/grating.
+The parameter is just the ID of the barrier type to produce.
+The item this executes on needs to have an output which is connected to a glass/grating item.
 
 #### `LinkedItem`:
 
@@ -760,8 +913,12 @@ Values:
   This is used to determine all the instance filenames.
 * `single_plat`: An instance used for the entire platform, if it's
   one rail long (and therefore can't move).
+* `multi_track`: If set, replace the track instances with combined versions.
+   Each sub-key should be the length of the piece, with the value the instance to use instead.
+* `multi_overlap_ends`: If true, the multi-instances will include the space spanned by the
+   top/bottom tracks (but those instances will remain).
 * `track_name`: If set, rename track instances following the pattern
-  `plat_name-track_nameXX`. Otherwise all tracks will receive the name
+  `plat_name-track_nameXX`. Otherwise, all tracks will receive the name
   of the platform.
 * `plat_suffix`: If set, add a `_vert` or `_horiz` suffix
   to the platform.
@@ -787,7 +944,7 @@ Add Glass/grating holes. The value is the ID of a BarrierHole.
 **Valid Priority Levels:** less than `-250.0001`
 The pre-2.4.40 version of the condition used to generate Unstationary Scaffolds.
 
-This has since been swapped to use the LinkedItems result, but this is kept for package
+This has since been swapped to use the [LinkedItems](#LinkedItems) result, but this is kept for package
 compatiblity.
 
 #### `AntLaser`:
@@ -820,8 +977,10 @@ Speciallised result to generate catwalks from markers.
 
 Only runs once, and then quits the condition list.
 
+* `markerInst: The instance set in editoritems.
+* `template`: Template ID, with visgroups matching the below instance names.
+
 * Instances:
-    * `markerInst: The instance set in editoritems.
     * `straight_128`/`256`/`512`: Straight sections. Extends East.
     * `corner: An L-corner piece. Connects on North and West sides.
     * `TJunction`: A T-piece. Connects on all but the East side.
@@ -1016,6 +1175,7 @@ If `gridPos` is true, the position will be snapped, so it aligns with
  the 128 brushes (Useful with fizzler/light strip items).
 
 `tex` is the texture to use.
+`scale` allows you to scale up/down the material - this is a multiplier, not the actual value.
 
 If `template` is set, the template should be an axis aligned cube. This
 will be rotated by the instance angles, and then the face with the same
@@ -1284,6 +1444,15 @@ Modify conditions on the current item. Each block inside is applied one by one:
     takes the same parameters as BBox, but the orientation is relative to the tracks not the
     platform. The volume is placed relative to each track end instance, then those are combined
     so it "sweeps" from the first to the last.
+- SweepTrace: Traces in a specified direction, then sweeps a bounding box to the impact point.
+    Intended to produce the collisions for things like funnels or light bridges. The trace
+    starts from the midpoint of the initial bounding box, then a new box is formed from the
+    three points.
+    - type: Space-seperated list of collision types this collision will contain.
+    - tags: Space-seperated list of 'tags' to associate with these collisions.
+    - pos1, pos2: The two positions for this bounding box.
+    - mask: Space-separated list of collision types which stop the trace. This is always
+      stopped by chamber geometry. This defaults to "SOLID GLASS GRATING".
 
 #### `VScriptCollide`:
 
@@ -1465,7 +1634,8 @@ Load a config from the item config panel onto a fixup.
 * `ID` is the ID of the group.
 * `Name` is the name of the widget, or "name[timer]" to pick the value for
   timer multi-widgets.
-* If `UseTimer` is true, it uses `$timer_delay` to choose the value to use.
+* The deprecated option `UseTimer` uses `$timer_delay` for the timer value.
+  Instead, use `name[$timer_delay]`.
 * `resultVar` is the location to store the value into.
 * `Default` is the default value, if the config isn't found.
 
@@ -1480,13 +1650,16 @@ Add an output from an instance to a global or local name.
 Values:
 
 - `output`: The output name. Can be `<ITEM_ID:activate>` or `<ITEM_ID:deactivate>`
-  to lookup that item type.
-- `target`: The name of the target entity
-- `input`: The input to give
-- `parm`: Parameters for the input
-- `delay`: Delay for the output
-- `only_once`: True to make the input last only once (overrides times)
-- `times`: The number of times to trigger the input
+  to look up the output from that item type. (This is unrelated to instance lookups.)
+- `target`: The name of the target entity, local to the instance (if not starting
+  with `@` or `!`). If the target is blank, it is fired directly at the instance. That
+  is only useful if [`replaceInstance`](#replaceInstance) has been used to convert the
+  instance into another entity.
+- `input`: The input to give.
+- `parm`: Parameters for the input.
+- `delay`: Delay for the output.
+- `only_once`: True to make the input last only once (overrides times).
+- `times`: The number of times to trigger the input.
 
 #### `ChangeIOType`:
 
@@ -1556,6 +1729,15 @@ Values:
         overlay entity.
     - If the value starts with `$`, the variable will be copied over.
     - If this is present, `copy_fixup` will be disabled.
+
+#### `AttachInputOverlay`:
+
+**Valid Priority Levels:** less than `-250`
+Add an overlaid instance, which connects to this item as an additional input.
+
+In addition to all options available to `AddOverlay`, this supports the following options:
+    - `input_dual`: If this item is a dual input type, specifies which to use: `"A"`, `"B"` or `"A+B"`.
+    - `input_conf`: The configuration to use for the new item.
 
 #### `addShuffleGroup`:
 
@@ -1681,6 +1863,67 @@ Value is the value to set.
 
 ---------
 
+### Logic
+
+#### `condition`:
+
+Check a different condition if the outer block is true.
+
+#### `switch`:
+
+Run the same test multiple times with different arguments.
+
+* `method` is the way the search is done - `first`, `last`, `random`, or `all`.
+* `test` is the name of the test. (`flag` is accepted for backwards compatibility.)
+* `seed` sets the randomisation seed for this block, for the random mode.
+
+Each keyvalues group is a case to check - the Keyvalues name is the test
+argument, and the contents are the results to execute in that case.
+The special group `"<default>"` is only run if no other test is valid.
+For `random` mode, you can omit the test to choose from all objects. In
+this case the test arguments are ignored.
+
+For example:
+```keyvalues
+"Switch"
+    {
+    "method" "first"
+    "test" "instvar"
+    "$cube_type 0" // "instvar" "cube_type 0"
+        {
+        ...
+        }
+    "$cube_type 1"
+        {
+        ...
+        }
+    "<default>"
+        {
+        // Run for all other types.
+        }
+    }
+// Random mode:
+"Switch"
+    {
+    "method" "random"
+    "seed" "unique text"
+    ""
+        {
+        // Choice 1
+        }
+    ""
+        {
+        // Choice 2
+        }
+    ""
+        {
+        // Choice 3
+        }
+    }
+```
+
+---------
+
 ### Main Conditions
 
 #### `debug`:
@@ -1697,13 +1940,9 @@ Dummy result that doesn't do anything.
 
 #### `timedRelay`:
 
-Generate a logic_relay with outputs delayed by a certain amount.
+Generate a `logic_relay` with outputs delayed by a certain amount.
 
-This allows triggering outputs based $timer_delay values.
-
-#### `condition`:
-
-Check a different condition if the outer block is true.
+This allows triggering outputs based on `$timer_delay` values.
 
 #### `nextInstance`:
 
@@ -1717,20 +1956,6 @@ The value will be ignored.
 Skip to the next condition.
 
 The value will be ignored.
-
-#### `switch`:
-
-Run the same test multiple times with different arguments.
-
-* `method` is the way the search is done - `first`, `last`, `random`, or `all`.
-* `test` is the name of the test. (`flag` is accepted for backwards compatibility.)
-* `seed` sets the randomisation seed for this block, for the random mode.
-
-Each keyvalues group is a case to check - the Keyvalues name is the test
-argument, and the contents are the results to execute in that case.
-The special group `"<default>"` is only run if no other test is valid.
-For `random` mode, you can omit the test to choose from all objects. In
-this case the test arguments are ignored.
 
 #### `staticPiston`:
 

@@ -172,6 +172,9 @@ This enables extra outputs for assisting with package development.
 ## `voice_id` = `'<NONE>'` (Text)
 (Automatic) The ID of the selected voice pack.
 
+## `style_id` = `'BEE2_CLEAN'` (Text)
+(Automatic) The ID of the selected style.
+
 ## `voice_char` = `''` (Text)
 (Automatic) Comma-separated list of characters in the pack.
 
@@ -182,27 +185,4 @@ This enables extra outputs for assisting with package development.
 * 1: 80's Cave
 * 2: 70's Cave 
 * 3: 70's Cave with Caroline
-
-## `voice_studio_inst` (Text)
-(Automatic) Instance to use for monitor backdrop.
-
-## `voice_studio_inter_chance` = `0.0` (Decimal Number)
-(Automatic) Chance to switch to the voice character.
-
-## `voice_studio_cam_loc`(`0 0 0`) (Vector)
-(Automatic) Offset for the camera in the studio.
-
-## `voice_studio_cam_pitch` = `0.0` (Decimal Number)
-(Automatic) Pitch direction of the camera.
-
-## `voice_studio_cam_yaw` = `0.0` (Decimal Number)
-(Automatic) Yaw direction of the camera.
-
-## `voice_studio_actor` (Text)
-(Automatic) Indicates that an actor is in the instance.
-
-If set, no bullseye is output with this name in voicelines.
-
-## `voice_studio_should_shoot` = `False` (True/False)
-(Automatic) Should turrets shoot at this character when shown?
 
