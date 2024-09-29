@@ -10,5 +10,5 @@ Written in C#.
 
 ## Links
 
-- [BMMC Website/Forums](http://beemmc.boards.net)
-- [BMMC Download Page](http://beemmc.boards.net/page/download)
+- [BMPC Website/Forums](http://beemmc.boards.net)
+- [BMPC Download Page](http://beemmc.boards.net/page/download)
