@@ -14,17 +14,31 @@ Note that depending on where you specify images, an additional subfolder may be 
 The simplest definition is the path to a PNG or VTF resource in the package. If no extension is specified, PNGs are looked for. To read a file from another package, the form `PACK_ID:path/to/file` should be used, though the app will fall back to checking every package to allow old packages to still function. To allow for easy theming, a `file.light.png`/`file.dark.png` file will be used instead of `file.png` if specified and that theme is being used.
 
 ## Compound images
-Using a property block, multiple source images can be specified, which will then be composited together. Each keyvalue is a layer, with value a filename, and the name controlling how it behaves:
+More complex definitions can be produced by defining a keyvalues block, containing different image types. Each child keyvalue forms a layer, which gets
+composited together. 
+Using a keyvalues block, multiple source images can be specified, which will then be composited together. Depending on the name, different behaviour applies.
 
-- `img`, `image` or `layer`: The image (with alpha) is composited onto the below layers.
-- `noalpha` or `stripalpha`: The image is placed on top, with fully opaque alpha. All lower layers are therefore ignored.
+- `img`, `image` or `layer`: The image (with alpha) is composited onto the below layers. The contents should either be a filename, or another block of sub-layers.
+- `noalpha` or `stripalpha`: The image is placed on top, with fully opaque alpha. All lower layers are therefore ignored. The contents should either be a filename, or another block of sub-layers.
+- `transform`: This takes an image (defined under the `child` key), then applies one of many transforms to the image (defined by `orient`):
+	- `0`, `none`: No change
+	- `90`, `cw`: Rotate 90&deg; clockwise.
+	- `180`: Rotate 180&deg;.
+	- `270`, `ccw`: Rotate 90&deg; counter-clockwise.
+	- `flip_vert`: Flip vertically, so the top/bottom sides swap.
+	- `flip_horiz`: Flip horizontally, so the left/right sides swap.
 
-As an example, this would merge a translucent image onto a backdrop, then add a number:
+As an example, this would merge a translucent image onto a backdrop, add a sideways sign, then add a number:
 ```keyvalues
 "Image"
 	{
 	"layer" "<color>:FF05EE"
 	"layer" "overlays/some_overlay.vtf"
+	"transform"
+		{
+		"orient" "90"
+		"child" "signage/signage_exit"
+		}
 	"layer" "num_01"
 	}
 ```
