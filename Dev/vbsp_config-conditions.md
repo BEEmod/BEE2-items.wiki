@@ -125,11 +125,11 @@ Sometimes, the order in which conditions executes matters. For this purpose, a '
         * style-specific config
         * Any additional configs `append`ed to the definition.
         * `ItemConfig` definitions.
-    * Any [[#Meta-Conditions]]
+    * Any [[#meta-conditions|Meta-Conditions]]
 
 Since the above ordering is somewhat complex, if ordering matters it's better to explicitly set priority levels.
 
-Note that several tests and results require a specific priority level, so that they run before/after certain [[#Meta-Conditions]].
+Note that several tests and results require a specific priority level, so that they run before/after certain [[#meta-conditions|Meta-Conditions]].
 
 # Instance lookup
 
