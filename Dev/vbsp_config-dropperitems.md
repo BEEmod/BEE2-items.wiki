@@ -2,7 +2,7 @@
 
 For custom cubes, the way this functions is that you do not create the `prop_weighted_cube` yourself, instead telling the compiler how to do so. It handles putting it in the dropper, fizzling/respawning it, etc. Any logic must be done via a "cube addon", which is an instance added on top of the cube. 
 
-Note that in the case where the timer value is used to link a cube and dropper item, each will keep their original unique instance names and will not conflict. All that happens is fizzling/respawn logic is interconnected to make them appear to be part of the same item. 
+Note that in the case where the timer value is used to link a cube and dropper item, each will keep their original unique instance names and will not conflict. All that happens is fizzling/respawn logic is interconnected to make them appear to be part of the same item. For Superposition Entangled cubes, the ghost half is inert and has no logic added at all.
 
 # Cube
 The `Cube` block represents a type of cube which can spawn, and also a 'built in' cube addon for custom cube functionality. It has the following syntax:
@@ -45,6 +45,7 @@ The options are as follows:
 * `BaseTint`: If set, applies a `rendercolor` tint to the model. Any Cube Colouriser tints will be multiplied with this.
 * `Model`: If set, switch to a custom model for the cube. 
 * `ModelColor`: A custom model used when the cube has been colourised with the Cube Colouriser.
+* `ModelSuperPos`: A custom model used for the Superposition "ghost" version, since it is transparent. The "real" cube will use the color model.
 * `ModelSwapMeth`: If a custom model is provided, this specifies the method used to switch, either `setmodel` or `cube_type`. `setmodel()` is a bit more reliable, but Cube Type 6 is required if the collision changes from the base type.
 * `Pack`, `PackColor`: Deprecated, packlists for explicitly setting resources. These are now automatically detected, intelligently excluding any skins that cannot be used.
 * `overlay_inst`, `overlay_pack`, `vscript`, `outputs`, `fixups`: These keys configure the "built in" cube addon for the item, allowing adding custom logic. See [[Cube Addons]] below.
@@ -125,3 +126,6 @@ The options are as follows:
 	* `<cube>`: Set to 1 if this is a cube placed outside a dropper.
 	* `<dropper>`: Set to 1 if this is a cube spawning from a dropper.
 	* `<linked>`: Set to 1 if this is a dropper and dropperless cube linked together, so another cube is linked to this.
+	* `<superpos>`: Set to 1 if this cube is Superposition Entangled. Note that this is always the "real" pair, the "ghost" version is always inert and has no logic.
+	* `<coloured>`/`<colored>`: Set to 1 if this cube has a Colouriser item applied.
+	* `<tint>`: Set to the tint applied to the cube - either the Colouriser, or the cube's base tint.
