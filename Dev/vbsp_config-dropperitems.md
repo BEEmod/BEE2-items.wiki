@@ -47,7 +47,7 @@ The options are as follows:
 * `ModelColor`: A custom model used when the cube has been colourised with the Cube Colouriser.
 * `ModelSwapMeth`: If a custom model is provided, this specifies the method used to switch, either `setmodel` or `cube_type`. `setmodel()` is a bit more reliable, but Cube Type 6 is required if the collision changes from the base type.
 * `Pack`, `PackColor`: Deprecated, packlists for explicitly setting resources. These are now automatically detected, intelligently excluding any skins that cannot be used.
-* `overlay_inst`, `overlay_pack`, `vscript`, `outputs`, `fixups`: These keys configure the "built in" cube addon for the item, allowing adding custom logic. See [[Cube Addons]] below.
+* `overlay_inst`, `overlay_pack`, `vscript`, `outputs`, `fixups`: These keys configure the "built in" cube addon for the item, allowing adding custom logic. See [[#cube-addons|Cube Addons]] description below.
 * `thinkFunc`: Only one think function is permitted, so only the base cube is able to directly set the think function.
 
 # Dropper
