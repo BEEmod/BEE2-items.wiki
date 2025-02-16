@@ -75,6 +75,25 @@ Often, different styles or other variations require only slight changes to be ma
 
 To override, simply arrange in configs to append an additional `Replacements` block with different values. The last occurrence overrides previous values, so they will not be used.
 
+# Collision Types
+In addition to editoritems' collision types, BEE has its own more advanced system to let the compiler know what space items take up. In the future this will be used more heavily. Collision is composed of a number of volumes, like brushes, each with one or more collision types applied:
+
+* `SOLID`: Standard solid walls, props, etc. Everything is blocked by this.
+* `DECORATION`: Defines a location where automatic decoration may not be placed.
+	* Currently has no special behaviour.
+* `GRATING`: Grating blocks movement, but allows bullets, energy beams, etc.
+	* In Coop, optionally players will be prevented from grabbing cubes through this, to stop them teleporting the cube through with the viewmodel grab behaviour.
+* `GLASS`: Glass only allows lasers. 
+	* The Sendificator will continue tracing lasers through thin surfaces marked by this, as opposed to opaque thin walls.
+* `BRIDGE`: Locations occupied by Hard Light Bridges.
+* `FIZZLER`: A standard fizzler.
+* `TEMPORARY`: Only relevant if combined with another type. Indicates that collision is only sometimes present - doors, the path of moving platforms, etc.
+* `ANTLINES`: Antlines should not be placed here.
+* `OOB`: Indicates an area outside the main puzzle, where items should not be placed in. This is added to the exit corridor for instance. 
+	* Any item placed by a Sendificator is immediately fizzled if it lands here.
+
+The `VScriptCollide` result allows instructing the compiler to export these into VScript for it to read from.
+
 # General style options
 
 This sets many style-specific options, which changes how the compiler behaves for each style. This is generally only set in each style, but can be also set in items. All options either have a default value or are optional.
