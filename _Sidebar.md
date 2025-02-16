@@ -56,3 +56,4 @@
 		* [[Style Options|vbsp_config-options]]
 		* [[Fizzlers|vbsp_config-fizzler]]
 		* [[Dropper Items|vbsp_config-dropperitems]]
+		* [[Barriers|vbsp_config-barriers]]

@@ -147,7 +147,10 @@ These are objects used to implement various features, and aren't visible in the 
 ItemConfigs attach to a specific item ID, and allow appending additional config options automatically to the original item. 
 
 ## `"PackList"`
-This defines a list of files which can be packed into the map. 
+This defines a list of files which can be packed into the map. Deprecated, the compiler is generally able to pack things automatically, and anythinng it can't can be specified via `comp_pack`.
 
 ## [`BrushTemplate`](Templates)
 Templates are a variant of instances, which are pre-processed and may be manually imported directly into the map by the compiler. This provides several benefits - brushes may be retextured automatically based on context, and affect or be affected by other nearby items. In future, these will be automatically detected and not require a definition.
+
+## [`BarrierHole`](vbsp_config-barriers#BarrierHole)
+Defines the shape and appearance for holes that can be cut into glass/grating style barriers. This is a package object so that different barrier frames may append specific appearances for their type.
