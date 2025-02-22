@@ -64,12 +64,14 @@ Segments have the following options:
 * `model`: Specifies the model, for prop-type segments.
 * `template`: Specifies the template ID, for brush-type segments.
 
+<!--
 ## Positioning
 Each segment type is positioned in a specific way.
 
-* Straight sections 
-* Corners
-* Convex corners.
+* Straight sections:
+* Corners: 
+* Convex corners:
+--> 
 
 ## Barriers
 Each barrier definition defines a set of brushes, and the frame to use. Two special names exist, `VALVE_GLASS` and `VALVE_GRATING`, applied to the default item. Any custom ones require the use of a `CustomBarrier` condition result, or a `bee2_template_barriersetter` in a template.
@@ -84,6 +86,9 @@ Each barrier definition defines a set of brushes, and the frame to use. Two spec
     "coll_thick" "4"
     "mergeable" "1"
     "frame_world_brush" "0"
+    
+    "HoleVariant" "PREFERRED_FRAME"
+	"HoleVariant" "FALLBACK_FRAME"
 
     "Brush"
       {
@@ -122,9 +127,10 @@ Each barrier definition defines a set of brushes, and the frame to use. Two spec
 
 General options:
 * `Frame` links the frame to use. If multiple are specified, each are independently added.
-* `error_tex` defines the appearance of the barrier in the error display shown after a compile failure. To ensure the reliability of that display, currently custom textures are not possible, so the only valid values are `glass`, `grating`, `white` or `black`. Error data is taken before conditions execute, so custom items won't appear anyway.
-* `mergeable` determines if adjacient items of the same type can merge together, or if each must be kept separate. This should be disabled if the barrier takes inputs or otherwise has logic. If merged, exactly which parts get names from which underlying item is random and uncontrollable.
-* `frame_world_brush` forces the frames to use world brushes instead of `func_detail`. This is a hack to prevent Tinted Glass's surface from carving into frames - once a better solution is created this will probably be removed.
+* `Error_Tex` defines the appearance of the barrier in the error display shown after a compile failure. To ensure the reliability of that display, currently custom textures are not possible, so the only valid values are `glass`, `grating`, `white` or `black`. Error data is taken before conditions execute, so custom items won't appear anyway.
+* `Mergeable` determines if adjacent items of the same type can merge together, or if each must be kept separate. This should be disabled if the barrier takes inputs or otherwise has logic. If merged, exactly which parts get names from which underlying item is random and uncontrollable.
+* `HoleVariant` may be defined multiple times, and specifies the hole variant IDs to use in order of preference. When a hole is placed on a barrier, it will use the first variant that is defined, or abort compilation if none are found. It is recommended to specify several fallbacks so that holes still work even if it doesn't quite match. For example P1, Overgrown and Clean barriers all specify each other's frames, since those will look reasonably correct.
+* `Frame_World_Brush` forces the frames to use world brushes instead of `func_detail`. This is a hack to prevent Tinted Glass's surface from carving into frames - if a better solution is found this will probably be deprecated and removed.
 
 
 ### Brushes
@@ -164,9 +170,17 @@ This is a specialised block of configuration, used to add additional support bea
 
 
 ## Barrier Holes
-Barrier holes define an item which cuts into barriers. To allow them to match the rest of the frame, holes may define multiple variants, depending on the frame used. If no variant is defined for a frame, the hole cannot be placed on it. To allow defining these in multiple packages, Barrier holes are defined as package objects in `info.txt`.
+Barrier holes define an item which cuts into barriers. To allow them to match the rest of the frame, holes may define multiple variants, depending which would match the frame used. If no variant is defined for a frame, the hole cannot be placed on it. To allow defining these in multiple packages, Barrier holes are defined as package objects in `info.txt`.
 
 Note that the behaviour of large holes are somewhat hardcoded, since it has a complex placement scheme to allow it to overlap in some cases.
+
+The variant IDs defined for the builtin hole are currently as follows:
+* `THIN_MODERN_PETI`: The thin grey frame added especially for puzzlemaker.
+* `THIN_MODERN_TESTCHAMBER`: The standard hole composed of dirty brown frame used in most of the Portal 2 campaign.
+* `THIN_MODERN_P1_PLASTICWALL`: Brush holes composed of `plasticwall004`, like in Portal 1. These are square/octagonal, not circular.
+* `THIN_SQUARE_OLDAP`: Rusty squarebeam frames to fit Old Aperture. These are also square/octagonal.
+* `THICK_SQUARE_OLDAP`: Thicker (depthwise) squarebeam frames, used for Tinted Glass. 
+Of course any ID can be defined, and will only be used if a barrier specifies it.
 
 ```keyvalues
 // info.txt:
@@ -196,7 +210,7 @@ Note that the behaviour of large holes are somewhat hardcoded, since it has a co
   * The settings of the tile setters and anything else in the template are ignored. This is done to make it easier to visualise/specify the pattern.
   * Currently, only the large hole is allowed to have a footprint extending out of its voxel. 
 * `error_shape`: If a barrier hole is not placed correctly, this defines the shape used in the error visual. Currently it is not possible to provide custom models here, so the only valid values are `small`, `medium`, `large`, `slot_center` and `slot_offset`.
-* `variants`: Either a config file, or an inline definition for the variants to use. This contains one block for each frame the hole wants to support. If multiple packages define the hole type, these are merged (though the frame IDs would need to be unique).
+* `variants`: Either a config file, or an inline definition for the variants to use. This contains one block for each frame the hole wants to support. If multiple packages define the hole type, these are merged (though the variant IDs would need to be unique).
 
 Variants use templates to define the geometry and collisions for the specified footprint. These should overlap the Z plane. The exact thickness and material is ignored, since the barrier type defines that. Collision volumes should also be included, which similarly have their types overridden by the barrier type.
 
