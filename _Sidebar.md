@@ -44,6 +44,7 @@
 		* [[info.txt|infotxt]]
 		* [[Templates]]
 		* [[Items|Item-Obj]]
+    	* [[Quote Packs]]
 		* [[Corridors]]
 		* [[Config Group]]
 		* [[Localisation]]

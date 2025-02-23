@@ -128,7 +128,7 @@ These define styles which can be chosen. This is generally paired with `Item` ov
 * `Config`: If specified, this config file in the `music/` subfolder will be added to `vbsp_config.cfg` when the music is used as the base track. This does still other channels to be used.
 * `Pack`: Filename to automatically pack if the music track is included. Referenced WAV files will automatically be packed, so this is not usually needed.
 
-## `QuotePack`
+## [`"QuotePack"`](quote-packs)`
 Quote Packs allow defining a set of voice lines which will be selected from dynamically. 
 
 ## `Skybox`
