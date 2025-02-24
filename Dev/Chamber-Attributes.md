@@ -7,7 +7,7 @@ In addition to general use to notify other items, in some cases it can be useful
 
 ## Default Attributes
 
-This is an non-exhastive list of attributes used by the default packages. If multiple names are mentioned, the first is the preferred name. In addition to mentioned items, any variants will set the same attributes.
+This is an non-exhastive list of attributes used by the default packages. If multiple names are mentioned, the first is the preferred name. Generally, variant items like retractable pedestal buttons will set the same attributes as the regular item.
 
 ### General
 * `Deadly`: Set by items which are hazardous to the player, like Turrets or Goo. Though technically able to kill you, this isn't set by things like panels and piston platforms, since that really has to be done on purpose.
@@ -31,6 +31,16 @@ This is an non-exhastive list of attributes used by the default packages. If mul
 * `Flamethrower`, `Fire`: Set by the special 60s variant of the Crusher.
 * `ObservationGrate`: Set by the worldportal-containing Old Aperture Large Observation Room variant.
 * `ObsWorldPortal`: This attribute is used to handle duplicate Large Observation Rooms - the first to be processed and set this attribute gets a worldportal, the others revert to the regular office design. It also causes the other end to be added to the sphere.
+
+### Styles
+These attributes are unconditionally set by the style's configuration.
+* `StyleDecade50s`/`60s`/`70s`/`80s`: Set by Old Aperture styles to indicate the decade.
+* `StyleLocOldAp`: If the style is located in Old Aperture.
+* `StyleLocModern`: If the style is located in the modern facility.
+* `StyleDmgIntact`: Styles with no significant damage (Clean, Portal 1)
+* `StyleDmgDestroyed`: Styles which are heavily damaged (Overgrown, Reconstructing, Wheatley)
+* `StyleDmgAged`: Styles which are intact but aged (Old Aperture).
+* `StyleDmgConstruction`: Styles which are under construction (Art Therapy).
 
 ### Gels
 * `blueGel`, `bounceGel`: Repulsion Gel in any form (splat, dropper, gel-faith-plate). This must be set to enable packing of the relevant painted cube skins.
@@ -78,7 +88,7 @@ This is an non-exhastive list of attributes used by the default packages. If mul
 * `Physler`: Set for the Physics Repulsion Field.
 * `ProLifeformSensor`: Set for the Lifeform Sensor.
 * `DeathFizzler`: Set by the Death Fizzler, in addition to `Fizzler` and `LaserField`.
-* `NeedsAbsFizz`: Set by Portalgun On/Off buttons. This causes Checkpoints and SP Exit Corridors to switch to using an Absolute Fizzler, and for checkpoints contain an orange pgun button dissolver trigger.
+* `NeedsAbsFizz`: Set by Portalgun On/Off buttons. This causes Checkpoints and SP Exit Corridors to switch to using an Absolute Fizzler, and logic to be added to dissolve cubes left on orange portalgun buttons.
 
 ## Supercolliding Super Buttons
 * `FloorButton`: Set by all three variants of Super Buttons.
