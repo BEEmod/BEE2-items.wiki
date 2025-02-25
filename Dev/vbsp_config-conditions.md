@@ -375,17 +375,17 @@ Check if a fizzler is the specified type name.
 Check if markers are present at a position.
 
 Parameters:
-    * `name`: The name to look for. This can contain one `*` to match prefixes/suffixes.
-    * `nameVar`: If found, set this variable to the actual name.
-    * `pos`: The position to check.
-    * `pos2`: If specified, the position is a bounding box from 1 to 2.
-    * `radius`: Check markers within this distance. If this is specified, `pos2` is not permitted.
-    * `global`: If true, positions are an absolute position, ignoring this instance.
-    * `removeFound`: If true, remove the found marker. If you don't need it, this will improve
+* `name`: The name to look for. This can contain one `*` to match prefixes/suffixes.
+* `nameVar`: If found, set this variable to the actual name.
+* `pos`: The position to check.
+* `pos2`: If specified, the position is a bounding box from 1 to 2.
+* `radius`: Check markers within this distance. If this is specified, `pos2` is not permitted.
+* `global`: If true, positions are an absolute position, ignoring this instance.
+* `removeFound`: If true, remove the found marker. If you don't need it, this will improve
       performance.
-    * `copyto`: Copies fixup vars from the searching instance to the one which set the
+* `copyto`: Copies fixup vars from the searching instance to the one which set the
       marker. The value is in the form `$src $dest`.
-    * `copyfrom`: Copies fixup vars from the one that set the marker to the searching instance.
+* `copyfrom`: Copies fixup vars from the one that set the marker to the searching instance.
       The value is in the form `$src $dest`.
 
 #### `random`:
@@ -841,9 +841,9 @@ Parameters:
 Set a marker at a specific position.
 
 Parameters:
-    * `global`: If true, the position is an absolute position, ignoring this instance.
-    * `name`: A name to store to identify this marker/item.
-    * `pos`: The position or offset to use for the marker.
+* `global`: If true, the position is an absolute position, ignoring this instance.
+* `name`: A name to store to identify this marker/item.
+* `pos`: The position or offset to use for the marker.
 
 #### `PistonPlatform`:
 
@@ -866,32 +866,32 @@ configuration directly, or the "itemid" option can be provided. In that case, in
 be looked up under the `<ITEM_ID:bee2_pist_XXX>` names.
 
 Instances:
-    * `fullstatic_0` - `fullstatic_4`: A fully assembled piston at the specified height, used
+* `fullstatic_0` - `fullstatic_4`: A fully assembled piston at the specified height, used
       when it will not move at all. The template below is not used, so this should be included
       in the instance.
-    * `static_1` - `static_3`: Single piston section, below the moving ones and therefore
+* `static_1` - `static_3`: Single piston section, below the moving ones and therefore
       doesn't need to move. 4 isn't present since if the piston is able to move, the tip/platform
       will always be moving.
-    * `dynamic_1` - `dynamic_4`: Single piston section, which can move and is parented to
+* `dynamic_1` - `dynamic_4`: Single piston section, which can move and is parented to
        `pistX`. These should probably be identical to the corresponding `static_X` instance, but
        just movable.
 
 Parameters:
-    * `itemid`: If set, instances will be looked up on this item, as mentioned above.
-    * `has_dn_fizz`: If true, enable the VScript's Think function to enable/disable fizzler
+* `itemid`: If set, instances will be looked up on this item, as mentioned above.
+* `has_dn_fizz`: If true, enable the VScript's Think function to enable/disable fizzler
       triggers.
-    * `auto_var`: This should be a 0/1 (or fixup variable containing the same) to indicate if
+* `auto_var`: This should be a 0/1 (or fixup variable containing the same) to indicate if
       the piston has automatic movement, and so cannot use the "full static" instances.
-    * `source_ent`: If sounds are used, set this to the name of an entity which is used as the
+* `source_ent`: If sounds are used, set this to the name of an entity which is used as the
       source location for the sounds.
-    * `snd_start`, `snd_stop`: Soundscript / raw WAV played when the piston starts/stops moving.
-    * `snd_loop`: Looping soundscript / raw WAV played while the piston moves.
-    * `speed`: Speed of the piston in units per second. Defaults to 150.
-    * `template`: Specifies a brush template ID used to generate the `func_movelinear`s. This
+* `snd_start`, `snd_stop`: Soundscript / raw WAV played when the piston starts/stops moving.
+* `snd_loop`: Looping soundscript / raw WAV played while the piston moves.
+* `speed`: Speed of the piston in units per second. Defaults to 150.
+* `template`: Specifies a brush template ID used to generate the `func_movelinear`s. This
        should contain brushes for collision, each with different visgroups. This is then
        offset as required to the starting position, and tied to the appropriate entities.
        Static parts are made `func_detail`.
-    * `visgroup_1`-`visgroup_3`, `visgroup_top`: Names of the visgroups in the template for each
+* `visgroup_1`-`visgroup_3`, `visgroup_top`: Names of the visgroups in the template for each
        piston segment. Defaults to `pist_1`-`pist_4`.
 
 #### `Python`:
@@ -1470,18 +1470,18 @@ The SOLID type is excluded, since TraceLine should handle that, and it'd be a ma
 #### `CubeAddon`:
 
 **Aliases:** `DropperAddon`  
-**Valid Priority Levels:** between `-750` – `+750` (inclusive)
+**Valid Priority Levels:** between `-750` Â– `+750` (inclusive)
 Attach an addon to an item.
 
 #### `SetDropperOffset`:
 
-**Valid Priority Levels:** between `-750` – `+750` (inclusive)
+**Valid Priority Levels:** between `-750` Â– `+750` (inclusive)
 Update the position cubes will be spawned at for a dropper.
 
 #### `ChangeCubeType`:
 
 **Aliases:** `SetCubeType`  
-**Valid Priority Levels:** between `-750` – `+750` (inclusive)
+**Valid Priority Levels:** between `-750` Â– `+750` (inclusive)
 Change the cube-type of a cube item.
 
 This is only valid on `ITEM_BOX_DROPPER`, `ITEM_CUBE`, and instances
