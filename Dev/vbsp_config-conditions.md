@@ -316,7 +316,18 @@ Generates fizzler models and the brushes according to their set types.
 After this is done, fizzler-related conditions will not function correctly.
 However the model instances are now available for modification.
 
-#### `set_player_portalgun` (500):
+#### `generate_cubes` (750):
+
+Generates cube instances.
+
+After this point, all the addon instances, cube entities, droppers etc have been
+generated.
+
+#### `add_screenshot_logic` (750):
+
+If the screenshot type is 'auto', add in the needed ents.
+
+#### `set_player_portalgun` (800):
 
 Controls which portalgun the player will be given.
 
@@ -335,30 +346,66 @@ This does not apply to coop. It checks the 'blueportal' and
   device the `@portalgun` manager script is added to enable these features.
   `NeedsPortalMan` still works to add this in Coop.
 
-#### `generate_cubes` (750):
-
-Generates cube instances.
-
-After this point, all the addon instances, cube entities, droppers etc have been
-generated.
-
-#### `add_screenshot_logic` (750):
-
-If the screenshot type is 'auto', add in the needed ents.
-
 <!------->
 ## Tests
 <!------->
+
+<details open>
+<summary>Table Of Contents</summary>
+* Ungrouped Conditions
+	* [`debug`](#beecond-tests-debug)
+	* [`FaithType`](#beecond-tests-faithtype)
+	* [`FizzlerType`](#beecond-tests-fizzlertype)
+	* [`CheckMarker`](#beecond-tests-checkmarker)
+	* [`random`](#beecond-tests-random)
+	* [`LockingIO`](#beecond-tests-lockingio)
+* Cubes/Droppers
+	* [`CubeType`](#beecond-tests-cubetype)
+	* [`DropperColor`](#beecond-tests-droppercolor)
+* Global Properties
+	* [`styleVar`](#beecond-tests-stylevar)
+	* [`has`](#beecond-tests-has)
+	* [`has_music`](#beecond-tests-has_music)
+	* [`Game`](#beecond-tests-game)
+	* [`has_char`](#beecond-tests-has_char)
+	* [`HasCavePortrait`](#beecond-tests-hascaveportrait)
+	* [`entryCorridor`](#beecond-tests-entrycorridor)
+	* [`exitCorridor`](#beecond-tests-exitcorridor)
+	* [`ifMode`/`iscoop`/`gamemode`](#beecond-tests-ifmode)
+	* [`ifPreview`/`preview`](#beecond-tests-ifpreview)
+	* [`hasExitSignage`](#beecond-tests-hasexitsignage)
+	* [`ItemConfig`](#beecond-tests-itemconfig)
+* Instances
+	* [`instance`](#beecond-tests-instance)
+	* [`instFlag`/`InstPart`](#beecond-tests-instflag)
+	* [`hasInst`](#beecond-tests-hasinst)
+	* [`hasTrait`](#beecond-tests-hastrait)
+	* [`instVar`](#beecond-tests-instvar)
+	* [`offsetDist`](#beecond-tests-offsetdist)
+* Logic
+	* [`AND`](#beecond-tests-and)
+	* [`OR`](#beecond-tests-or)
+	* [`NOT`](#beecond-tests-not)
+	* [`XOR`](#beecond-tests-xor)
+	* [`NOR`](#beecond-tests-nor)
+	* [`NAND`](#beecond-tests-nand)
+* Positioning
+	* [`rotation`/`angle`/`angles`/`orient`/`orientation`/`dir`/`direction`](#beecond-tests-rotation)
+	* [`posIsSolid`](#beecond-tests-posissolid)
+	* [`PosIsGoo`](#beecond-tests-posisgoo)
+	* [`BlockType`](#beecond-tests-blocktype)
+</details>
+
 ### Ungrouped Conditions
 
-#### `debug`:
+#### <a id="beecond-tests-debug">`debug`</a>:
 
 Displays text when executed, for debugging conditions.
 
 If the text ends with an '=', the instance will also be displayed.
 As a test, this always evaluates as true.
 
-#### `FaithType`:
+#### <a id="beecond-tests-faithtype">`FaithType`</a>:
 
 **Valid Priority Levels:** greater than `-900`
 Determine the type of faith plate used.
@@ -366,11 +413,11 @@ Determine the type of faith plate used.
 The value can be set to 'straight', 'straightup', 'angled',
 or 'any' to detect those types of plates.
 
-#### `FizzlerType`:
+#### <a id="beecond-tests-fizzlertype">`FizzlerType`</a>:
 
 Check if a fizzler is the specified type name.
 
-#### `CheckMarker`:
+#### <a id="beecond-tests-checkmarker">`CheckMarker`</a>:
 
 Check if markers are present at a position.
 
@@ -382,17 +429,17 @@ Parameters:
 * `radius`: Check markers within this distance. If this is specified, `pos2` is not permitted.
 * `global`: If true, positions are an absolute position, ignoring this instance.
 * `removeFound`: If true, remove the found marker. If you don't need it, this will improve
-      performance.
+  performance.
 * `copyto`: Copies fixup vars from the searching instance to the one which set the
-      marker. The value is in the form `$src $dest`.
+  marker. The value is in the form `$src $dest`.
 * `copyfrom`: Copies fixup vars from the one that set the marker to the searching instance.
-      The value is in the form `$src $dest`.
+  The value is in the form `$src $dest`.
 
-#### `random`:
+#### <a id="beecond-tests-random">`random`</a>:
 
 Randomly is either true or false.
 
-#### `LockingIO`:
+#### <a id="beecond-tests-lockingio">`LockingIO`</a>:
 
 The LockingIO test is no longer used.
 Configure locking items in the enhanced editoritems configuration.
@@ -401,7 +448,7 @@ Configure locking items in the enhanced editoritems configuration.
 
 ### Cubes/Droppers
 
-#### `CubeType`:
+#### <a id="beecond-tests-cubetype">`CubeType`</a>:
 
 **Valid Priority Levels:** greater than `-750`
 Check if an instance is/should be a cube.
@@ -418,7 +465,7 @@ The value should be the ID of a cube type, or the following special values:
 * `<dropper>`: The dropper half of a pair.
 * `<cube>`: The cube half of a pair.
 
-#### `DropperColor`:
+#### <a id="beecond-tests-droppercolor">`DropperColor`</a>:
 
 **Valid Priority Levels:** greater than `-750`
 Detect the color of a cube on droppers.
@@ -430,25 +477,25 @@ which will have the tint copied into it.
 
 ### Global Properties
 
-#### `styleVar`:
+#### <a id="beecond-tests-stylevar">`styleVar`</a>:
 
 Checks if the given Style Var is true.
 
 Use the NOT test or "!styleVar" to invert if needed.
 
-#### `has`:
+#### <a id="beecond-tests-has">`has`</a>:
 
 Checks if the given Voice Attribute is present.
 
 Use the NOT test or "!has" to invert if needed.
 
-#### `has_music`:
+#### <a id="beecond-tests-has_music">`has_music`</a>:
 
 Checks the selected music ID.
 
 Use `<NONE>` for no music.
 
-#### `Game`:
+#### <a id="beecond-tests-game">`Game`</a>:
 
 Checks which game is being modded.
 
@@ -464,7 +511,7 @@ Accepts the following aliases instead of a Steam ID:
 - `DEST_AP`
 - `Destroyed Aperture`
 
-#### `has_char`:
+#### <a id="beecond-tests-has_char">`has_char`</a>:
 
 Checks to see if the given charcter is present in the voice pack.
 
@@ -472,26 +519,26 @@ Checks to see if the given charcter is present in the voice pack.
 This is case-insensitive, and allows partial matches - `Cave` matches
 a voice pack with `Cave Johnson`.
 
-#### `HasCavePortrait`:
+#### <a id="beecond-tests-hascaveportrait">`HasCavePortrait`</a>:
 
 Checks to see if the Cave Portrait option is set for the given voice pack.
     
 
-#### `entryCorridor`:
+#### <a id="beecond-tests-entrycorridor">`entryCorridor`</a>:
 
 Check the selected entry corridor matches this filename.
 
-#### `exitCorridor`:
+#### <a id="beecond-tests-exitcorridor">`exitCorridor`</a>:
 
 Check the selected exit corridor matches this filename.
 
-#### `ifMode`:
+#### <a id="beecond-tests-ifmode">`ifMode`</a>:
 
 **Aliases:** `iscoop`, `gamemode`  
 Checks if the game mode is `SP` or `COOP`.
     
 
-#### `ifPreview`:
+#### <a id="beecond-tests-ifpreview">`ifPreview`</a>:
 
 **Aliases:** `preview`  
 Checks if the preview mode status equals the given value.
@@ -502,11 +549,11 @@ they start in the elevator.
 
 Preview mode is always `False` when publishing.
 
-#### `hasExitSignage`:
+#### <a id="beecond-tests-hasexitsignage">`hasExitSignage`</a>:
 
 Check to see if either exit sign is present.
 
-#### `ItemConfig`:
+#### <a id="beecond-tests-itemconfig">`ItemConfig`</a>:
 
 Check if an Item Config Panel value matches another value.
 
@@ -522,20 +569,20 @@ Check if an Item Config Panel value matches another value.
 
 ### Instances
 
-#### `instance`:
+#### <a id="beecond-tests-instance">`instance`</a>:
 
 Evaluates True if the instance matches the given file.
 
-#### `instFlag`:
+#### <a id="beecond-tests-instflag">`instFlag`</a>:
 
 **Aliases:** `InstPart`  
 Evaluates True if the instance contains the given portion.
 
-#### `hasInst`:
+#### <a id="beecond-tests-hasinst">`hasInst`</a>:
 
 Checks if the given instance is present anywhere in the map.
 
-#### `hasTrait`:
+#### <a id="beecond-tests-hastrait">`hasTrait`</a>:
 
 Check if the instance has a specific 'trait', which is set by code.
 
@@ -594,7 +641,7 @@ Current traits:
 * `tbeam_emitter`: Funnel emitter.
 * `tbeam_frame`: Funnel frame.
 
-#### `instVar`:
+#### <a id="beecond-tests-instvar">`instVar`</a>:
 
 Checks if the $replace value matches the given value.
 
@@ -604,7 +651,7 @@ The operator can be any of `=`, `==`, `<`, `>`, `<=`, `>=`, `!=`.
 If omitted, the operation is assumed to be `==`.
 If only a single value is present, it is tested as a boolean.
 
-#### `offsetDist`:
+#### <a id="beecond-tests-offsetdist">`offsetDist`</a>:
 
 Check if the given instance is in an offset position.
 
@@ -616,29 +663,29 @@ The value can be the distance for an exact check, '< x', '> $var', etc.
 
 ### Logic
 
-#### `AND`:
+#### <a id="beecond-tests-and">`AND`</a>:
 
 The AND group evaluates True if all subtests are True.
 
-#### `OR`:
+#### <a id="beecond-tests-or">`OR`</a>:
 
 The OR group evaluates True if any subtests are True.
 
-#### `NOT`:
+#### <a id="beecond-tests-not">`NOT`</a>:
 
 The NOT group inverts the value of it's one subtest.
 
 Alternatively, simply prefix any test with `!` (`"!instance"`).
 
-#### `XOR`:
+#### <a id="beecond-tests-xor">`XOR`</a>:
 
 The XOR group returns True if the number of true subtests is odd.
 
-#### `NOR`:
+#### <a id="beecond-tests-nor">`NOR`</a>:
 
 The NOR group evaluates True if any subtests are False.
 
-#### `NAND`:
+#### <a id="beecond-tests-nand">`NAND`</a>:
 
 The NAND group evaluates True if all subtests are False.
 
@@ -646,7 +693,7 @@ The NAND group evaluates True if all subtests are False.
 
 ### Positioning
 
-#### `rotation`:
+#### <a id="beecond-tests-rotation">`rotation`</a>:
 
 **Aliases:** `angle`, `angles`, `orient`, `orientation`, `dir`, `direction`  
 Check that an instance is pointed in a direction.
@@ -661,7 +708,7 @@ options:
 - `Allow_inverse`: If true, this also returns True if the instance is
     pointed the opposite direction .
 
-#### `posIsSolid`:
+#### <a id="beecond-tests-posissolid">`posIsSolid`</a>:
 
 Checks to see if a tile is present at the given location.
 
@@ -694,13 +741,13 @@ Checks to see if a tile is present at the given location.
   in the VMF. This key will be written into the comment field to assist with identifying the
   relevant condition.
 
-#### `PosIsGoo`:
+#### <a id="beecond-tests-posisgoo">`PosIsGoo`</a>:
 
 Check to see if a given location is submerged in goo.
 
 `0 0 0` is the origin of the instance, values are in `128` increments.
 
-#### `BlockType`:
+#### <a id="beecond-tests-blocktype">`BlockType`</a>:
 
 Determine the block type at a grid position.
 
@@ -731,20 +778,153 @@ The type should be a space-seperated list of locations:
 <!------->
 ## Results
 <!------->
+
+<details open>
+<summary>Table Of Contents</summary>
+* Ungrouped Conditions
+	* [`QuoteEvent`](#beecond-results-quoteevent)
+	* [`SetAreaTex`](#beecond-results-setareatex)
+	* [`custAntline`](#beecond-results-custantline)
+	* [`Error`](#beecond-results-error)
+	* [`setFaithAttrs`/`setFaith`/`setFaithAttr`](#beecond-results-setfaithattrs)
+	* [`CustomBarrier`](#beecond-results-custombarrier)
+	* [`LinkedItem`](#beecond-results-linkeditem)
+	* [`SetMarker`](#beecond-results-setmarker)
+	* [`PistonPlatform`](#beecond-results-pistonplatform)
+	* [`Python`/`Operation`](#beecond-results-python)
+	* [`trackPlatform`](#beecond-results-trackplatform)
+* 00special
+	* [`BarrierHole`/`GlassHole`](#beecond-results-barrierhole)
+	* [`UnstScaffold`](#beecond-results-unstscaffold)
+	* [`AntLaser`](#beecond-results-antlaser)
+	* [`ATLAS_SpawnPoint`](#beecond-results-atlas_spawnpoint)
+	* [`TagFizzler`](#beecond-results-tagfizzler)
+	* [`makeCatwalk`](#beecond-results-makecatwalk)
+	* [`ConveyorBelt`](#beecond-results-conveyorbelt)
+	* [`CutOutTile`](#beecond-results-cutouttile)
+	* [`ResizeableTrigger`](#beecond-results-resizeabletrigger)
+	* [`SendificatorLaser`](#beecond-results-sendificatorlaser)
+	* [`Sendificator`](#beecond-results-sendificator)
+	* [`SignageItem`](#beecond-results-signageitem)
+	* [`CustVactube`](#beecond-results-custvactube)
+* Brushes
+	* [`GenRotatingEnt`](#beecond-results-genrotatingent)
+	* [`AlterTexture`/`AlterTex`/`AlterFace`](#beecond-results-altertexture)
+	* [`AddBrush`](#beecond-results-addbrush)
+	* [`TemplateBrush`/`BrushTemplate`](#beecond-results-templatebrush)
+	* [`MarkAntigel`](#beecond-results-markantigel)
+	* [`CheckpointTrigger`](#beecond-results-checkpointtrigger)
+	* [`SetTile`/`SetTiles`](#beecond-results-settile)
+	* [`addPlacementHelper`](#beecond-results-addplacementhelper)
+	* [`SetPanelOptions`/`SetPanelOpts`/`SetPanOptions`/`SetPanOpts`/`AlterPanelOptions`/`AlterPanelOpts`/`AlterPanOptions`/`AlterPanOpts`](#beecond-results-setpaneloptions)
+	* [`CreatePanel`](#beecond-results-createpanel)
+	* [`TransferBullseye`](#beecond-results-transferbullseye)
+	* [`RotateToPanel`](#beecond-results-rotatetopanel)
+* Collisions
+	* [`Collisions`](#beecond-results-collisions)
+	* [`VScriptCollide`](#beecond-results-vscriptcollide)
+* Cubes/Droppers
+	* [`CubeAddon`/`DropperAddon`](#beecond-results-cubeaddon)
+	* [`SetDropperOffset`](#beecond-results-setdropperoffset)
+	* [`ChangeCubeType`/`SetCubeType`](#beecond-results-changecubetype)
+	* [`CubeFilter`](#beecond-results-cubefilter)
+	* [`VScriptCubePredicate`](#beecond-results-vscriptcubepredicate)
+* Entities
+	* [`TemplateOverlay`](#beecond-results-templateoverlay)
+	* [`createEntity`](#beecond-results-createentity)
+	* [`WaterSplash`](#beecond-results-watersplash)
+	* [`FunnelLight`](#beecond-results-funnellight)
+* Fizzlers
+	* [`ChangeFizzlerType`](#beecond-results-changefizzlertype)
+	* [`ReshapeFizzler`](#beecond-results-reshapefizzler)
+* Global Properties
+	* [`setOption`](#beecond-results-setoption)
+	* [`styleVar`](#beecond-results-stylevar)
+	* [`has`](#beecond-results-has)
+	* [`PreCacheModel`](#beecond-results-precachemodel)
+	* [`GetItemConfig`](#beecond-results-getitemconfig)
+* I/O
+	* [`AddOutput`](#beecond-results-addoutput)
+	* [`ChangeIOType`](#beecond-results-changeiotype)
+	* [`AppendConnInputs`](#beecond-results-appendconninputs)
+* Instance Generation
+	* [`addGlobal`](#beecond-results-addglobal)
+	* [`addOverlay`/`overlayinst`](#beecond-results-addoverlay)
+	* [`AttachInputOverlay`](#beecond-results-attachinputoverlay)
+	* [`addShuffleGroup`](#beecond-results-addshufflegroup)
+	* [`addCavePortrait`](#beecond-results-addcaveportrait)
+* Instances
+	* [`rename`/`changeInstance`](#beecond-results-rename)
+	* [`suffix`/`instSuffix`](#beecond-results-suffix)
+	* [`setKey`](#beecond-results-setkey)
+	* [`instVar`/`instVarSuffix`](#beecond-results-instvar)
+	* [`setInstVar`/`assign`/`setFixupVar`](#beecond-results-setinstvar)
+	* [`mapInstVar`](#beecond-results-mapinstvar)
+	* [`clearOutputs`/`clearOutput`](#beecond-results-clearoutputs)
+	* [`removeFixup`/`deleteFixup`/`removeInstVar`/`deleteInstVar`](#beecond-results-removefixup)
+	* [`localTarget`](#beecond-results-localtarget)
+	* [`replaceInstance`](#beecond-results-replaceinstance)
+	* [`GlobalInput`](#beecond-results-globalinput)
+	* [`ScriptVar`](#beecond-results-scriptvar)
+* Logic
+	* [`condition`](#beecond-results-condition)
+	* [`switch`](#beecond-results-switch)
+* Main Conditions
+	* [`debug`](#beecond-results-debug)
+	* [`dummy`/`nop`/`do_nothing`](#beecond-results-dummy)
+	* [`timedRelay`](#beecond-results-timedrelay)
+	* [`nextInstance`](#beecond-results-nextinstance)
+	* [`endCondition`/`nextCondition`](#beecond-results-endcondition)
+	* [`staticPiston`](#beecond-results-staticpiston)
+	* [`GooDebris`](#beecond-results-goodebris)
+* Monitors
+	* [`Monitor`](#beecond-results-monitor)
+	* [`Camera`](#beecond-results-camera)
+* Packing
+	* [`Pack`](#beecond-results-pack)
+	* [`PackFile`](#beecond-results-packfile)
+* Positioning
+	* [`ReadSurfType`](#beecond-results-readsurftype)
+	* [`SetBlock`](#beecond-results-setblock)
+	* [`forceUpright`](#beecond-results-forceupright)
+	* [`switchOrientation`](#beecond-results-switchorientation)
+	* [`setAngles`](#beecond-results-setangles)
+	* [`OffsetInst`/`offsetinstance`](#beecond-results-offsetinst)
+	* [`OppositeWallDist`](#beecond-results-oppositewalldist)
+	* [`RotateInst`/`RotateInstance`](#beecond-results-rotateinst)
+* Randomisation
+	* [`random`](#beecond-results-random)
+	* [`variant`](#beecond-results-variant)
+	* [`RandomNum`](#beecond-results-randomnum)
+	* [`RandomVec`](#beecond-results-randomvec)
+	* [`randomShift`](#beecond-results-randomshift)
+* Removed
+	* [`HollowBrush`](#beecond-results-hollowbrush)
+	* [`MarkLocking`](#beecond-results-marklocking)
+	* [`changeOutputs`](#beecond-results-changeoutputs)
+	* [`changeInputs`](#beecond-results-changeinputs)
+	* [`FaithBullseye`](#beecond-results-faithbullseye)
+	* [`faithMods`](#beecond-results-faithmods)
+</details>
+
 ### Ungrouped Conditions
 
-#### `QuoteEvent`:
+#### <a id="beecond-results-quoteevent">`QuoteEvent`</a>:
 
 **Valid Priority Levels:** less than `+100`
-Enable a quote event. The given file is the default instance.
+Enable a quote event.
 
-#### `SetAreaTex`:
+Options:
+* `id`: The quote event ID to enable.
+* `file`: If no quote event is present with the specified ID, this instance is placed instead.
+
+#### <a id="beecond-results-setareatex">`SetAreaTex`</a>:
 
 Force an area to use certain textures.
 
 This only works in styles using the clumping texture algorithm.
 
-#### `custAntline`:
+#### <a id="beecond-results-custantline">`custAntline`</a>:
 
 **Valid Priority Levels:** less than `-250`
 Customise the output antlines.
@@ -760,7 +940,7 @@ Options:
     antlines. This is a fixup var which will be set to the name of the
     overlays, for user control.
 
-#### `Error`:
+#### <a id="beecond-results-error">`Error`</a>:
 
 When executed, this causes the compilation to immediately fail with a custom message.
 
@@ -776,7 +956,7 @@ Parameters:
       key is a name which should match a `{field}` in the original message. The value is then
       substituted for that field, if present. These values will always be HTML-escaped.
 
-#### `setFaithAttrs`:
+#### <a id="beecond-results-setfaithattrs">`setFaithAttrs`</a>:
 
 **Aliases:** `setFaith`, `setFaithAttr`  
 **Valid Priority Levels:** greater than `-900`
@@ -788,14 +968,14 @@ This can also be used to modify the catapult for bomb-type Gel Droppers.
   helper trigger, it will be offset upward.
 - `offset`: Allow shifting the triggers around.
 
-#### `CustomBarrier`:
+#### <a id="beecond-results-custombarrier">`CustomBarrier`</a>:
 
 Convert regular glass/grating into a custom barrier type.
 
 The parameter is just the ID of the barrier type to produce.
 The item this executes on needs to have an output which is connected to a glass/grating item.
 
-#### `LinkedItem`:
+#### <a id="beecond-results-linkeditem">`LinkedItem`</a>:
 
 **Valid Priority Levels:** less than `-300`
 Marks the current instance for linkage together into a chain.
@@ -836,7 +1016,7 @@ Parameters:
 * `endcap_free_rotate`: If true, the endcap can point in any angle, otherwise
   it points in the nearest 90-degree angle.
 
-#### `SetMarker`:
+#### <a id="beecond-results-setmarker">`SetMarker`</a>:
 
 Set a marker at a specific position.
 
@@ -845,15 +1025,15 @@ Parameters:
 * `name`: A name to store to identify this marker/item.
 * `pos`: The position or offset to use for the marker.
 
-#### `PistonPlatform`:
+#### <a id="beecond-results-pistonplatform">`PistonPlatform`</a>:
 
 Generates piston platforms with optimized logic.
 
 This does assume the item behaves similar to the original platform, and will use that VScript.
 
 The first thing this result does is determine if the piston is able to move (has inputs, or
-automatic mode is enabled). If it cannot, the entire piston can use `prop_static` props,
-so a single  "full static" instance is used. Otherwise, it will need to move, so
+automatic mode is enabled). If it cannot, the entire piston doesn't need mechanisms, so a
+"full static" instance is able to be used. Otherwise, it will need to move, so
 `func_movelinears` must be generated. In this case, 4 pistons are generated. The ones below
 the bottom point set for the piston (if any) aren't going to move, so they can still be static.
 But the moving sections must be dynamic.
@@ -866,40 +1046,39 @@ configuration directly, or the "itemid" option can be provided. In that case, in
 be looked up under the `<ITEM_ID:bee2_pist_XXX>` names.
 
 Instances:
-* `fullstatic_0` - `fullstatic_4`: A fully assembled piston at the specified height, used
-      when it will not move at all. The template below is not used, so this should be included
-      in the instance.
-* `static_1` - `static_3`: Single piston section, below the moving ones and therefore
-      doesn't need to move. 4 isn't present since if the piston is able to move, the tip/platform
-      will always be moving.
-* `dynamic_1` - `dynamic_4`: Single piston section, which can move and is parented to
-       `pistX`. These should probably be identical to the corresponding `static_X` instance, but
-       just movable.
+* `fullstatic_0` - `fullstatic_4`: A fully assembled piston at the specified height, used when
+  it will not move at all. The template below is not generated, so this should be included in
+  the instance.
+* `static_1` - `static_3`: Single piston section, below the moving ones and therefore doesn't
+  need to move. 4 isn't present since if the piston is able to move, the tip/platform will
+  always be moving.
+* `dynamic_1` - `dynamic_4`: Single piston section, which can move and is parented to `pistX`.
+  These should be visually identical to the corresponding `static_X` instance, just movable.
 
 Parameters:
 * `itemid`: If set, instances will be looked up on this item, as mentioned above.
-* `has_dn_fizz`: If true, enable the VScript's Think function to enable/disable fizzler
-      triggers.
+* `has_dn_fizz`: If true, enable the VScript's Think function to automatically enable/disable
+  fizzler triggers. This kills players/objects only if the piston gets jammed when retracting.
 * `auto_var`: This should be a 0/1 (or fixup variable containing the same) to indicate if
-      the piston has automatic movement, and so cannot use the "full static" instances.
+  the piston has automatic movement, and so cannot use the "full static" instances.
 * `source_ent`: If sounds are used, set this to the name of an entity which is used as the
-      source location for the sounds.
+  source location for the sounds.
 * `snd_start`, `snd_stop`: Soundscript / raw WAV played when the piston starts/stops moving.
 * `snd_loop`: Looping soundscript / raw WAV played while the piston moves.
 * `speed`: Speed of the piston in units per second. Defaults to 150.
 * `template`: Specifies a brush template ID used to generate the `func_movelinear`s. This
-       should contain brushes for collision, each with different visgroups. This is then
-       offset as required to the starting position, and tied to the appropriate entities.
-       Static parts are made `func_detail`.
+   should contain brushes for collision, each with different visgroups. The brushes are then
+   offset as required to the starting position, and tied to the appropriate entities.
+   If static, the brushes are made `func_detail` instead of `func_movelinear`.
 * `visgroup_1`-`visgroup_3`, `visgroup_top`: Names of the visgroups in the template for each
-       piston segment. Defaults to `pist_1`-`pist_4`.
+   piston segment. Defaults to `pist_1`-`pist_4`.
 
-#### `Python`:
+#### <a id="beecond-results-python">`Python`</a>:
 
 **Aliases:** `Operation`  
 Apply a function to a fixup.
 
-#### `trackPlatform`:
+#### <a id="beecond-results-trackplatform">`trackPlatform`</a>:
 
 Logic specific to Track Platforms.
 
@@ -917,6 +1096,8 @@ Values:
    Each sub-key should be the length of the piece, with the value the instance to use instead.
 * `multi_overlap_ends`: If true, the multi-instances will include the space spanned by the
    top/bottom tracks (but those instances will remain).
+* `track_len_var`: If defined, track instances will set this $fixup variable to the length
+   of the instance.
 * `track_name`: If set, rename track instances following the pattern
   `plat_name-track_nameXX`. Otherwise, all tracks will receive the name
   of the platform.
@@ -934,12 +1115,12 @@ Values:
 These are used to implement complex items which need their own code.
 They have limited utility otherwise.
 
-#### `BarrierHole`:
+#### <a id="beecond-results-barrierhole">`BarrierHole`</a>:
 
 **Aliases:** `GlassHole`  
 Add Glass/grating holes. The value is the ID of a BarrierHole.
 
-#### `UnstScaffold`:
+#### <a id="beecond-results-unstscaffold">`UnstScaffold`</a>:
 
 **Valid Priority Levels:** less than `-250.0001`
 The pre-2.4.40 version of the condition used to generate Unstationary Scaffolds.
@@ -947,14 +1128,24 @@ The pre-2.4.40 version of the condition used to generate Unstationary Scaffolds.
 This has since been swapped to use the [LinkedItems](#LinkedItems) result, but this is kept for package
 compatiblity.
 
-#### `AntLaser`:
+#### <a id="beecond-results-antlaser">`AntLaser`</a>:
 
 **Valid Priority Levels:** less than `-250`
 The condition to generate AntLasers and Antline Corners.
 
 This is executed once to modify all instances.
+Parameters are all for antlasers, the corner follows the style definition:
+* GlowKeys: Keyvalues for a glow env_sprite generated at each node. If absent, none are added.
+* GlowHeight: Distance above the floor to generate the glow sprite, if present.
+* BeamKeys: Keyvalues for the env_beams generated to connect nodes. If absent, none are added.
+* LasStart: Distance above the floor to position each beam, if present.
+* CableKeys: Keyvalues for the move_ropes generated to connect nodes. If absent, none are added.
+* RopePos: Instance-local offset for each rope.
+* on_state, off_state: Antline states (except for tex_frame), used to specify the default behaviours.
 
-#### `ATLAS_SpawnPoint`:
+In the instance, the emitter model must be named `mdl`, and have `$skin`/`$skinset` fixups.
+
+#### <a id="beecond-results-atlas_spawnpoint">`ATLAS_SpawnPoint`</a>:
 
 Create the spawn point for ATLAS in the entry corridor.
 
@@ -963,7 +1154,7 @@ need to have the paint gun logic. The two parameters `origin` and `angles` must 
 determine the required position, or `facing` can be set for older files. If `global` is set,
 the spawn point will be absolute instead of relative to the current instance.
 
-#### `TagFizzler`:
+#### <a id="beecond-results-tagfizzler">`TagFizzler`</a>:
 
 **Valid Priority Levels:** less than `-250`
 Add an Aperture Tag Paint Gun activation fizzler.
@@ -971,7 +1162,7 @@ Add an Aperture Tag Paint Gun activation fizzler.
 These fizzlers are created via signs, and work very specially.
 This must be before -250 so that it runs before fizzlers and connections.
 
-#### `makeCatwalk`:
+#### <a id="beecond-results-makecatwalk">`makeCatwalk`</a>:
 
 Speciallised result to generate catwalks from markers.
 
@@ -995,7 +1186,7 @@ Only runs once, and then quits the condition list.
     * `support_end_wall`: A support underneath `end_wall`, attaching it to the wall.
     * `single_wall`: A section connecting to an East wall.
 
-#### `ConveyorBelt`:
+#### <a id="beecond-results-conveyorbelt">`ConveyorBelt`</a>:
 
 Create a conveyor belt.
 
@@ -1020,7 +1211,7 @@ Create a conveyor belt.
       under the track.
     * `PaintFizzler`: If set, add a paint fizzler underneath the belt.
 
-#### `CutOutTile`:
+#### <a id="beecond-results-cutouttile">`CutOutTile`</a>:
 
 Generate random quarter tiles, like in Destroyed or Retro maps.
 
@@ -1039,7 +1230,7 @@ Generate random quarter tiles, like in Destroyed or Retro maps.
       - `clip` is the player_clip texture used over floor segments.
         (This allows customising the surfaceprop.)
 
-#### `ResizeableTrigger`:
+#### <a id="beecond-results-resizeabletrigger">`ResizeableTrigger`</a>:
 
 **Valid Priority Levels:** less than `-250`
 Replace two markers with a trigger brush.
@@ -1070,21 +1261,21 @@ Options:
 * `localkeys`: The same as above, except values will be changed to use
     instance-local names.
 
-#### `SendificatorLaser`:
+#### <a id="beecond-results-sendificatorlaser">`SendificatorLaser`</a>:
 
 **Valid Priority Levels:** less than `-250`
 Record the position of the target for Sendificator Lasers.
 
-#### `Sendificator`:
+#### <a id="beecond-results-sendificator">`Sendificator`</a>:
 
 **Valid Priority Levels:** less than `-250`
 Implement Sendificators.
 
-#### `SignageItem`:
+#### <a id="beecond-results-signageitem">`SignageItem`</a>:
 
 Implement the Signage item.
 
-#### `CustVactube`:
+#### <a id="beecond-results-custvactube">`CustVactube`</a>:
 
 **Valid Priority Levels:** less than `-250`
 Specialised result to parse vactubes from markers.
@@ -1120,7 +1311,7 @@ Options:
 
 ### Brushes
 
-#### `GenRotatingEnt`:
+#### <a id="beecond-results-genrotatingent">`GenRotatingEnt`</a>:
 
 Properly setup rotating brush entities to match the instance.
 
@@ -1162,7 +1353,7 @@ Permitted entities:
    * [`func_rotating`](https://developer.valvesoftware.com/wiki/func_rotating)
    * [`momentary_rot_button`](https://developer.valvesoftware.com/wiki/momentary_rot_button)
 
-#### `AlterTexture`:
+#### <a id="beecond-results-altertexture">`AlterTexture`</a>:
 
 **Aliases:** `AlterTex`, `AlterFace`  
 Set the tile at a particular place to use a specific texture.
@@ -1181,7 +1372,7 @@ If `template` is set, the template should be an axis aligned cube. This
 will be rotated by the instance angles, and then the face with the same
 orientation will be applied to the face (with the rotation and texture).
 
-#### `AddBrush`:
+#### <a id="beecond-results-addbrush">`AddBrush`</a>:
 
 Spawn in a brush at the indicated points.
 
@@ -1194,7 +1385,7 @@ Spawn in a brush at the indicated points.
 The sides will be textured with 1x1, 2x2 or 4x4 wall, ceiling and floor
 textures as needed.
 
-#### `TemplateBrush`:
+#### <a id="beecond-results-templatebrush">`TemplateBrush`</a>:
 
 **Aliases:** `BrushTemplate`  
 Import a template VMF file, retexturing it to match orientation.
@@ -1258,17 +1449,17 @@ Options:
 - `senseOffset`: If set, colorpickers and tilesetters will be treated
         as being offset by this amount.
 
-#### `MarkAntigel`:
+#### <a id="beecond-results-markantigel">`MarkAntigel`</a>:
 
 Implement the Antigel marker.
 
-#### `CheckpointTrigger`:
+#### <a id="beecond-results-checkpointtrigger">`CheckpointTrigger`</a>:
 
 Generate a trigger underneath coop checkpoint items.
 
     
 
-#### `SetTile`:
+#### <a id="beecond-results-settile">`SetTile`</a>:
 
 **Aliases:** `SetTiles`  
 Set 4x4 parts of a tile to the given values.
@@ -1300,6 +1491,7 @@ Allowed tile characters:
 - `B`: Black tile.
 - `b`: Black 4x4 only tile.
 - `g`: The side/bottom of goo pits.
+- `G`: White goo side, if available.
 - `n`: Nodraw surface.
 - `i`: Invert the tile surface, if black/white.
 - `1`: Convert to a 1x1 only tile, if a black/white tile.
@@ -1309,7 +1501,7 @@ Allowed tile characters:
 - `x`: Cutout Tile (Broken)
 - `o`: Cutout Tile (Partial)
 
-#### `addPlacementHelper`:
+#### <a id="beecond-results-addplacementhelper">`addPlacementHelper`</a>:
 
 Add a placement helper to a specific tile.
 
@@ -1317,7 +1509,7 @@ Add a placement helper to a specific tile.
 the helper should be added to. If `upDir` is specified, this is the
 direction of the top of the portal.
 
-#### `SetPanelOptions`:
+#### <a id="beecond-results-setpaneloptions">`SetPanelOptions`</a>:
 
 **Aliases:** `SetPanelOpts`, `SetPanOptions`, `SetPanOpts`, `AlterPanelOptions`, `AlterPanelOpts`, `AlterPanOptions`, `AlterPanOpts`  
 Modify an existing panel associated with this instance.
@@ -1369,7 +1561,7 @@ Options:
   If not provided or the classname is set to '', the panel is generated as
   a world brush.
 
-#### `CreatePanel`:
+#### <a id="beecond-results-createpanel">`CreatePanel`</a>:
 
 Convert a set of tiles into a dynamic entity.
 
@@ -1415,11 +1607,11 @@ Options:
 - `keys`, `localkeys`: Make the panel use a brush entity with these options.
   If not provided the panel is generated as a world brush.
 
-#### `TransferBullseye`:
+#### <a id="beecond-results-transferbullseye">`TransferBullseye`</a>:
 
 Transfer catapult targets and placement helpers from one tile to another.
 
-#### `RotateToPanel`:
+#### <a id="beecond-results-rotatetopanel">`RotateToPanel`</a>:
 
 Find a panel on the specified surface, then rotate the instance if required to match.
 
@@ -1427,7 +1619,7 @@ Find a panel on the specified surface, then rotate the instance if required to m
 
 ### Collisions
 
-#### `Collisions`:
+#### <a id="beecond-results-collisions">`Collisions`</a>:
 
 Modify conditions on the current item. Each block inside is applied one by one:
 
@@ -1454,7 +1646,7 @@ Modify conditions on the current item. Each block inside is applied one by one:
     - mask: Space-separated list of collision types which stop the trace. This is always
       stopped by chamber geometry. This defaults to "SOLID GLASS GRATING".
 
-#### `VScriptCollide`:
+#### <a id="beecond-results-vscriptcollide">`VScriptCollide`</a>:
 
 Mark the specified collision type as being required for VScript code.
 
@@ -1467,27 +1659,27 @@ The SOLID type is excluded, since TraceLine should handle that, and it'd be a ma
 
 ### Cubes/Droppers
 
-#### `CubeAddon`:
+#### <a id="beecond-results-cubeaddon">`CubeAddon`</a>:
 
 **Aliases:** `DropperAddon`  
-**Valid Priority Levels:** between `-750` Â– `+750` (inclusive)
+**Valid Priority Levels:** between `-750` – `+750` (inclusive)
 Attach an addon to an item.
 
-#### `SetDropperOffset`:
+#### <a id="beecond-results-setdropperoffset">`SetDropperOffset`</a>:
 
-**Valid Priority Levels:** between `-750` Â– `+750` (inclusive)
+**Valid Priority Levels:** between `-750` – `+750` (inclusive)
 Update the position cubes will be spawned at for a dropper.
 
-#### `ChangeCubeType`:
+#### <a id="beecond-results-changecubetype">`ChangeCubeType`</a>:
 
 **Aliases:** `SetCubeType`  
-**Valid Priority Levels:** between `-750` Â– `+750` (inclusive)
+**Valid Priority Levels:** between `-750` – `+750` (inclusive)
 Change the cube-type of a cube item.
 
 This is only valid on `ITEM_BOX_DROPPER`, `ITEM_CUBE`, and instances
 marked as a custom dropperless cube.
 
-#### `CubeFilter`:
+#### <a id="beecond-results-cubefilter">`CubeFilter`</a>:
 
 **Valid Priority Levels:** greater than `-750`
 Given a set of cube-type IDs, generate a filter for them.
@@ -1503,7 +1695,7 @@ The IDs may also be:
 
 The `resultvar` fixup will be set to the name to use.
 
-#### `VScriptCubePredicate`:
+#### <a id="beecond-results-vscriptcubepredicate">`VScriptCubePredicate`</a>:
 
 **Valid Priority Levels:** greater than `-750`
 Given a set of cube-type IDs, generate VScript code to identify them.
@@ -1531,7 +1723,7 @@ Config options:
 
 ### Entities
 
-#### `TemplateOverlay`:
+#### <a id="beecond-results-templateoverlay">`TemplateOverlay`</a>:
 
 Use a template to insert one or more overlays on a surface.
 
@@ -1543,14 +1735,14 @@ Options:
 - Normal: The direction of the brush face.
 - Offset: An offset to move the overlays by.
 
-#### `createEntity`:
+#### <a id="beecond-results-createentity">`createEntity`</a>:
 
 Create an entity.
 
 * `keys` and `localkeys` defines the new keyvalues used.
 * `origin` and `angles` are local to the instance.
 
-#### `WaterSplash`:
+#### <a id="beecond-results-watersplash">`WaterSplash`</a>:
 
 Creates splashes when something goes in and out of water.
 
@@ -1567,7 +1759,7 @@ Arguments:
 - `fast_check`: Check faster for movement. Needed for items which
   move quickly.
 
-#### `FunnelLight`:
+#### <a id="beecond-results-funnellight">`FunnelLight`</a>:
 
 Place a light for Funnel items.
 
@@ -1575,12 +1767,12 @@ Place a light for Funnel items.
 
 ### Fizzlers
 
-#### `ChangeFizzlerType`:
+#### <a id="beecond-results-changefizzlertype">`ChangeFizzlerType`</a>:
 
 **Valid Priority Levels:** less than `+500`
 Change the type of the fizzler. Only valid when run on the base instance.
 
-#### `ReshapeFizzler`:
+#### <a id="beecond-results-reshapefizzler">`ReshapeFizzler`</a>:
 
 **Valid Priority Levels:** less than `-250`
 Convert a fizzler connected via the output to a new shape.
@@ -1601,19 +1793,19 @@ The following fixup vars will be set to allow the shape to match the fizzler:
 
 ### Global Properties
 
-#### `setOption`:
+#### <a id="beecond-results-setoption">`setOption`</a>:
 
 Set a value in the "options" part of VBSP_config.
 
 Each child property will be set.
 
-#### `styleVar`:
+#### <a id="beecond-results-stylevar">`styleVar`</a>:
 
 Set Style Vars.
 
 The value should be a set of `SetTrue` and `SetFalse` keyvalues.
 
-#### `has`:
+#### <a id="beecond-results-has">`has`</a>:
 
 **Valid Priority Levels:** less than `+100`
 Sets a number of Voice Attributes.
@@ -1621,13 +1813,13 @@ Sets a number of Voice Attributes.
 Each child property will be set. The value is ignored, but must
 be present for syntax reasons.
 
-#### `PreCacheModel`:
+#### <a id="beecond-results-precachemodel">`PreCacheModel`</a>:
 
 Precache the given model for switching.
 
 This places it as a `prop_dynamic_override`.
 
-#### `GetItemConfig`:
+#### <a id="beecond-results-getitemconfig">`GetItemConfig`</a>:
 
 Load a config from the item config panel onto a fixup.
 
@@ -1643,7 +1835,7 @@ Load a config from the item config panel onto a fixup.
 
 ### I/O
 
-#### `AddOutput`:
+#### <a id="beecond-results-addoutput">`AddOutput`</a>:
 
 Add an output from an instance to a global or local name.
 
@@ -1661,7 +1853,7 @@ Values:
 - `only_once`: True to make the input last only once (overrides times).
 - `times`: The number of times to trigger the input.
 
-#### `ChangeIOType`:
+#### <a id="beecond-results-changeiotype">`ChangeIOType`</a>:
 
 **Valid Priority Levels:** less than `-250`
 Switch an item to use different inputs or outputs.
@@ -1669,7 +1861,7 @@ Switch an item to use different inputs or outputs.
 The contents are the same as that allowed in the input BEE2 block in
 editoritems.
 
-#### `AppendConnInputs`:
+#### <a id="beecond-results-appendconninputs">`AppendConnInputs`</a>:
 
 **Valid Priority Levels:** less than `-250`
 Append additional outputs to an item's connections, which are fired when inputs change.
@@ -1685,7 +1877,7 @@ but only accepts any number of the following:
 
 ### Instance Generation
 
-#### `addGlobal`:
+#### <a id="beecond-results-addglobal">`addGlobal`</a>:
 
 Add one instance in a specific location.
 
@@ -1703,7 +1895,7 @@ Options:
     in a 128x128 nodraw room somewhere in the map. Objects which can
     interact with nearby object should not be placed there.
 
-#### `addOverlay`:
+#### <a id="beecond-results-addoverlay">`addOverlay`</a>:
 
 **Aliases:** `overlayinst`  
 Add another instance on top of this one.
@@ -1730,7 +1922,7 @@ Values:
     - If the value starts with `$`, the variable will be copied over.
     - If this is present, `copy_fixup` will be disabled.
 
-#### `AttachInputOverlay`:
+#### <a id="beecond-results-attachinputoverlay">`AttachInputOverlay`</a>:
 
 **Valid Priority Levels:** less than `-250`
 Add an overlaid instance, which connects to this item as an additional input.
@@ -1739,7 +1931,7 @@ In addition to all options available to `AddOverlay`, this supports the followin
     - `input_dual`: If this item is a dual input type, specifies which to use: `"A"`, `"B"` or `"A+B"`.
     - `input_conf`: The configuration to use for the new item.
 
-#### `addShuffleGroup`:
+#### <a id="beecond-results-addshufflegroup">`addShuffleGroup`</a>:
 
 Pick from a pool of instances to randomise decoration.
 
@@ -1756,7 +1948,7 @@ Parameters:
       should be at least as many pool values as there are conditions.
     - Seed: Value to modify the seed with before placing.
 
-#### `addCavePortrait`:
+#### <a id="beecond-results-addcaveportrait">`addCavePortrait`</a>:
 
 A variant of AddOverlay for adding Cave Portraits.
 
@@ -1768,23 +1960,23 @@ appropriately. Config values match that of addOverlay.
 
 ### Instances
 
-#### `rename`:
+#### <a id="beecond-results-rename">`rename`</a>:
 
 **Aliases:** `changeInstance`  
 Set the file to a value.
 
-#### `suffix`:
+#### <a id="beecond-results-suffix">`suffix`</a>:
 
 **Aliases:** `instSuffix`  
 Add the specified suffix to the filename.
 
-#### `setKey`:
+#### <a id="beecond-results-setkey">`setKey`</a>:
 
 Set a keyvalue to the given value.
 
 The name and value should be separated by a space.
 
-#### `instVar`:
+#### <a id="beecond-results-instvar">`instVar`</a>:
 
 **Aliases:** `instVarSuffix`  
 Append the value of an instance variable to the filename.
@@ -1792,7 +1984,7 @@ Append the value of an instance variable to the filename.
 Pass either the variable name, or a set of value->suffix pairs for a
 lookup.
 
-#### `setInstVar`:
+#### <a id="beecond-results-setinstvar">`setInstVar`</a>:
 
 **Aliases:** `assign`, `setFixupVar`  
 Set an instance variable to the given value.
@@ -1800,23 +1992,23 @@ Set an instance variable to the given value.
 Values follow the format `$start_enabled 1`, with or without the `$`.
 `$out $in` will copy the value of `$in` into `$out`.
 
-#### `mapInstVar`:
+#### <a id="beecond-results-mapinstvar">`mapInstVar`</a>:
 
 Set one instance var based on the value of another.
 
 The first value is the in -> out var, and all following are values to map.
 
-#### `clearOutputs`:
+#### <a id="beecond-results-clearoutputs">`clearOutputs`</a>:
 
 **Aliases:** `clearOutput`  
 Remove the outputs from an instance.
 
-#### `removeFixup`:
+#### <a id="beecond-results-removefixup">`removeFixup`</a>:
 
 **Aliases:** `deleteFixup`, `removeInstVar`, `deleteInstVar`  
 Remove a fixup from the instance.
 
-#### `localTarget`:
+#### <a id="beecond-results-localtarget">`localTarget`</a>:
 
 Generate a instvar with an instance-local name.
 
@@ -1824,7 +2016,7 @@ Useful with AddOutput commands, or other values which use
 targetnames in the parameter.
 The result takes the form `<prefix><instance name>[-<local>]<suffix>`.
 
-#### `replaceInstance`:
+#### <a id="beecond-results-replaceinstance">`replaceInstance`</a>:
 
 Replace an instance with another entity.
 
@@ -1834,7 +2026,7 @@ the given amount from the current location.
 If `keep_instance` is true, the instance entity will be kept instead of
 removed.
 
-#### `GlobalInput`:
+#### <a id="beecond-results-globalinput">`GlobalInput`</a>:
 
 Trigger an input either on map spawn, or when a relay is triggered.
 
@@ -1853,7 +2045,7 @@ Arguments:
 Alternatively pass a string VMF-style output, which only provides
 OnMapSpawn functionality.
 
-#### `ScriptVar`:
+#### <a id="beecond-results-scriptvar">`ScriptVar`</a>:
 
 Set a variable on a script, via a logic_auto.
 
@@ -1865,11 +2057,11 @@ Value is the value to set.
 
 ### Logic
 
-#### `condition`:
+#### <a id="beecond-results-condition">`condition`</a>:
 
 Check a different condition if the outer block is true.
 
-#### `switch`:
+#### <a id="beecond-results-switch">`switch`</a>:
 
 Run the same test multiple times with different arguments.
 
@@ -1926,38 +2118,38 @@ For example:
 
 ### Main Conditions
 
-#### `debug`:
+#### <a id="beecond-results-debug">`debug`</a>:
 
 Displays text when executed, for debugging conditions.
 
 If the text ends with an '=', the instance will also be displayed.
 As a test, this always evaluates as true.
 
-#### `dummy`:
+#### <a id="beecond-results-dummy">`dummy`</a>:
 
 **Aliases:** `nop`, `do_nothing`  
 Dummy result that doesn't do anything.
 
-#### `timedRelay`:
+#### <a id="beecond-results-timedrelay">`timedRelay`</a>:
 
 Generate a `logic_relay` with outputs delayed by a certain amount.
 
 This allows triggering outputs based on `$timer_delay` values.
 
-#### `nextInstance`:
+#### <a id="beecond-results-nextinstance">`nextInstance`</a>:
 
 Skip to the next instance.
 
 The value will be ignored.
 
-#### `endCondition`:
+#### <a id="beecond-results-endcondition">`endCondition`</a>:
 
 **Aliases:** `nextCondition`  
 Skip to the next condition.
 
 The value will be ignored.
 
-#### `staticPiston`:
+#### <a id="beecond-results-staticpiston">`staticPiston`</a>:
 
 Convert a regular piston into a static version.
 
@@ -1970,7 +2162,7 @@ Instances:
 Alternatively, specify all instances via editoritems, by setting the value
 to the item ID optionally followed by a :prefix.
 
-#### `GooDebris`:
+#### <a id="beecond-results-goodebris">`GooDebris`</a>:
 
 Add random instances to goo squares.
 
@@ -1988,7 +2180,7 @@ Options:
 
 ### Monitors
 
-#### `Monitor`:
+#### <a id="beecond-results-monitor">`Monitor`</a>:
 
 **Valid Priority Levels:** less than `-275`
 Result for the monitor component.
@@ -2001,7 +2193,7 @@ Options:
 The fixup variable $is_breakable is set to True if lasers or turrets
 are present to indicate the func_breakable should be added.
 
-#### `Camera`:
+#### <a id="beecond-results-camera">`Camera`</a>:
 
 **Valid Priority Levels:** less than `-275`
 Result for the camera item.
@@ -2021,11 +2213,11 @@ Options:
 
 ### Packing
 
-#### `Pack`:
+#### <a id="beecond-results-pack">`Pack`</a>:
 
 Pack files from a packing list.
 
-#### `PackFile`:
+#### <a id="beecond-results-packfile">`PackFile`</a>:
 
 Adda single file to the map.
 
@@ -2033,7 +2225,7 @@ Adda single file to the map.
 
 ### Positioning
 
-#### `ReadSurfType`:
+#### <a id="beecond-results-readsurftype">`ReadSurfType`</a>:
 
 Read the type of surface at a particular location.
 
@@ -2052,7 +2244,7 @@ Read the type of surface at a particular location.
   in the VMF. This key will be written into the comment field to assist with identifying the
   relevant condition.
 
-#### `SetBlock`:
+#### <a id="beecond-results-setblock">`SetBlock`</a>:
 
 Set a block to the given value, overwriting the existing value.
 
@@ -2073,14 +2265,14 @@ Set a block to the given value, overwriting the existing value.
 - `offset` is in block increments, with `0 0 0` equal to the mounting surface.
 - If 'offset2' is also provided, all positions in the bounding box will be set.
 
-#### `forceUpright`:
+#### <a id="beecond-results-forceupright">`forceUpright`</a>:
 
 Position an instance to orient upwards while keeping the normal.
 
 The result angle will have pitch and roll set to 0. Vertical
 instances are unaffected.
 
-#### `switchOrientation`:
+#### <a id="beecond-results-switchorientation">`switchOrientation`</a>:
 
 Apply an alternate orientation.
 
@@ -2089,11 +2281,11 @@ corridors etc easier to build. The Z axis points in the former +X direction.
 "ceiling" flips the instance, making items such as droppers easier to build.
 The X axis remains unchanged.
 
-#### `setAngles`:
+#### <a id="beecond-results-setangles">`setAngles`</a>:
 
 Set the orientation of an instance to a certain angle.
 
-#### `OffsetInst`:
+#### <a id="beecond-results-offsetinst">`OffsetInst`</a>:
 
 **Aliases:** `offsetinstance`  
 Translate the instance locally by the given amount.
@@ -2102,7 +2294,7 @@ The special values `<piston>`, `<piston_bottom>` and `<piston_top>` can be
 used to offset it based on the starting position, bottom or top position
 of a piston platform.
 
-#### `OppositeWallDist`:
+#### <a id="beecond-results-oppositewalldist">`OppositeWallDist`</a>:
 
 Calculate the distance between this item and the opposing wall.
 
@@ -2113,7 +2305,7 @@ ignored.
 `GooAdjust` means additionally if the space is GOO, the distance will
 be modified so that it specifies the surface of the goo.
 
-#### `RotateInst`:
+#### <a id="beecond-results-rotateinst">`RotateInst`</a>:
 
 **Aliases:** `RotateInstance`  
 Rotate the instance around an axis.
@@ -2132,7 +2324,7 @@ and an around value of `0 -64 -64`.
 
 ### Randomisation
 
-#### `random`:
+#### <a id="beecond-results-random">`random`</a>:
 
 Randomly choose one of the sub-results to execute.
 
@@ -2142,7 +2334,7 @@ comma-separated, matching up with the results following. Wrap a set of
 results in a `group` property block to treat them as a single result to be
 executed in order.
 
-#### `variant`:
+#### <a id="beecond-results-variant">`variant`</a>:
 
 This allows using a random instance from a weighted group.
 
@@ -2162,7 +2354,7 @@ the instance.
 Alternatively, you can use `"variant" "number"` to choose from
 equally-weighted options.
 
-#### `RandomNum`:
+#### <a id="beecond-results-randomnum">`RandomNum`</a>:
 
 Generate a random number and save in a fixup value.
 
@@ -2175,7 +2367,7 @@ Parameters:
 - `min`, `max`: These are used to define the range to generate (inclusive). If the min
    and max are equal that number will always be used instead.
 
-#### `RandomVec`:
+#### <a id="beecond-results-randomvec">`RandomVec`</a>:
 
 A variant of `RandomNum` which generates a random vector instead.
 
@@ -2188,7 +2380,7 @@ Parameters:
 - `min_x`, `max_y` etc: These are used to define the range to generate (inclusive). If the min
    and max are equal that number will always be used instead.
 
-#### `randomShift`:
+#### <a id="beecond-results-randomshift">`randomShift`</a>:
 
 Randomly shift a instance by the given amounts.
 
@@ -2198,32 +2390,32 @@ The positions are local to the instance.
 
 ### Removed
 
-#### `HollowBrush`:
+#### <a id="beecond-results-hollowbrush">`HollowBrush`</a>:
 
 The HollowBrush result is no longer used.
 The tiling system means this no longer must be done manually.
 
-#### `MarkLocking`:
+#### <a id="beecond-results-marklocking">`MarkLocking`</a>:
 
 The MarkLocking result is no longer used.
 Configure locking items in the enhanced editoritems configuration.
 
-#### `changeOutputs`:
+#### <a id="beecond-results-changeoutputs">`changeOutputs`</a>:
 
 The changeOutputs result is no longer used.
 Use ChangeIOType instead.
 
-#### `changeInputs`:
+#### <a id="beecond-results-changeinputs">`changeInputs`</a>:
 
 The changeInputs result is no longer used.
 Use ChangeIOType instead.
 
-#### `FaithBullseye`:
+#### <a id="beecond-results-faithbullseye">`FaithBullseye`</a>:
 
 The FaithBullseye result is no longer used.
 Faith Plate targets are now entirely generated by the compiler.
 
-#### `faithMods`:
+#### <a id="beecond-results-faithmods">`faithMods`</a>:
 
 The faithMods result is no longer used.
 

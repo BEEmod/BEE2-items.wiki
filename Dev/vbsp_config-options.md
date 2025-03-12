@@ -121,6 +121,9 @@ A template for rotation and scaling for `goo_wall` textures.
 It should be a single brush cube - the wall is set to the same
 rotation as the matching side. (The bottom is ignored).
 
+## `goo_white_walls` = `False` (True/False)
+Use white walls for the side of goo, when the tiles above are also white.
+
 ## `generate_tidelines` = `False` (True/False)
 Generate tideline overlays around the outside of goo pits.
 
