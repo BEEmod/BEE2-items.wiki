@@ -352,6 +352,7 @@ This does not apply to coop. It checks the 'blueportal' and
 
 <details open>
 <summary>Table Of Contents</summary>
+
 * Ungrouped Conditions
 	* [`debug`](#beecond-tests-debug)
 	* [`FaithType`](#beecond-tests-faithtype)
@@ -781,6 +782,7 @@ The type should be a space-seperated list of locations:
 
 <details open>
 <summary>Table Of Contents</summary>
+
 * Ungrouped Conditions
 	* [`QuoteEvent`](#beecond-results-quoteevent)
 	* [`SetAreaTex`](#beecond-results-setareatex)
