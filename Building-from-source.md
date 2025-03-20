@@ -48,7 +48,7 @@ Here is a detailed step by step guide.
      * Or [64-bit](https://github.com/BtbN/FFmpeg-Builds/releases) builds (win64-lgpl-shared)
    * Then copy the contents of the bin folder into the appropriate lib-XX folder mentioned. 
    * You can try adding the files from the linux64-lgpl-shared bin folder (to the lib-64 folder)  
-     But on linux, as far as I have seen, sound is not working jet
+     But on linux, as far as I have seen, sound is not working yet
 ### 6. Update the submodules
    * Here just run `git submodule update --init`
 ### 7. Run the pyinstaller
@@ -57,7 +57,7 @@ Here is a detailed step by step guide.
      * Here run `pyinstaller --distpath ../dist/64bit/ --workpath ../build_tmp compiler.spec`
      * Also run `pyinstaller --distpath ../dist/64bit/ --workpath ../build_tmp BEE2.spec`
 ### 8. Add Items to BEE
-   * Change directory to ../dist/64bit/BEE2/packages/ (relative fron the src directory)
+   * Change directory to ../dist/64bit/BEE2/packages/ (relative from the src directory)
      * So on Linux run `cd ../dist/64bit/BEE2/` 
      * On Windows you will need `cd ..\dist\64bit\BEE2\` 
      * Keep in mind if you build for 32 bit you will need to use the 32bit folder
@@ -66,8 +66,8 @@ Here is a detailed step by step guide.
    * Here you will need to grab the items from the newest release
      * Download the music_packages.zip and packages.zip [BEE2-items/releases/latest](https://github.com/BEEmod/BEE2-items/releases/latest)
    * Then copy over the files inside the zip into the package directory
-### 9. Fix puzzlemaker on Linux
-   * On Linux the puzzlemaker seems to be broken 
+### 9. Fix puzzle-maker on Linux
+   * On Linux the puzzle-maker seems to be broken 
    * One way that was found to fix it is here [portal2/issues/403](https://github.com/ValveSoftware/portal2/issues/403#issuecomment-1840138954)
    * Essentially what you will need to do is download a old version and copy over the working library file
    * Fist make sure steam is not running
@@ -79,11 +79,11 @@ Here is a detailed step by step guide.
      * You can also use this command for that `cp "$HOME/.local/share/Steam/ubuntu12_32/steamapps/content/app_620/depot_661/bin/linux32/filesystem_stdio.so" "$HOME/.local/share/Steam/steamapps/common/Portal 2/bin/linux32/filesystem_stdio.so"`
 ### 10. Run Bee2
    * Finally go back to the BEE2.4/dist/64bit/BEE2/ folder and run the BEE2 file (or 32bit if you used that)
-   * At this point you can do any use BEE2 as you expect it to. For example you can set presets and export your setup to portal 2 (Or other suported games like aperture tag)
+   * At this point you can do any use BEE2 as you expect it to. For example you can set presets and export your setup to portal 2 (Or other supported games like aperture tag)
 
 ### 11. Add a Shortcut
-   * To add a shortcut on windows rightclick the BEE2.exe and select create shortcut  
-   * Now you can copy or move the shorcut to your prefered location
+   * To add a shortcut on windows right-click the BEE2.exe and select create shortcut  
+   * Now you can copy or move the shortcut to your preferred location
    * In the following don't forget to replace %yourbeeroot% with the location to the BEE2.4 folder  
      So on Linux create a file named `BEE2.desktop` with the following content
 
@@ -148,7 +148,7 @@ echo "  Use '5' to build from the main branch and not from dev"
 echo "  Use '6' to skip download of pip requirements"
 echo "  Use '7' to not get the icon file"
 echo "  Use '8' to not enable the geocable.py"
-echo "  Use '9' to stop the linux portal puzzelmaker fix file copy"
+echo "  Use '9' to stop the linux portal puzzle-maker fix file copy"
 echo "  Use '10' to use the current ffmpeg files"
 echo "  Use '11' to use the current packages items"
 echo "  Use '12' to not re/create a link to dist"
