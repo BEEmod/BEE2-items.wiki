@@ -1,4 +1,4 @@
-I you want to build from source, you can do so on Windows and Linux.  
+If you want to build from source, you can do so on Windows and Linux.  
 Here is a detailed step by step guide.     
 [Grab Python](#1-grab-python)  
 [Download the repository](#2-download-the-repository)  
