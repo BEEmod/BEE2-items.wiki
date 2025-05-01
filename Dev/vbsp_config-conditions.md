@@ -1079,6 +1079,22 @@ Parameters:
 
 **Aliases:** `Operation`  
 Apply a function to a fixup.
+* `ResultVar` the fixup to write the result to
+* `op` the operation to run
+
+Fixups can be passed by specifying them as keyvalues with the type as the parameter
+
+For example: 
+```keyvalues
+// Script command which shuts off the portals of a colour when picked up
+"Operation"
+	{
+	"ResultVar"    "$pickup_func"
+	"$fire_blue"   "str"
+	"$fire_orange" "str"
+	"op"           "'upgrade(' + fire_blue + ', ' + fire_orange + ')'"
+	}
+```
 
 #### <a id="beecond-results-trackplatform">`trackPlatform`</a>:
 
@@ -1664,18 +1680,18 @@ The SOLID type is excluded, since TraceLine should handle that, and it'd be a ma
 #### <a id="beecond-results-cubeaddon">`CubeAddon`</a>:
 
 **Aliases:** `DropperAddon`  
-**Valid Priority Levels:** between `-750` – `+750` (inclusive)
+**Valid Priority Levels:** between `-750` Â– `+750` (inclusive)
 Attach an addon to an item.
 
 #### <a id="beecond-results-setdropperoffset">`SetDropperOffset`</a>:
 
-**Valid Priority Levels:** between `-750` – `+750` (inclusive)
+**Valid Priority Levels:** between `-750` Â– `+750` (inclusive)
 Update the position cubes will be spawned at for a dropper.
 
 #### <a id="beecond-results-changecubetype">`ChangeCubeType`</a>:
 
 **Aliases:** `SetCubeType`  
-**Valid Priority Levels:** between `-750` – `+750` (inclusive)
+**Valid Priority Levels:** between `-750` Â– `+750` (inclusive)
 Change the cube-type of a cube item.
 
 This is only valid on `ITEM_BOX_DROPPER`, `ITEM_CUBE`, and instances
