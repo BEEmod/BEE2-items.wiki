@@ -8,14 +8,14 @@ Below is a detailed step-by-step guide.
 * [1. Install Python](#1-install-python)
 * [2. Download the Repository](#2-download-the-repository)
 * [3. Install Python Dependencies](#3-install-python-dependencies)
-* [3. Enable Sound Effects (FFmpeg)](#4-enable-sound-effects-ffmpeg)
+* [4. Enable Sound Effects (FFmpeg)](#4-enable-sound-effects-ffmpeg)
 * [5. Update Git Submodules](#5-update-git-submodules)
 * [6. Compile with PyInstaller](#6-compile-with-pyinstaller)
 * [7. Add Items to BEE2](#7-add-items-to-bee2)
 * [8. Fix Puzzle Maker on Linux](#8-fix-puzzle-maker-on-linux)
 * [9. Run BEE2](#9-run-bee2)
 * [10. Add a Desktop Shortcut](#10-add-a-desktop-shortcut)
-* [11. Fully Automated Build Script](#11-fully-automated-build-script)
+* [11. Fully Automated Build Script](#11-fully-automate-building-on-linux)
 
 ---
 
