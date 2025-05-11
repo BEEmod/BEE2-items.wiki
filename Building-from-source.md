@@ -798,13 +798,13 @@ chmod +x bee-builder.sh
 
 #### Usage
 
-Run the script with options or even non-interactively:
+Run the script so it asks for options:
 
 ```bash
 ./bee-builder.sh
 ```
-This will ask for options
 
+Or even non-interactively with the same options:
 ```bash
 ./bee-builder.sh "0,2"
 ```
