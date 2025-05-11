@@ -250,12 +250,12 @@ If you're building on Linux, this script can automate nearly everything from clo
 
 * First: Prepare a build folder (e.g., `$HOME/Documents/Coding/Git/Build-Bee2`)
 
-* [Follow: Install Python (with the venv creation incuded)](#1-install-python)
+* [Follow: Install Python (The venv creation is important)](#1-install-python)
 
-* [And: Fix Puzzle Maker on Linux (Only depo download needed)](#8-fix-puzzle-maker-on-linux)
+* [And: Fix Puzzle Maker on Linux (Only download_depo part is needed)](#8-fix-puzzle-maker-on-linux)
 
-* Then: Install required system tools (via your distro’s package manager):
-  `git curl jq tar unzip awk pyinstaller bash`
+* Then: Install required system tools (via your distro’s package manager):  
+  `sudo pacman -S git curl jq tar unzip awk pyinstaller bash` (or equivalent)
 
 * After: Follow the script creation bellow
 
