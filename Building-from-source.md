@@ -25,6 +25,9 @@ Below is a detailed step-by-step guide.
 
 * Install via your package manager:
   `sudo pacman -S python python-pip git` (or equivalent)
+
+* Also install via your package manager:
+  `sudo pacman -S spatialindex` (or equivalent, may also be called libspatialindex)
   
 * Make virtual environment (needed on linux):
 
