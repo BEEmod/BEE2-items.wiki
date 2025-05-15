@@ -38,7 +38,7 @@ Below is a detailed step-by-step guide.
 
 **Windows**:
 
-* [Download Python](https://www.python.org/downloads/) or use `winget install Python.Python.3.10`
+* [Download Python](https://www.python.org/downloads/) or use `winget install Python.Python.3.13`
 * [Download Git](https://git-scm.com/download/win) or use `winget install Git.Git`
 
 * If you like to use a venv, you can use (in cmd):
