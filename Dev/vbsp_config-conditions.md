@@ -1025,7 +1025,7 @@ Set a marker at a specific position.
 Parameters:
 * `global`: If true, the position is an absolute position, ignoring this instance.
 * `name`: A name to store to identify this marker/item.
-* `pos`: The position or offset to use for the marker.
+* `pos`: The position or offset from the instance origin to use for the marker.
 
 #### <a id="beecond-results-pistonplatform">`PistonPlatform`</a>:
 
