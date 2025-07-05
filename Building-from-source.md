@@ -391,7 +391,7 @@ setup_python_env() {
         return
     fi
 
-    if [[ ! -f "$pythonenv" ]]; then
+    if [[ ! -d "$pythonenv" ]]; then
         echo "Python environment not found, creating one..."
         python3 -m venv "$pythonenv"
     fi
@@ -554,7 +554,9 @@ clean_old_builds() {
 
     echo "Deleting old build files"
     [[ -d "./dist/64bit/compiler" ]] && rm -rf ./dist/64bit/compiler
+    [[ -d "./dist/64bit/compiler" ]] && echo "\"./dist/64bit/compiler\" could not be removed. Bee is likely still running. Closing..." && exit 1
     [[ -d "./dist/64bit/BEE2" ]] && rm -rf ./dist/64bit/BEE2
+    [[ -d "./dist/64bit/BEE2" ]] && echo "\"./dist/64bit/BEE2\" could not be removed. Bee is likely still running. Closing..." && exit 1
     post_cli_seperator
 }
 
