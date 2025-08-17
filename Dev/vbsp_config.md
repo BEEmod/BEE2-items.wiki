@@ -103,7 +103,11 @@ Often, different styles or other variations require only slight changes to be ma
 
 To override, simply arrange in configs to append an additional `Replacements` block with different values. The last occurrence overrides previous values, so they will not be used.
 
-## [`Options`](vbsp_config-options)
+## [`Textures`](vbsp_config-textures)
+
+The textures block defines all the materials used for the chamber itself, as well as things like standard signage and antlines. 
+
+## Global Style [`Options`](vbsp_config-options)
 
 This sets many style-specific options, which changes how the compiler behaves for each style. This is generally only set in each style, but can be also set in items. All options either have a default value or are optional. See the header link for the list of options.
 
