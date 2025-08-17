@@ -210,6 +210,29 @@ In addition, there are a number of special predefined name lists (delimited by `
 * `[white_frames]`: White frames only
 * `[black_frames]`: Black frames only
 
+# Fixup Tests/Results
+In addition to the defined tests and results, `$fixup` variables may be used to
+set values and check their current value:
+```keyvalues
+"Conditions"
+    {
+    "Condition"
+        {
+        "$timer_delay" "> 10" // Is $timer_delay > 10?
+        "$type" "angled" // Is $type == 'angled'?
+        "$weight" "!= very small"  // Is $weight != 'very small'
+        "Result"
+            {
+            "$size" "large" // Set $size = 'large'
+            "$skin" "$timer_delay" // Copy $timer_delay to $skin
+            }
+        }
+    }
+```
+For the test, valid comparison operators are any of `=`, `==`, `<`, `>`, `<=`, `>=` and `!=`.
+If omitted, the operation is assumed to be `==`.
+The operator, comparison value and assignment value can all be fixup values themselves, allowing comparing multiple variables or copying one to another.
+
 ------------------------------------
 
 # List of all defined conditions
