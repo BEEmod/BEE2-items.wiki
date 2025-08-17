@@ -818,9 +818,10 @@ The type should be a space-seperated list of locations:
 	* [`PistonPlatform`](#beecond-results-pistonplatform)
 	* [`Python`/`Operation`](#beecond-results-python)
 	* [`trackPlatform`](#beecond-results-trackplatform)
-* 00special
+* Special Conditions
 	* [`BarrierHole`/`GlassHole`](#beecond-results-barrierhole)
 	* [`UnstScaffold`](#beecond-results-unstscaffold)
+	* [`MarkAntigel`](#beecond-results-markantigel)
 	* [`AntLaser`](#beecond-results-antlaser)
 	* [`ATLAS_SpawnPoint`](#beecond-results-atlas_spawnpoint)
 	* [`TagFizzler`](#beecond-results-tagfizzler)
@@ -837,7 +838,6 @@ The type should be a space-seperated list of locations:
 	* [`AlterTexture`/`AlterTex`/`AlterFace`](#beecond-results-altertexture)
 	* [`AddBrush`](#beecond-results-addbrush)
 	* [`TemplateBrush`/`BrushTemplate`](#beecond-results-templatebrush)
-	* [`MarkAntigel`](#beecond-results-markantigel)
 	* [`CheckpointTrigger`](#beecond-results-checkpointtrigger)
 	* [`SetTile`/`SetTiles`](#beecond-results-settile)
 	* [`addPlacementHelper`](#beecond-results-addplacementhelper)
@@ -954,16 +954,13 @@ This only works in styles using the clumping texture algorithm.
 **Valid Priority Levels:** less than `-250`
 Customise the output antlines.
 
-Options:
+Options are the same as the standard texturing configuration, including `wall`, `floor`, and `states`.
 
-* `wall`: The configuration for antlines on walls. Same as global
-    style options.
-* `floor`: The configuration for floor/ceiling antlines. If not provided,
-    this is assumed to be the same as `wall`.
-* `remove_signs`: If true, remove the indicator signs.
-* `toggle_var`: If set, this item controls the toggle state fully of its
-    antlines. This is a fixup var which will be set to the name of the
-    overlays, for user control.
+Additional options:
+
+* `remove_signs`: If true, delete all indicator signs (checkmarks or timers).
+* `recurse`: If true, additionally modify single-input single-input logic,
+    antline corners and antlasers.
 
 #### <a id="beecond-results-error">`Error`</a>:
 
@@ -1048,7 +1045,7 @@ Set a marker at a specific position.
 Parameters:
 * `global`: If true, the position is an absolute position, ignoring this instance.
 * `name`: A name to store to identify this marker/item.
-* `pos`: The position or offset from the instance origin to use for the marker.
+* `pos`: The absolute position or local offset from the instance to use for the marker.
 
 #### <a id="beecond-results-pistonplatform">`PistonPlatform`</a>:
 
@@ -1082,8 +1079,6 @@ Instances:
 
 Parameters:
 * `itemid`: If set, instances will be looked up on this item, as mentioned above.
-* `has_dn_fizz`: If true, enable the VScript's Think function to automatically enable/disable
-  fizzler triggers. This kills players/objects only if the piston gets jammed when retracting.
 * `auto_var`: This should be a 0/1 (or fixup variable containing the same) to indicate if
   the piston has automatic movement, and so cannot use the "full static" instances.
 * `source_ent`: If sounds are used, set this to the name of an entity which is used as the
@@ -1091,6 +1086,9 @@ Parameters:
 * `snd_start`, `snd_stop`: Soundscript / raw WAV played when the piston starts/stops moving.
 * `snd_loop`: Looping soundscript / raw WAV played while the piston moves.
 * `speed`: Speed of the piston in units per second. Defaults to 150.
+* `dn_fizz_name`: Defaults to `dn_fizz`. The name of the 'downward' hurt trigger.
+   This is enabled to kill players/objects only if the piston gets jammed when retracting.
+   If blank, this is disabled.
 * `template`: Specifies a brush template ID used to generate the `func_movelinear`s. This
    should contain brushes for collision, each with different visgroups. The brushes are then
    offset as required to the starting position, and tied to the appropriate entities.
@@ -1107,16 +1105,16 @@ Apply a function to a fixup.
 
 Fixups can be passed by specifying them as keyvalues with the type as the parameter
 
-For example: 
+For example:
 ```keyvalues
 // Script command which shuts off the portals of a colour when picked up
 "Operation"
-	{
-	"ResultVar"    "$pickup_func"
-	"$fire_blue"   "str"
-	"$fire_orange" "str"
-	"op"           "'upgrade(' + fire_blue + ', ' + fire_orange + ')'"
-	}
+    {
+    "ResultVar"    "$pickup_func"
+    "$fire_blue"   "str"
+    "$fire_orange" "str"
+    "op"           "'upgrade(' + fire_blue + ', ' + fire_orange + ')'"
+    }
 ```
 
 #### <a id="beecond-results-trackplatform">`trackPlatform`</a>:
@@ -1168,6 +1166,13 @@ The pre-2.4.40 version of the condition used to generate Unstationary Scaffolds.
 
 This has since been swapped to use the [LinkedItems](#LinkedItems) result, but this is kept for package
 compatiblity.
+
+#### <a id="beecond-results-markantigel">`MarkAntigel`</a>:
+
+**Valid Priority Levels:** less than `-250`
+Implement the Antigel marker.
+
+This has no configuration, and is run once to modify all markers.
 
 #### <a id="beecond-results-antlaser">`AntLaser`</a>:
 
@@ -1490,10 +1495,6 @@ Options:
 - `senseOffset`: If set, colorpickers and tilesetters will be treated
         as being offset by this amount.
 
-#### <a id="beecond-results-markantigel">`MarkAntigel`</a>:
-
-Implement the Antigel marker.
-
 #### <a id="beecond-results-checkpointtrigger">`CheckpointTrigger`</a>:
 
 Generate a trigger underneath coop checkpoint items.
@@ -1703,18 +1704,18 @@ The SOLID type is excluded, since TraceLine should handle that, and it'd be a ma
 #### <a id="beecond-results-cubeaddon">`CubeAddon`</a>:
 
 **Aliases:** `DropperAddon`  
-**Valid Priority Levels:** between `-750` Â– `+750` (inclusive)
+**Valid Priority Levels:** between `-750` – `+750` (inclusive)
 Attach an addon to an item.
 
 #### <a id="beecond-results-setdropperoffset">`SetDropperOffset`</a>:
 
-**Valid Priority Levels:** between `-750` Â– `+750` (inclusive)
+**Valid Priority Levels:** between `-750` – `+750` (inclusive)
 Update the position cubes will be spawned at for a dropper.
 
 #### <a id="beecond-results-changecubetype">`ChangeCubeType`</a>:
 
 **Aliases:** `SetCubeType`  
-**Valid Priority Levels:** between `-750` Â– `+750` (inclusive)
+**Valid Priority Levels:** between `-750` – `+750` (inclusive)
 Change the cube-type of a cube item.
 
 This is only valid on `ITEM_BOX_DROPPER`, `ITEM_CUBE`, and instances
@@ -1951,11 +1952,13 @@ Values:
         instance will be copied over.
 - `move_outputs`: If true, outputs will be moved to this instance.
 - `offset`: The offset (relative to the base) that the instance
-    will be placed. Can be set to `<piston_top>` and
+    will be placed at. Can be set to `<piston_top>` and
     `<piston_bottom>` to offset based on the configuration.
     `<piston_start>` will set it to the starting position, and
     `<piston_end>` will set it to the ending position of the Piston
     Platform's handles.
+- `offsetSrc`: Can be set to 'overlay' or 'base'. Determines the context in which `offset`
+   is calculated. If 'overlay', the offset uses the orientation modified by `rotation`/`angles`.
 - `rotation`: Rotate the instance by this amount.
 - `angles`: If set, overrides `rotation` and the instance angles entirely.
 - `fixup`/`localfixup`: Keyvalues in this block will be copied to the
@@ -2055,7 +2058,12 @@ Generate a instvar with an instance-local name.
 
 Useful with AddOutput commands, or other values which use
 targetnames in the parameter.
-The result takes the form `<prefix><instance name>[-<local>]<suffix>`.
+The result takes the form `<prefix><instance name>[-<name>]<suffix>`.
+
+* `resultVar`: Fixup variable to assign the result to.
+* `name`: If set, the output includes `-<name>`.
+* `prefix`: Added to the start.
+* `suffix`: Added to the end.
 
 #### <a id="beecond-results-replaceinstance">`replaceInstance`</a>:
 
