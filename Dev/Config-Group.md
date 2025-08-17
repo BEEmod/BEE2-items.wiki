@@ -1,6 +1,6 @@
 # `ConfigGroup`
 
-ConfigGroup allows for defining customisable widgets which appear in the "Item Properties" section of the app. These let you offer config settings for items, styles, etc. They are organised into groups, which generally correspond to a package, and then you can have multiple widgets inside that. For item-specific configuration, widgets can be specified to have 30 different value sets, which are picked via the item's timer widget in the editor. In `vbsp_config` files, the chosen value can be tested using the [`ItemConfig`](vbsp_config_conditions#ItemConfig) flag, or by using the [`GetItemConfig`](vbsp_config_conditions#GetItemConfig) result to retrieve it into a `$fixup` value.
+ConfigGroup allows for defining customisable widgets which appear in the "Item Properties" section of the app. These let you offer config settings for items, styles, etc. They are organised into groups, which generally correspond to a package, and then you can have multiple widgets inside that. For item-specific configuration, widgets can be specified to have 30 different value sets, which are picked via the item's timer widget in the editor. In `vbsp_config` files, the chosen value can be tested using the [`ItemConfig`](vbsp_config-conditions#ItemConfig) flag, or by using the [`GetItemConfig`](vbsp_config-conditions#GetItemConfig) result to retrieve it into a `$fixup` value.
 
 The general layout is as follows in `info.txt`:
 
@@ -60,13 +60,16 @@ The general layout is as follows in `info.txt`:
 	* `Label`: Short set of text placed next to the widget to identify it.
 	* `Tooltip`: Optional additional explanation, shown when the user hovers over the widget.
 
-## `String`
+## `Text`, `Str`, `String`
 
-String widgets are the most basic, providing a textbox for entering arbitary text. No additional configuration is required.
+Text widgets are the most basic, providing a textbox for entering arbitrary text. No additional configuration is required.
 
 ## `Checkbox`, `Bool`, `Boolean`
 
-Checkbox widgets provide a checkbox, allowing selecting a yes (`1`) or no (`0`) value. This widget has a special compact layout when set to timer mode, and no additional configuration is required.
+Checkbox widgets provide a checkbox, allowing selecting a yes (`1`) or no (`0`) value. This widget has a special compact layout when set to timer mode. One special option is available for this type:
+
+* `legacy_stylevar_id`: If set, this widget replaces a "StyleVar" option with this ID. If no setting is saved, the state will be migrated from the stylevar
+setting. This is not compatibile with timer mode.
 
 ## `Color`, `Colour`, `RGB`
 

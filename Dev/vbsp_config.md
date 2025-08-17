@@ -1,7 +1,11 @@
 # Overview
 `vbsp_config` is the main config file for the compiler. It defines all the transformations which occur, and all the options set in items. The final file is produced by joining together all the sub-files in each item, style, and other object as appropriate. There are many top-level blocks, all with different purposes.
 
-# Special Filenames
+# Concepts
+
+A number of common concepts/value types are present in many configuration files:
+
+## Special Filenames
 In many `vbsp_config` values, special names can be used to refer to instances set in editoritems, so the same config can apply to multiple styles and prevent duplicating long strings. This takes the form:
 	`<ITEM_ID:1,2>, <ITEM_ID_2:standard>`
 The numbers match the number set in the `Instances` section of editoritems. Leave out the numbers and colon to refer to all of a certain ID. In a value, multiple item IDs can also be given. Depending on the function, some options may accept only one instance filename (if setting a value) or multiple (if filtering/searching for things). For some item types, certain keywords can be used instead of (or in conjunction with) subtype indexes:
@@ -62,20 +66,7 @@ In addition, there are a number of special predefined name lists (delimited by `
 * `[white_frames]`: White frames only
 * `[black_frames]`: Black frames only
 
-
-# Replacements
-
-Often, different styles or other variations require only slight changes to be made to config files. The replacement variables system allows this to be done. For any value that needs to be changed, replace it with a `%REPLACEMENT_VAR%` in names or values (other text can be before or after to concatenate values together). Then add a `Replacements` block, which has variable as  keys, and defaults as values:
-
-	"Replacements"
-		{
-		"%REP_VAR1%" "False"
-		"%ANOTHER_VAR%" "instances/BEE2/generic.vmf"
-		}
-
-To override, simply arrange in configs to append an additional `Replacements` block with different values. The last occurrence overrides previous values, so they will not be used.
-
-# Collision Types
+## Collision Types
 In addition to editoritems' collision types, BEE has its own more advanced system to let the compiler know what space items take up. In the future this will be used more heavily. Collision is composed of a number of volumes, like brushes, each with one or more collision types applied:
 
 * `SOLID`: Standard solid walls, props, etc. Everything is blocked by this.
@@ -94,9 +85,27 @@ In addition to editoritems' collision types, BEE has its own more advanced syste
 
 The `VScriptCollide` result allows instructing the compiler to export these into VScript for it to read from.
 
-# General style options
+----------------------------------------
 
-This sets many style-specific options, which changes how the compiler behaves for each style. This is generally only set in each style, but can be also set in items. All options either have a default value or are optional.
+# Blocks
+
+Config files allow the following blocks:
+
+## `Replacements`
+
+Often, different styles or other variations require only slight changes to be made to config files. The replacement variables system allows this to be done. For any value that needs to be changed, replace it with a `%REPLACEMENT_VAR%` in names or values (other text can be before or after to concatenate values together). Then add a `Replacements` block, which has variable as  keys, and defaults as values:
+
+	"Replacements"
+		{
+		"%REP_VAR1%" "False"
+		"%ANOTHER_VAR%" "instances/BEE2/generic.vmf"
+		}
+
+To override, simply arrange in configs to append an additional `Replacements` block with different values. The last occurrence overrides previous values, so they will not be used.
+
+## [`Options`](vbsp_config-options)
+
+This sets many style-specific options, which changes how the compiler behaves for each style. This is generally only set in each style, but can be also set in items. All options either have a default value or are optional. See the header link for the list of options.
 
 The format is very simple:
 
@@ -105,18 +114,16 @@ The format is very simple:
 		"Option Name" "Value"
 		}
 
-[[List of all options|vbsp_config options]]
-
-# Conditions
-Conditions are the primary means of modifying items and instances. Conditions effectively work like basic IF statements, where Flags refer to the various conditions required to succeed, and Results define the outcome. The syntax is:  
+## [`Conditions`](vbsp_config-conditions)
+Conditions are the primary means of modifying items and instances. Conditions effectively work like basic IF statements, where Tests refer to the various conditions required to succeed, and Results define the outcome. The syntax is:  
 
 	"Conditions"
 		{
 		"Condition"  
 			{
 			"Priority" "0" 
-			"flag1"	"value"  
-			"flag2"	"value"  
+			"test1"	"value"  
+			"test2"	"value"  
 			"result"  
 				{  
 				"Result1"	"value"
@@ -139,12 +146,8 @@ Conditions are the primary means of modifying items and instances. Conditions ef
 			...
 			}
 		}
-All of the toplevel Flags must evaluate to true for the condition to be executed. Every instance in the map has each condition evaluated on it. Some results will be removed if they can only be executed once. If no results are left, the condition itself is deleted. If no flags exist, the condition always executes. If the condition has an `else` block, that section will be executed instead if the condition flags fail. 
+All of the toplevel Tests must evaluate to true for the condition to be executed. Every instance in the map has each condition evaluated on it. Some results will be removed if they can only be executed once. If no results are left, the condition itself is deleted. If no flags exist, the condition always executes. If the condition has an `else` block, that section will be executed instead if the condition flags fail. 
 
 Two special results are the `Condition` and `Switch` results. `Condition` tests a sub-condition after the parent succeeds. This allows for trees of decisions to be performed. `Switch` tests a single flag with multiple configurations, and exectutes different results for each.  As a special case, `Condition`, `ElseCondition`, `Switch` and `ElseSwitch` can be placed on the same level as a `Result` block to reduce excessive indentation in files. The `Else` form triggers if the condition fails instead.
 
 See the [[list of all Conditions|vbsp_config conditions]] for config options.
-
-## Metaconditions
-
-"Metaconditions" are additional conditions automatically run in the compiler. These are not directly configurable, but do have a priority value. This allows running other conditions before or after the specific event.
