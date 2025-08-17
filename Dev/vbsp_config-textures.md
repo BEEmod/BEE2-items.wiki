@@ -2,7 +2,11 @@
 
 The textures block defines all the materials used for the chamber itself, as well as things like standard signage and antlines. 
 
-Configuration is defined for a number of 'groups' of textures, with their own set of options. Each group can be either a regular tile group or a set of special materials. Antline configuration works differently:
+Configuration is defined for a number of 'groups' of textures, with their own set of options. Each group can be either a regular tile group or a set of special materials. Antline configuration works differently. In each group, define the same name multiple times to allow random textures, repeating definitions to increase chances.
+
+Note that surface lacquer materials are not defined anywhere - they're automatically generated from the normal materials.
+
+Here's what a full configuration set looks like:
 
 ```keyvalues
 
@@ -20,6 +24,8 @@ Configuration is defined for a number of 'groups' of textures, with their own se
 		}
 	"Normal.Black.Wall"
 		{
+		"1x1"   "walls/black_128"
+		"1x1"   "walls/black_128"
 		"1x1"   "walls/black_128"
 		"1x1"
 			{
@@ -73,19 +79,42 @@ Configuration is defined for a number of 'groups' of textures, with their own se
 ```
 
 ## Options
-Each group has a number of options that can be set, to configure how textures are specified. These can either be set in the global options block, or overridden per-group in their own block. Most of these are only relevant for tile groups.
+Each group has a number of options that can be set, to configure how textures are specified. These can either be set in the global options block, or overridden per-group in their own block. They're all only relevant for tile groups.
 
 * `Algorithm`: Determines how textures are chosen for any given face/overlay:
-	* `RAND`: The default, simply 
+	* `RAND`: The default, simply pick a material independently for each face.
+	* `CLUMP`: Tries to produce clumps of the same material, by breaking up the map into overlapping rectangular bounding boxes.
+* `clump_length`: The maximum direction of the 'long' sides of a clump, in voxels.
+* `clump_width`: The maximum size of the 'short' sides of a clump, in voxels.
+* `MixTiles`: If set, copy all other tile sizes to `1x1`, so full voxels will mix and match.
+* `ScaleUp256`: Use the `1x1` at 2x scale for 256x256 voxels, in addition to the `double` size. 
+* `MixRotation`: If set, randomly rotate all tiles by adding 3 copies of each. True on floors/ceilings by default.
+* `Antigel_Bullseye`: Specifies whether the `bullseye.*` groups can be converted to have antigel (surface lacquer) applied. (It needs to use the `$detail` overlay.) If not, the bullseye is discarded in this situation.
 
 
 ## Material Configuration
-Each material is normally a single filename, 
+Each material is normally a single filename, but can also be a block with additional configuration:
+
+```keyvalues
+"TexType"
+	{
+	"material" "some/material"
+	"offset" "32 128"
+	"scale" "0.125"
+	"rotation" "CW"
+	"repeat" "1"
+	}
+```
+* `material`: The material this defines.
+* `offset`: X/Y offset for the material, like in Hammer.
+* `scale`: Texture scale for the material.
+* `rotation`: Allows rotation in increments of 90 degrees. Can be set to `0`, `90`, `180`, `270`, or `none`, `cw`, `half`, `ccw`.
+<!-- * `repeat`: Defines how many times this material can be used on contiguous tiles, before a new material must be re-rolled. (It's still possible to roll the same one again.) -->
 
 
 ## Groups:
 
-### Tile groups: `normal.white.floor`
+### Tile groups: `normal.white.floor`, `bullseye.black.ceiling`, etc
 
 Tile groups have a three-part name, composed of the type, portalablilty, and orientation.
 
@@ -96,7 +125,20 @@ Tile groups have a three-part name, composed of the type, portalablilty, and ori
 * Portalability must be `white` or `black`.
 * Orientations can be any of `floor`, `floors`, `wall`, `walls`, `ceil`, `ceiling` or `ceilings`.
 
-In each group, a number of 'tile sizes' are defined.
+In each group, a number of 'tile sizes' are defined:
+
+* `1x1`: A full 128x128 voxel.
+* `2x2`: 64x64 tiles.
+* `2x1`: 64x128 tiles, like standard white tiles.
+* `1x2`: 128x64 tiles, horizontal.
+* `4x1`: 32x128 tiles, long vertical strips.
+* `1x4`: 128x32 tiles, long horizontal strips.
+* `4x4`: 32x32 tiles, the smallest size.
+* `double`: Optional, 256x256 tiles, occupying multiple voxels.
+* `gap`: If the 'clump' algorithm is used and this is defined, it will be used in irregular 'gaps'.
+* `goo`: Used on surfaces touching goo. If not defined, 4x4 is used.
+
+`4x4` tiles must always be defined. All other `AxB` sizes will inherit smaller sizes if not defined.
 
 ### `Overlays`
 
@@ -158,7 +200,7 @@ Antlines have a special configuration block. This first defines the materials us
 	"Check"
 		{
 		"inst" "instances/BEE2/fancy/indicator_check.vmf"
-		"swithcing" "external"
+		"switching" "external"
 		}
 	"Timer"
 		{
@@ -202,7 +244,7 @@ Along with the materials, the following options can be set:
 
 The `Check` and `Timer` blocks configure the timer and check/cross 'panel' instances, allowing optimising logic in a few situations and allowing the advanced timer control feature to function. Both have the following options:
 
-* `inst`: Required, the filename to use.
+* `inst`: Required, the filename to use. If set to blank, they're removed.
 * `switching`: Describes how the instance performs switching, to allow for certain optimisations:
 	* `custom`: Default, entirely custom behaviour and no optimsations available.
 	* `internal`: The panel instance contains texturetoggle functionality (like a `prop_indicator_panel`). Where possible, the compiler will use one panel's `$indicator_name`, instead of creating a texturetoggle itself.
@@ -236,6 +278,39 @@ For the advanced timer outputs, the following fixup values are also available:
 ### Options for custom antlines
 
 Some items (like Sendificators) have special antline functionality. For this purpose, the configuration also allows overriding the appearance of Antlasers, and overriding the texture toggle I/O. This takes the form of an additional set of options in the outermost `Antlines` block:
+
+```keyvalues
+`Antlines`
+	{
+	"antlaser_model" "models/bee2/props_clean/antlaser_emitter_sendtor.mdl"
+	"States"
+		{
+		"set_indicator_idle_rl"
+			{
+			"tex_frame" "0"
+
+			"antlaser_skin" "0"
+			"antlaser_beam_colour" "170 170 170"
+			"antlaser_glow_colour" "200 200 200"
+			}
+		"set_indicator_success_rl"
+			{
+			"tex_frame" "1"
+			"antlaser_skin" "1"
+			"antlaser_beam_colour" "20 240 20"
+			"antlaser_glow_colour" "80 255 80"
+			}
+		"set_indicator_fail_rl"
+			{
+			"tex_frame" "2"
+			"antlaser_skin" "2"
+			"antlaser_beam_colour" "250 170 0"
+			"antlaser_glow_colour" "255 192 64"
+			}
+		}
+	"Initial_state" "set_indicator_idle_rl"
+	}
+```
 
 * `antlaser_model`: Overrides the model used for the antlaser emitter.
 * `States`: Defines a set of named 'states' Each state generates a `comp_relay` for the outputting item to trigger, which will do the appropriate outputs.
