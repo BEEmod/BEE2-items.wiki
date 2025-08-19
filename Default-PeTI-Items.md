@@ -12,7 +12,7 @@ This is a list of items in the default PeTI, which link to their respective page
 - [Fizzler/Laserfield](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Wall_Hazards)
 - [**Glass/Grating**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Glass)
 - [**Piston Platform**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Piston_Platform)
-- [Laser Emitter](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Laser_Emitter)
+- [**Laser Emitter**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Laser_Emitter)
 - [**Laser Catcher**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Laser_Catcher)
 - [**Laser Relay**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Laser_Relay)
 - [**Reflection Cube**](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Reflection_Cube)
