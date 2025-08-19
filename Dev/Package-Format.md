@@ -107,6 +107,7 @@ A style definition looks like the following:
 	{
 	"ID" "SOME_FANCY_STYLE"
 	"Name"			"Super Cool Style"
+	"Base" "BORING_STYLE"
 	"Description" "Super Cool Style"
 
 	"Folder"		"1950s"
@@ -125,6 +126,7 @@ A style definition looks like the following:
 ```
 
 * `name`, etc: Quote packs show up in selector windows, so they have the [Standard set](#common-properties) of options.
+* `base`: The name of another style to 'inherit' from. In most situations, if an object does not have a direct definition, it'll check the base style (and that style's base, etc) for a definition.
 * `folder` (required): The main configuration info for the style is located here:
 	* `<folder>/editoritems.txt`: This is the initial configuration for the style. Since items have their own configuration, the only things defined here are the `ITEM_POINT_LIGHT` ambient light entity, and the `Renderables` block with the error and connection icons.
 	* `<folder>/vbsp_config.cfg`: Configuration for the compiler. Primarily this will contain the [texturing definition](vbsp_config-texturing), [style options](vbsp_config-options) and potentially some [conditions](vbsp_config-conditions).
@@ -196,6 +198,11 @@ Elevator blocks define videos to use in elevators. Since these can't be packed, 
 
 ------------------------------------------------------------------
 
+## [`Signage` (and `SignageLegend`)](Signage-Obj)
+Signage objects allow defining the pictograms that can be selected for the Signage item. The Legend object defines the appearance for the editor model, which is automatically generated to show the exported configuration.
+
+------------------------------------------------------------------
+
 # Internal Objects
 These are objects used to implement various features, and aren't visible in the BEE2 UI. Most of these types permit duplicates - in this case, the config options are merged together in a random order. This is useful to allow simply including the config data in multiple packages if it's used more than once.
 
@@ -210,12 +217,24 @@ These are objects used to implement various features, and aren't visible in the 
 These define a folder of files which is copied into the DLC3 VPK on export for a style.
 This overrides the base game, allowing customising the textures in the editor. Since this isn't packable, it's not suited for functionality in the level, but is good to theme the UI.
 
-<!-- TODO -->
+```keyvalues
+"StyleVPK"
+	{
+	"ID" "SOME_VPK"
+	"Filename" "the_directory"
+	}
+```
+
+* Filename: The folder inside `vpk/` containing the files.
+
+------------------------------------------------------------------
 
 ## `ItemConfig`
 ItemConfigs attach to a specific item ID, and allow appending additional config options automatically to the original item. 
 
 <!-- TODO -->
+
+------------------------------------------------------------------
 
 ## `"PackList"`
 This defines a list of files which can be packed into the map. Deprecated, the compiler is generally able to pack things automatically, and anything it can't can be specified via `comp_pack`.

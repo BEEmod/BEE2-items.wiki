@@ -45,6 +45,7 @@
 		* [[Templates]]
 		* [[Items|Item-Obj]]
     	* [[Quote Packs]]
+    	* [[Signage|Signage-Obj]]
 		* [[Corridors]]
 		* [[Config Group]]
 		* [[Localisation]]
