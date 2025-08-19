@@ -19,6 +19,7 @@
     * [[Styles]]
     * [[Packages]]
     * [[Music]]
+    * [[Default Items|Default-PeTI-ITems]]
     * [[Stylevars and Itemvars]]
     * [[Upcoming Features]]
 
