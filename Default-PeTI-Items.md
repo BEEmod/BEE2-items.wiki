@@ -31,14 +31,13 @@ These items cannot be deleted or duplicated by default. The "Unlock Default Item
 
 - [Large Observation Room](https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Observation_Room#Large_Observation_Room)
 - Entry Door - The entrance to the chamber. The entry corridor chosen in the BEE2 app will be used here.
-- Exit Door - The  exit to the chamber. The exit corridor chosen in the BEE2 app will be used here.
+- Exit Door - The exit to the chamber. The exit corridor chosen in the BEE2 app will be used here.
 
 ## Modified Items
-
 These items are modified by the BEE2.4.
 
 ### Angled and Glass Panels
-Several changes have been made to these panels. If no connections are provided, in many styles alternate static versions are used without the extra motor mechanisms. Since a static undeployed panel would be useless, this now produces a surface extending slightly outward (the same thickness as button platforms). This can be used to highligh important surfaces, or slightly raise a cube. For glass, this produces a flush glass surface.
+Several changes have been made to these panels. If no connections are provided, in many styles alternate static versions are used without the extra motor mechanisms. Since a static undeployed panel would be useless, this now produces a surface extending slightly outward (the same thickness as button platforms). This can be used to highlight important surfaces, or slightly raise a cube. For glass, this produces a flush glass surface.
 
 ### Flip Panels
 Flip Panels have a few changes to accommodate BEE's ability to have individual colours for each quarter tile. Items such as the Half Wall or Quarter Tile placed on top of the flip panel directly modify the initially-white side of the panel. If the new *Start Reversed* option is checked, the other side will remain entirely black. If it is unchecked, that side will be set so that flipping the panel inverts each quarter tile position.
@@ -46,12 +45,13 @@ Flip Panels have a few changes to accommodate BEE's ability to have individual c
 ### Observation Rooms
 Small Observation Rooms can now be placed on the floor or ceiling. If this is done, they will switch to an alternate layout to accommodate. On the floor the glass is placed in the roof of the observation room. On the ceiling the room is replaced by a set of lights behind glass. The furniture inside the room is also now randomly chosen.
 
-### Laser Catchers and Relays
+### Laser Items
+Laser Emitters and Catchers have a new **Cube Type** option, which allows changing them to use an alternate offset design. This lines up the laser to better match cubes, which redirect lasers lower to the ground. 
+
 To allow for nicer antline routing, both laser receivers now have inputs intended to allow chaining multiple items together. Both the input and the catcher/relay must be active for the output to be active.
 
-
-### Piston Platforms
-Piston Platforms now have a Cube Type property, which adds a portalable/non-portalable surface.  "Reflect" and "Frankenturret" are currently unused options, reserved for future use. It also has a new *Auto-Drop* property, and different operation logic:
+### Piston Platforms and Track Platforms
+Piston Platforms and Track Platforms now have a Cube Type property, which adds a portalable/non-portalable surface.  "Reflect" and "Frankenturret" are currently unused options, reserved for future use. It also has a new *Auto-Drop* property, and different operation logic:
 
 |           | Auto-Drop | No Auto-Drop |
 | --------- | --------- | ----------- |
@@ -59,16 +59,15 @@ Piston Platforms now have a Cube Type property, which adds a portalable/non-port
 | Inputs Off | No effect | No effect |
 | No Inputs | Player toggles | Never moves |
 
-Platforms set to never move switch to a much cheaper version. Similar to Angled Panels, if a non-moving platform is placed fully retracted it instead extends ¼ of a voxel outward. This allows replicating Portal 1's fling location cue, among many other uses.
+This allows platforms to behave similar to Portal 1, where an input and player present is required. 
 
-# Track Platforms
-Like Piston Platforms, Track Platforms have a *Cube Type* option allowing converting the top surface to be a white or black panel. 
+Piston Platforms set to never move switch to a much cheaper version. Similar to Angled Panels, if a non-moving platform is placed fully retracted it instead extends ¼ of a voxel outward. This allows replicating Portal 1's fling location cue, among many other uses. Track Platforms have no special behaviour in this situation.
 
 ### Stairs
 Stairs now respect the portalability status of the surface, instead of forcing it to always black. A border has been added around each section in a similar way to Flip Panels, allowing users to identify retracted stairs as such. If no connections are made, the stairs are replaced with a simpler version made of solid tiles. If this is undesirable, this can be disabled in the Item Properties section of the BEE application.
 
 ### Glass/Grating
-Glass and Grating are able to be placed onto other Glass and Grating.
+Glass and Grating are able to be placed onto other Glass and Grating. They also have inputs, which is currently unused for normal items. Custom barrier items (like Tinted Glass) can be connected to regular items to change 
 
 ### Cubes
 A number of additional functionality is available on cubes and especially their droppers. Firstly, cubes may be spawned pre-painted by placing Repulsion or Propulsion gel splats (without their dropper) underneath the cube or on top of the dropper. Repulsion Gel cubes will be painted as they fall out of the dropper in most styles, to prevent them from bouncing around inside. This is a visual effect only, it will not affect any nearby surfaces or other cubes. The gel splat will be deleted automatically; if you still want to paint the tile, place two or more splats on the tile.
@@ -88,3 +87,5 @@ Gel Droppers have had their editor collisions modified, allowing items to be pla
 
 ### Faith Plate
 Faith Plates can be toggled on/off. When off, their light will blink and objects/players will be ignored. The target is now visible on Angled/Flip Panels, as well as Track/Piston Platforms (if set to use black/white tiles). If aimed at these, the trajectory will be shifted to hit the center of the surface.
+
+The Start Reversed option changes Faith Plates to the larger triple-plate design.
