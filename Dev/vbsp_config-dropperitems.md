@@ -19,6 +19,7 @@ The `Cube` block represents a type of cube which can spawn, and also a 'built in
 		"isCompanion" "0"
 		"Offset"      "20"
 		"baseTint"    "255 255 255"
+		"clip_carve"  "UNIQUE_CUBES:regular"
 		
 		"Pack"      "PACKLIST_ID"
 		"Model"     "models/props/metal_box.mdl"
@@ -43,6 +44,7 @@ The options are as follows:
 * `tryRusty`: This is only really relevant for Valve's cubes. All the rusty cube types have one or more missing gel skins, so a custom model is required. If this is set, the custom model is skipped if it is impossible to paint this cube to save map filesize.
 * `Offset`: The distance from the origin of the model to below its base. This allows cubes to be generated at a consistent height above the floor.
 * `BaseTint`: If set, applies a `rendercolor` tint to the model. Any Cube Colouriser tints will be multiplied with this.
+* `clip_carve`: Specifies a template ID/visgroup that should match the collision of the cube. This is moved through the dropper clip, carving a path. If not provided, a 48x48x48 cube is assumed.
 * `Model`: If set, switch to a custom model for the cube. 
 * `ModelColor`: A custom model used when the cube has been colourised with the Cube Colouriser.
 * `ModelSuperPos`: A custom model used for the Superposition "ghost" version, since it is transparent. The "real" cube will use the color model.
@@ -52,7 +54,7 @@ The options are as follows:
 * `thinkFunc`: Only one think function is permitted, so only the base cube is able to directly set the think function.
 
 # Dropper
-The dropper block allows for defining custom items which can drop any type of cube. The template inside should be configured to spawn `box` and `cube_addon_*`, and use unique names. `box` should be fizzled as normal and detected by filters.
+The dropper block allows for defining custom items which can drop any type of cube. The template inside should be configured to spawn `box` and `cube_addon_*`, and use unique names. `box` should be fizzled as normal and detected by filters. 
 It has the following syntax:
 
 ```keyvalues
@@ -68,6 +70,11 @@ It has the following syntax:
 		"OutStartDrop"   "instance:spawn_man;OnUser2"
 		"OutFinishDrop"  "instance:close_trig:OnStartTouch"
 		"InputRespawn"   "instance:spawn_man;SetStateATrue"
+
+		"clip" "SOME_DROPPER_CLIP:vis1,vis2"
+		"clip_point" "-48 0 -64"
+		"clip_point" "0 0 32"
+		"clip_point" "32 0 32"
 		}
 	}
 ```
@@ -84,6 +91,8 @@ The options are as follows:
 * `OutStartDrop`: An instance proxy output which will be fired when the dropper starts the spawning process. This should be triggered at the same time as the dropper fizzles already-spawned cubes.
 * `OutFinishDrop`: An instance proxy output which will be fired when the cube has completely left the dropper. This dropper should arrange to fire this output with the cube as the `!activator`.
 * `InputRespawn`: An instance proxy input which will make the dropper respawn a cube. 
+* `clip`: To precisely drop cubes, a tightly-fitting clip is necessary to prevent cubes from rotating. This specifies a template ID+visgroups used to generate such a brush. It's textured with `tools/toolsinvisible`, and should be entirely solid.
+* `clip_point`: Each of these points specifies a path through the instance. The collision of the cube is moved from the first point through the end, carving through the clip brush.
 
 # Cube Addons
 Cube addons are a system to allow items or config settings to add additional logic to cubes. For example the Rexaura package optionally adds triggers to dissolve cubes when hit by pellets. As mentioned above each cube type also contains a "built in" addon, which is defined inline with other options. 
