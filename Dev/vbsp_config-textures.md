@@ -38,6 +38,21 @@ Here's what a full configuration set looks like:
 		"4x4"   "walls/black_32"		
 		"goo"   "walls/black_stained"		
 		"gap"   "metal/underground_wall_metal004a"
+		"4x8" "walls/black_fizz_vert"
+		"8x4" "walls/black_fizz_horiz"
+
+		"Weights"
+			{
+			"double" "60"
+		    "1x1" "40"
+		    "2x1" "25"
+		    "1x2" "25"
+		    "2x2" "4"
+		    "4x1" "3"
+		    "1x4" "3"
+		    "4x4" "1"
+		    "goo" "0"
+			}
 		
 		"Options"
 			{
@@ -86,8 +101,8 @@ Each group has a number of options that can be set, to configure how textures ar
 	* `CLUMP`: Tries to produce clumps of the same material, by breaking up the map into overlapping rectangular bounding boxes.
 * `clump_length`: The maximum direction of the 'long' sides of a clump, in voxels.
 * `clump_width`: The maximum size of the 'short' sides of a clump, in voxels.
-* `MixTiles`: If set, copy all other tile sizes to `1x1`, so full voxels will mix and match.
-* `ScaleUp256`: Use the `1x1` at 2x scale for 256x256 voxels, in addition to the `double` size. 
+* `MixTiles`: If set, when picking tiles, permit picking smaller tile sizes, even if a larger tile would fit. That produces random disruptions in uniform surfaces.
+* `ScaleUp256`: Use the `1x1` at 2x scale for 256x256 voxels, in addition to the `double` size. Deprecated, use the 'scale' option with a material block instead.
 * `MixRotation`: If set, randomly rotate all tiles by adding 3 copies of each. True on floors/ceilings by default.
 * `Antigel_Bullseye`: Specifies whether the `bullseye.*` groups can be converted to have antigel (surface lacquer) applied. (It needs to use the `$detail` overlay.) If not, the bullseye is discarded in this situation.
 
@@ -109,7 +124,27 @@ Each material is normally a single filename, but can also be a block with additi
 * `offset`: X/Y offset for the material, like in Hammer.
 * `scale`: Texture scale for the material.
 * `rotation`: Allows rotation in increments of 90 degrees. Can be set to `0`, `90`, `180`, `270`, or `none`, `cw`, `half`, `ccw`.
-<!-- * `repeat`: Defines how many times this material can be used on contiguous tiles, before a new material must be re-rolled. (It's still possible to roll the same one again.) -->
+* `repeat`: Defines how many times this material can be used on contiguous tiles, before a new material must be re-rolled. It's still possible to roll the same one again.
+
+
+## Weights:
+For tile groups, a 'weights' defintion can be specified, which determines how likely any size is to be chosen. If the weight is zero, then this tile size is instead only chosen (with a weight of 1) if no larger tile size can fit. If `MixTiles` is not enabled, all nonzero probabilities are equivalent, since the largest valid tile is always chosen. 
+
+The example below is the default configuration. Double tiles have a high probability so that they're almost always chosen in situations where they'll fit. Tile sizes omitted from the weights (like goo sides) will never be placed outside their special situations.
+
+```keyvalues
+"Weights"
+	{
+	"double" "60"
+  "1x1" "40"
+  "2x1" "25"
+  "1x2" "25"
+  "2x2" "4"
+  "4x1" "3"
+  "1x4" "3"
+  "4x4" "1"
+	}
+```
 
 
 ## Groups:
@@ -133,10 +168,12 @@ In each group, a number of 'tile sizes' are defined:
 * `1x2`: 128x64 tiles, horizontal.
 * `4x1`: 32x128 tiles, long vertical strips.
 * `1x4`: 128x32 tiles, long horizontal strips.
-* `4x4`: 32x32 tiles, the smallest size.
+* `4x4`: 32x32 tiles, the smallest normal size.
+* `4x8`: 32x16 tiles, used next to vertical fizzlers, if centered in a voxel.
+* `8x4`: 16x32 tiles, used next to horizontal fizzlers, if centered in a voxel.
 * `double`: Optional, 256x256 tiles, occupying multiple voxels.
 * `gap`: If the 'clump' algorithm is used and this is defined, it will be used in irregular 'gaps'.
-* `goo`: Used on surfaces touching goo. If not defined, 4x4 is used.
+* `goo`: Used on surfaces touching goo. If not defined, 4x4 is used. White variants are only used if the `goo_white_walls` style option is enabled.
 
 `4x4` tiles must always be defined. All other `AxB` sizes will inherit smaller sizes if not defined.
 
