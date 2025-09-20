@@ -124,6 +124,7 @@ Each material is normally a single filename, but can also be a block with additi
 * `offset`: X/Y offset for the material, like in Hammer.
 * `scale`: Texture scale for the material.
 * `rotation`: Allows rotation in increments of 90 degrees. Can be set to `0`, `90`, `180`, `270`, or `none`, `cw`, `half`, `ccw`.
+* `weight`: Increasing the weight makes this particular material more likely to be chosen.
 * `repeat`: Defines how many times this material can be used on contiguous tiles, before a new material must be re-rolled. It's still possible to roll the same one again.
 
 
