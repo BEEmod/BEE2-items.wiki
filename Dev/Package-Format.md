@@ -59,6 +59,7 @@ Many of the object types (Styles, Music, Quote Packs, Skyboxes and Elevators) sh
 * `Icon`: A path relative to `resources/BEE2/` pointing to a `96x96` PNG icon for the object. 
 * `IconLarge`: If set, a second larger (`256x192`) icon to choose when the item is selected in the menu. This allows showing more detail.
 * `Authors`: A comma-seperated list of the people who created the specified thing.
+* `Migration`: Can be set multiple times. Each defines an older ID that this object was previously using. If a saved configuration is loaded with this old ID (and the ID is not actually defined), it will be automatically replaced by this item.
 * `Description`: A description of the object. Limited MarkDown formatting can be used here. This can either be a single string, or multiple in a block, to allow more easily breaking it over multiple lines: 
 ```keyvalues
 "Description"
