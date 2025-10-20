@@ -210,7 +210,7 @@ In addition, there are a number of special predefined name lists (delimited by `
 * `[white_frames]`: White frames only
 * `[black_frames]`: Black frames only
 
-# Fixup Tests/Results
+## Fixup Tests/Results
 In addition to the defined tests and results, `$fixup` variables may be used to
 set values and check their current value:
 ```keyvalues
@@ -233,15 +233,197 @@ For the test, valid comparison operators are any of `=`, `==`, `<`, `>`, `<=`, `
 If omitted, the operation is assumed to be `==`.
 The operator, comparison value and assignment value can all be fixup values themselves, allowing comparing multiple variables or copying one to another.
 
-------------------------------------
-
-# List of all defined conditions
-
-### Meta-Conditions
+# Meta-Conditions
 
 Metaconditions are conditions run automatically by the compiler. They cannot be modified, but package conditions can choose a priority to run before or after these operations. Importantly several tests or results must be run before or after some meta-conditions to function properly.
 
+------------------------------------
+
+# Conditions Reference
+
 <!-- Only edit above this line. This is generated from text in the compiler code. -->
+
+## Table of Contents:
+<details open>
+<summary>Tests</summary>
+
+* Ungrouped Conditions
+	* [`debug`](#beecond-tests-debug)
+	* [`FaithType`](#beecond-tests-faithtype)
+	* [`FizzlerType`](#beecond-tests-fizzlertype)
+	* [`CheckMarker`](#beecond-tests-checkmarker)
+	* [`random`](#beecond-tests-random)
+	* [`LockingIO`](#beecond-tests-lockingio)
+* Cubes/Droppers
+	* [`CubeType`](#beecond-tests-cubetype)
+	* [`DropperColor`](#beecond-tests-droppercolor)
+* Global Properties
+	* [`styleVar`](#beecond-tests-stylevar)
+	* [`has`](#beecond-tests-has)
+	* [`has_music`](#beecond-tests-has_music)
+	* [`Game`](#beecond-tests-game)
+	* [`has_char`](#beecond-tests-has_char)
+	* [`HasCavePortrait`](#beecond-tests-hascaveportrait)
+	* [`entryCorridor`](#beecond-tests-entrycorridor)
+	* [`exitCorridor`](#beecond-tests-exitcorridor)
+	* [`ifMode`/`iscoop`/`gamemode`](#beecond-tests-ifmode)
+	* [`ifPreview`/`preview`](#beecond-tests-ifpreview)
+	* [`hasExitSignage`](#beecond-tests-hasexitsignage)
+	* [`ItemConfig`](#beecond-tests-itemconfig)
+* Instances
+	* [`instance`](#beecond-tests-instance)
+	* [`instFlag`/`InstPart`](#beecond-tests-instflag)
+	* [`hasInst`](#beecond-tests-hasinst)
+	* [`hasTrait`](#beecond-tests-hastrait)
+	* [`instVar`](#beecond-tests-instvar)
+	* [`offsetDist`](#beecond-tests-offsetdist)
+* Logic
+	* [`AND`](#beecond-tests-and)
+	* [`OR`](#beecond-tests-or)
+	* [`NOT`](#beecond-tests-not)
+	* [`XOR`](#beecond-tests-xor)
+	* [`NOR`](#beecond-tests-nor)
+	* [`NAND`](#beecond-tests-nand)
+* Positioning
+	* [`rotation`/`angle`/`angles`/`orient`/`orientation`/`dir`/`direction`](#beecond-tests-rotation)
+	* [`posIsSolid`](#beecond-tests-posissolid)
+	* [`PosIsGoo`](#beecond-tests-posisgoo)
+	* [`BlockType`](#beecond-tests-blocktype)
+</details>
+
+
+<details open>
+<summary>Results</summary>
+
+* Ungrouped Conditions
+	* [`QuoteEvent`](#beecond-results-quoteevent)
+	* [`SetAreaTex`](#beecond-results-setareatex)
+	* [`custAntline`](#beecond-results-custantline)
+	* [`Error`](#beecond-results-error)
+	* [`setFaithAttrs`/`setFaith`/`setFaithAttr`](#beecond-results-setfaithattrs)
+	* [`CustomBarrier`](#beecond-results-custombarrier)
+	* [`LinkedItem`](#beecond-results-linkeditem)
+	* [`SetMarker`](#beecond-results-setmarker)
+	* [`PistonPlatform`](#beecond-results-pistonplatform)
+	* [`Python`/`Operation`](#beecond-results-python)
+	* [`trackPlatform`](#beecond-results-trackplatform)
+* Special Conditions
+	* [`BarrierHole`/`GlassHole`](#beecond-results-barrierhole)
+	* [`UnstScaffold`](#beecond-results-unstscaffold)
+	* [`MarkAntigel`](#beecond-results-markantigel)
+	* [`AntLaser`](#beecond-results-antlaser)
+	* [`ATLAS_SpawnPoint`](#beecond-results-atlas_spawnpoint)
+	* [`TagFizzler`](#beecond-results-tagfizzler)
+	* [`makeCatwalk`](#beecond-results-makecatwalk)
+	* [`ConveyorBelt`](#beecond-results-conveyorbelt)
+	* [`CutOutTile`](#beecond-results-cutouttile)
+	* [`ResizeableTrigger`](#beecond-results-resizeabletrigger)
+	* [`SendificatorLaser`](#beecond-results-sendificatorlaser)
+	* [`Sendificator`](#beecond-results-sendificator)
+	* [`SignageItem`](#beecond-results-signageitem)
+	* [`CustVactube`](#beecond-results-custvactube)
+* Brushes
+	* [`GenRotatingEnt`](#beecond-results-genrotatingent)
+	* [`AlterTexture`/`AlterTex`/`AlterFace`](#beecond-results-altertexture)
+	* [`AddBrush`](#beecond-results-addbrush)
+	* [`TemplateBrush`/`BrushTemplate`](#beecond-results-templatebrush)
+	* [`CheckpointTrigger`](#beecond-results-checkpointtrigger)
+	* [`SetTile`/`SetTiles`](#beecond-results-settile)
+	* [`addPlacementHelper`](#beecond-results-addplacementhelper)
+	* [`SetPanelOptions`/`SetPanelOpts`/`SetPanOptions`/`SetPanOpts`/`AlterPanelOptions`/`AlterPanelOpts`/`AlterPanOptions`/`AlterPanOpts`](#beecond-results-setpaneloptions)
+	* [`CreatePanel`](#beecond-results-createpanel)
+	* [`TransferBullseye`](#beecond-results-transferbullseye)
+	* [`RotateToPanel`](#beecond-results-rotatetopanel)
+* Collisions
+	* [`Collisions`](#beecond-results-collisions)
+	* [`VScriptCollide`](#beecond-results-vscriptcollide)
+* Cubes/Droppers
+	* [`CubeAddon`/`DropperAddon`](#beecond-results-cubeaddon)
+	* [`SetDropperOffset`](#beecond-results-setdropperoffset)
+	* [`ChangeCubeType`/`SetCubeType`](#beecond-results-changecubetype)
+	* [`ChangeDropperType`/`SetDropperType`](#beecond-results-changedroppertype)
+	* [`CubeFilter`](#beecond-results-cubefilter)
+	* [`VScriptCubePredicate`](#beecond-results-vscriptcubepredicate)
+* Entities
+	* [`TemplateOverlay`](#beecond-results-templateoverlay)
+	* [`createEntity`](#beecond-results-createentity)
+	* [`WaterSplash`](#beecond-results-watersplash)
+	* [`FunnelLight`](#beecond-results-funnellight)
+* Fizzlers
+	* [`ChangeFizzlerType`](#beecond-results-changefizzlertype)
+	* [`ReshapeFizzler`](#beecond-results-reshapefizzler)
+* Global Properties
+	* [`setOption`](#beecond-results-setoption)
+	* [`styleVar`](#beecond-results-stylevar)
+	* [`has`](#beecond-results-has)
+	* [`PreCacheModel`](#beecond-results-precachemodel)
+	* [`GetItemConfig`](#beecond-results-getitemconfig)
+* I/O
+	* [`AddOutput`](#beecond-results-addoutput)
+	* [`ChangeIOType`](#beecond-results-changeiotype)
+	* [`AppendConnInputs`](#beecond-results-appendconninputs)
+* Instance Generation
+	* [`addGlobal`](#beecond-results-addglobal)
+	* [`addOverlay`/`overlayinst`](#beecond-results-addoverlay)
+	* [`AttachInputOverlay`](#beecond-results-attachinputoverlay)
+	* [`addShuffleGroup`](#beecond-results-addshufflegroup)
+	* [`addCavePortrait`](#beecond-results-addcaveportrait)
+* Instances
+	* [`rename`/`changeInstance`](#beecond-results-rename)
+	* [`suffix`/`instSuffix`](#beecond-results-suffix)
+	* [`setKey`](#beecond-results-setkey)
+	* [`instVar`/`instVarSuffix`](#beecond-results-instvar)
+	* [`setInstVar`/`assign`/`setFixupVar`](#beecond-results-setinstvar)
+	* [`mapInstVar`](#beecond-results-mapinstvar)
+	* [`clearOutputs`/`clearOutput`](#beecond-results-clearoutputs)
+	* [`removeFixup`/`deleteFixup`/`removeInstVar`/`deleteInstVar`](#beecond-results-removefixup)
+	* [`localTarget`](#beecond-results-localtarget)
+	* [`replaceInstance`](#beecond-results-replaceinstance)
+	* [`GlobalInput`](#beecond-results-globalinput)
+	* [`ScriptVar`](#beecond-results-scriptvar)
+* Logic
+	* [`condition`](#beecond-results-condition)
+	* [`switch`](#beecond-results-switch)
+* Main Conditions
+	* [`debug`](#beecond-results-debug)
+	* [`dummy`/`nop`/`do_nothing`](#beecond-results-dummy)
+	* [`timedRelay`](#beecond-results-timedrelay)
+	* [`nextInstance`](#beecond-results-nextinstance)
+	* [`endCondition`/`nextCondition`](#beecond-results-endcondition)
+	* [`staticPiston`](#beecond-results-staticpiston)
+	* [`GooDebris`](#beecond-results-goodebris)
+* Monitors
+	* [`Monitor`](#beecond-results-monitor)
+	* [`Camera`](#beecond-results-camera)
+* Packing
+	* [`Pack`](#beecond-results-pack)
+	* [`PackFile`](#beecond-results-packfile)
+* Positioning
+	* [`ReadSurfType`](#beecond-results-readsurftype)
+	* [`SetBlock`](#beecond-results-setblock)
+	* [`forceUpright`](#beecond-results-forceupright)
+	* [`switchOrientation`](#beecond-results-switchorientation)
+	* [`setAngles`](#beecond-results-setangles)
+	* [`OffsetInst`/`offsetinstance`](#beecond-results-offsetinst)
+	* [`OppositeWallDist`](#beecond-results-oppositewalldist)
+	* [`RotateInst`/`RotateInstance`](#beecond-results-rotateinst)
+* Randomisation
+	* [`random`](#beecond-results-random)
+	* [`variant`](#beecond-results-variant)
+	* [`RandomNum`](#beecond-results-randomnum)
+	* [`RandomVec`](#beecond-results-randomvec)
+	* [`randomShift`](#beecond-results-randomshift)
+* Removed
+	* [`HollowBrush`](#beecond-results-hollowbrush)
+	* [`MarkLocking`](#beecond-results-marklocking)
+	* [`changeOutputs`](#beecond-results-changeoutputs)
+	* [`changeInputs`](#beecond-results-changeinputs)
+	* [`FaithBullseye`](#beecond-results-faithbullseye)
+	* [`faithMods`](#beecond-results-faithmods)
+</details>
+
+--------------------------------
+## Meta-Conditions:
 
 #### `associate_faith_plates` (-900):
 
@@ -372,54 +554,6 @@ This does not apply to coop. It checks the 'blueportal' and
 <!------->
 ## Tests
 <!------->
-
-<details open>
-<summary>Table Of Contents</summary>
-
-* Ungrouped Conditions
-	* [`debug`](#beecond-tests-debug)
-	* [`FaithType`](#beecond-tests-faithtype)
-	* [`FizzlerType`](#beecond-tests-fizzlertype)
-	* [`CheckMarker`](#beecond-tests-checkmarker)
-	* [`random`](#beecond-tests-random)
-	* [`LockingIO`](#beecond-tests-lockingio)
-* Cubes/Droppers
-	* [`CubeType`](#beecond-tests-cubetype)
-	* [`DropperColor`](#beecond-tests-droppercolor)
-* Global Properties
-	* [`styleVar`](#beecond-tests-stylevar)
-	* [`has`](#beecond-tests-has)
-	* [`has_music`](#beecond-tests-has_music)
-	* [`Game`](#beecond-tests-game)
-	* [`has_char`](#beecond-tests-has_char)
-	* [`HasCavePortrait`](#beecond-tests-hascaveportrait)
-	* [`entryCorridor`](#beecond-tests-entrycorridor)
-	* [`exitCorridor`](#beecond-tests-exitcorridor)
-	* [`ifMode`/`iscoop`/`gamemode`](#beecond-tests-ifmode)
-	* [`ifPreview`/`preview`](#beecond-tests-ifpreview)
-	* [`hasExitSignage`](#beecond-tests-hasexitsignage)
-	* [`ItemConfig`](#beecond-tests-itemconfig)
-* Instances
-	* [`instance`](#beecond-tests-instance)
-	* [`instFlag`/`InstPart`](#beecond-tests-instflag)
-	* [`hasInst`](#beecond-tests-hasinst)
-	* [`hasTrait`](#beecond-tests-hastrait)
-	* [`instVar`](#beecond-tests-instvar)
-	* [`offsetDist`](#beecond-tests-offsetdist)
-* Logic
-	* [`AND`](#beecond-tests-and)
-	* [`OR`](#beecond-tests-or)
-	* [`NOT`](#beecond-tests-not)
-	* [`XOR`](#beecond-tests-xor)
-	* [`NOR`](#beecond-tests-nor)
-	* [`NAND`](#beecond-tests-nand)
-* Positioning
-	* [`rotation`/`angle`/`angles`/`orient`/`orientation`/`dir`/`direction`](#beecond-tests-rotation)
-	* [`posIsSolid`](#beecond-tests-posissolid)
-	* [`PosIsGoo`](#beecond-tests-posisgoo)
-	* [`BlockType`](#beecond-tests-blocktype)
-</details>
-
 ### Ungrouped Conditions
 
 #### <a id="beecond-tests-debug">`debug`</a>:
@@ -736,7 +870,7 @@ options:
 
 Checks to see if a tile is present at the given location.
 
-- `Pos` is the position of the tile, where `0 0 0` is the floor-position
+- `Pos` or `pos1` is the position of the tile, where `0 0 0` is the floor-position
    of the brush.
 - `Dir` is the normal the face is pointing. `(0 0 1)` is up.
 - `Pos2`: If set, checks all the tiles in a bounding box.
@@ -759,7 +893,8 @@ Checks to see if a tile is present at the given location.
 - `SetVar` defines an instvar which will be given a value of `black`,
   `white` or `none` depending on the average colour of tiles.
 - If `gridPos` is true, the position will be snapped, so it aligns with
-  the 128 grid (Useful with fizzler/light strip items).
+  the 32 grid (Useful with fizzler/light strip items).
+  If `pos2` is set, the bounding box is expanded to the next grid size.
 - `RemoveTile`: If set to `1`, the tile will be removed if found.
 - `Debug`: If "Developer Mode" is enabled in BEE options, the location sampled will be marked
   in the VMF. This key will be written into the comment field to assist with identifying the
@@ -802,136 +937,6 @@ The type should be a space-seperated list of locations:
 <!------->
 ## Results
 <!------->
-
-<details open>
-<summary>Table Of Contents</summary>
-
-* Ungrouped Conditions
-	* [`QuoteEvent`](#beecond-results-quoteevent)
-	* [`SetAreaTex`](#beecond-results-setareatex)
-	* [`custAntline`](#beecond-results-custantline)
-	* [`Error`](#beecond-results-error)
-	* [`setFaithAttrs`/`setFaith`/`setFaithAttr`](#beecond-results-setfaithattrs)
-	* [`CustomBarrier`](#beecond-results-custombarrier)
-	* [`LinkedItem`](#beecond-results-linkeditem)
-	* [`SetMarker`](#beecond-results-setmarker)
-	* [`PistonPlatform`](#beecond-results-pistonplatform)
-	* [`Python`/`Operation`](#beecond-results-python)
-	* [`trackPlatform`](#beecond-results-trackplatform)
-* Special Conditions
-	* [`BarrierHole`/`GlassHole`](#beecond-results-barrierhole)
-	* [`UnstScaffold`](#beecond-results-unstscaffold)
-	* [`MarkAntigel`](#beecond-results-markantigel)
-	* [`AntLaser`](#beecond-results-antlaser)
-	* [`ATLAS_SpawnPoint`](#beecond-results-atlas_spawnpoint)
-	* [`TagFizzler`](#beecond-results-tagfizzler)
-	* [`makeCatwalk`](#beecond-results-makecatwalk)
-	* [`ConveyorBelt`](#beecond-results-conveyorbelt)
-	* [`CutOutTile`](#beecond-results-cutouttile)
-	* [`ResizeableTrigger`](#beecond-results-resizeabletrigger)
-	* [`SendificatorLaser`](#beecond-results-sendificatorlaser)
-	* [`Sendificator`](#beecond-results-sendificator)
-	* [`SignageItem`](#beecond-results-signageitem)
-	* [`CustVactube`](#beecond-results-custvactube)
-* Brushes
-	* [`GenRotatingEnt`](#beecond-results-genrotatingent)
-	* [`AlterTexture`/`AlterTex`/`AlterFace`](#beecond-results-altertexture)
-	* [`AddBrush`](#beecond-results-addbrush)
-	* [`TemplateBrush`/`BrushTemplate`](#beecond-results-templatebrush)
-	* [`CheckpointTrigger`](#beecond-results-checkpointtrigger)
-	* [`SetTile`/`SetTiles`](#beecond-results-settile)
-	* [`addPlacementHelper`](#beecond-results-addplacementhelper)
-	* [`SetPanelOptions`/`SetPanelOpts`/`SetPanOptions`/`SetPanOpts`/`AlterPanelOptions`/`AlterPanelOpts`/`AlterPanOptions`/`AlterPanOpts`](#beecond-results-setpaneloptions)
-	* [`CreatePanel`](#beecond-results-createpanel)
-	* [`TransferBullseye`](#beecond-results-transferbullseye)
-	* [`RotateToPanel`](#beecond-results-rotatetopanel)
-* Collisions
-	* [`Collisions`](#beecond-results-collisions)
-	* [`VScriptCollide`](#beecond-results-vscriptcollide)
-* Cubes/Droppers
-	* [`CubeAddon`/`DropperAddon`](#beecond-results-cubeaddon)
-	* [`SetDropperOffset`](#beecond-results-setdropperoffset)
-	* [`ChangeCubeType`/`SetCubeType`](#beecond-results-changecubetype)
-	* [`CubeFilter`](#beecond-results-cubefilter)
-	* [`VScriptCubePredicate`](#beecond-results-vscriptcubepredicate)
-* Entities
-	* [`TemplateOverlay`](#beecond-results-templateoverlay)
-	* [`createEntity`](#beecond-results-createentity)
-	* [`WaterSplash`](#beecond-results-watersplash)
-	* [`FunnelLight`](#beecond-results-funnellight)
-* Fizzlers
-	* [`ChangeFizzlerType`](#beecond-results-changefizzlertype)
-	* [`ReshapeFizzler`](#beecond-results-reshapefizzler)
-* Global Properties
-	* [`setOption`](#beecond-results-setoption)
-	* [`styleVar`](#beecond-results-stylevar)
-	* [`has`](#beecond-results-has)
-	* [`PreCacheModel`](#beecond-results-precachemodel)
-	* [`GetItemConfig`](#beecond-results-getitemconfig)
-* I/O
-	* [`AddOutput`](#beecond-results-addoutput)
-	* [`ChangeIOType`](#beecond-results-changeiotype)
-	* [`AppendConnInputs`](#beecond-results-appendconninputs)
-* Instance Generation
-	* [`addGlobal`](#beecond-results-addglobal)
-	* [`addOverlay`/`overlayinst`](#beecond-results-addoverlay)
-	* [`AttachInputOverlay`](#beecond-results-attachinputoverlay)
-	* [`addShuffleGroup`](#beecond-results-addshufflegroup)
-	* [`addCavePortrait`](#beecond-results-addcaveportrait)
-* Instances
-	* [`rename`/`changeInstance`](#beecond-results-rename)
-	* [`suffix`/`instSuffix`](#beecond-results-suffix)
-	* [`setKey`](#beecond-results-setkey)
-	* [`instVar`/`instVarSuffix`](#beecond-results-instvar)
-	* [`setInstVar`/`assign`/`setFixupVar`](#beecond-results-setinstvar)
-	* [`mapInstVar`](#beecond-results-mapinstvar)
-	* [`clearOutputs`/`clearOutput`](#beecond-results-clearoutputs)
-	* [`removeFixup`/`deleteFixup`/`removeInstVar`/`deleteInstVar`](#beecond-results-removefixup)
-	* [`localTarget`](#beecond-results-localtarget)
-	* [`replaceInstance`](#beecond-results-replaceinstance)
-	* [`GlobalInput`](#beecond-results-globalinput)
-	* [`ScriptVar`](#beecond-results-scriptvar)
-* Logic
-	* [`condition`](#beecond-results-condition)
-	* [`switch`](#beecond-results-switch)
-* Main Conditions
-	* [`debug`](#beecond-results-debug)
-	* [`dummy`/`nop`/`do_nothing`](#beecond-results-dummy)
-	* [`timedRelay`](#beecond-results-timedrelay)
-	* [`nextInstance`](#beecond-results-nextinstance)
-	* [`endCondition`/`nextCondition`](#beecond-results-endcondition)
-	* [`staticPiston`](#beecond-results-staticpiston)
-	* [`GooDebris`](#beecond-results-goodebris)
-* Monitors
-	* [`Monitor`](#beecond-results-monitor)
-	* [`Camera`](#beecond-results-camera)
-* Packing
-	* [`Pack`](#beecond-results-pack)
-	* [`PackFile`](#beecond-results-packfile)
-* Positioning
-	* [`ReadSurfType`](#beecond-results-readsurftype)
-	* [`SetBlock`](#beecond-results-setblock)
-	* [`forceUpright`](#beecond-results-forceupright)
-	* [`switchOrientation`](#beecond-results-switchorientation)
-	* [`setAngles`](#beecond-results-setangles)
-	* [`OffsetInst`/`offsetinstance`](#beecond-results-offsetinst)
-	* [`OppositeWallDist`](#beecond-results-oppositewalldist)
-	* [`RotateInst`/`RotateInstance`](#beecond-results-rotateinst)
-* Randomisation
-	* [`random`](#beecond-results-random)
-	* [`variant`](#beecond-results-variant)
-	* [`RandomNum`](#beecond-results-randomnum)
-	* [`RandomVec`](#beecond-results-randomvec)
-	* [`randomShift`](#beecond-results-randomshift)
-* Removed
-	* [`HollowBrush`](#beecond-results-hollowbrush)
-	* [`MarkLocking`](#beecond-results-marklocking)
-	* [`changeOutputs`](#beecond-results-changeoutputs)
-	* [`changeInputs`](#beecond-results-changeinputs)
-	* [`FaithBullseye`](#beecond-results-faithbullseye)
-	* [`faithMods`](#beecond-results-faithmods)
-</details>
-
 ### Ungrouped Conditions
 
 #### <a id="beecond-results-quoteevent">`QuoteEvent`</a>:
@@ -954,12 +959,18 @@ This only works in styles using the clumping texture algorithm.
 **Valid Priority Levels:** less than `-250`
 Customise the output antlines.
 
-Options are the same as the standard texturing configuration, including `wall`, `floor`, and `states`.
+The contents of the result block can be anything in the global
+[`Antlines` texturing](vbsp_config-texturing#Antlines) block. See those docs for details.
+If a section is not defined, the existing style definition is inherited.
 
 Additional options:
 
+* `toggle_var`: Deprecated. If set, the specified fixup name is set to the name of the antlines,
+   and no outputs are defined. The instance can place its own texturetoggle and have full control
+   over antlines. This is incompatible with antlasers, and doesn't allow for anything special
+   with checkmarks/timers.
 * `remove_signs`: If true, delete all indicator signs (checkmarks or timers).
-* `recurse`: If true, additionally modify single-input single-input logic,
+* `recurse`: If true, additionally modify single-input logic,
     antline corners and antlasers.
 
 #### <a id="beecond-results-error">`Error`</a>:
@@ -1086,7 +1097,7 @@ Parameters:
 * `snd_start`, `snd_stop`: Soundscript / raw WAV played when the piston starts/stops moving.
 * `snd_loop`: Looping soundscript / raw WAV played while the piston moves.
 * `speed`: Speed of the piston in units per second. Defaults to 150.
-* `dn_fizz_name`: Defaults to `dn_fizz`. The name of the 'downward' hurt trigger.
+* `dn_fizz_name`: The name of the 'downward' hurt trigger.
    This is enabled to kill players/objects only if the piston gets jammed when retracting.
    If blank, this is disabled.
 * `template`: Specifies a brush template ID used to generate the `func_movelinear`s. This
@@ -1721,6 +1732,14 @@ Change the cube-type of a cube item.
 This is only valid on `ITEM_BOX_DROPPER`, `ITEM_CUBE`, and instances
 marked as a custom dropperless cube.
 
+#### <a id="beecond-results-changedroppertype">`ChangeDropperType`</a>:
+
+**Aliases:** `SetDropperType`  
+**Valid Priority Levels:** between `-750` – `+750` (inclusive)
+Change the cube-type of a cube item.
+
+This is only valid on `ITEM_BOX_DROPPER` for now.
+
 #### <a id="beecond-results-cubefilter">`CubeFilter`</a>:
 
 **Valid Priority Levels:** greater than `-750`
@@ -2278,7 +2297,7 @@ Adda single file to the map.
 
 Read the type of surface at a particular location.
 
-- `Pos` is the position of the tile, where `0 0 0` is the floor-position
+- `Pos` or `pos1` is the position of the tile, where `0 0 0` is the floor-position
    of the brush.
 - `Dir` is the normal the face is pointing. `(0 0 1)` is up.
 - `Pos2`: If set, causes the check to average the tiles in a bounding box.
@@ -2287,7 +2306,8 @@ Read the type of surface at a particular location.
 - `ResultVar` is the variable which is set. This will be set to
   `black`, `white` or `none` depending on the average colour of tiles.
 - If `gridPos` is true, the position will be snapped so it aligns with
-  the 128 grid (Useful with fizzler/light strip items).
+  the 32 grid (Useful with fizzler/light strip items).
+  If pos2 is set, the bounding box is expanded to the next grid size.
 - `RemoveTile`: If set to `1`, the tile will be removed if found.
 - `Debug`: If "Developer Mode" is enabled in BEE options, the location sampled will be marked
   in the VMF. This key will be written into the comment field to assist with identifying the
