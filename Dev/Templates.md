@@ -1,14 +1,9 @@
 Templates are a variant of instances, which are pre-processed and may be manually imported directly into the map by the compiler. This provides several benefits - brushes may be retextured automatically based on context, different brushes can be enabled/disabled, and the map's tiles may be edited. The primary method of placing templates is the [`TemplateBrush`](vbsp_config_conditions#templatebrush) result, but many others use templates to specify brushes used.
 
-Templates are placed in the `templates/` folder of packages, and are restricted to a small subset of entities. Aside from the custom entities specified below, only `func_detail` and `info_overlay` are supported. Currently, a `BrushTemplate` section is required in `info.txt`, but this will no longer be the case soon:
-```c
-"BrushTemplate"
-     {
-     "ID" "TEMPLATE_ID"
-     "File" "filename.vmf"
-     }
+Templates are placed in the `templates/` folder of packages, and are restricted to a small subset of entities. 
 
-```
+* Aside from the custom entities specified below, only `func_detail` and `info_overlay` are supported, as well as regular world brushes.
+* A `bee2_template_conf` entity must be present.
 
 ## Configuration (`bee2_template_conf`)
 All templates must contain exactly one `bee2_template_conf` entity, which defines its overall configuration. 
