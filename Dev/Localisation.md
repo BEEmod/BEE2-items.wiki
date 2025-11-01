@@ -6,7 +6,9 @@ BEEmod has localisation support for the application interface, as well as the co
 
 ## For translators
 
-To save space, the `POT` and `PO` versions of translations are not included in the regular download. Clone or download the application/packages repo to get the original copies, then open an existing `PO` file or copy and rename the `POT` if this language has not started to be translated yet. The easiest way to edit these is with a dedicated program like [PoEdit](https://poedit.net/), but you can just use a regular text eitor. The file format consists of pairs of `msgid` and `msgstr` keys, where the `msgid` keys match text in the original configs/source code. These shouldn't be changed, instead a translated version put in `msgstr`. 
+To save space, the `POT` and `PO` versions of translations are not included in the regular download. Clone or download the application/packages repo to get the original copies. [Here's the app file](https://github.com/BEEmod/BEE2.4/blob/master/i18n/BEE2.pot), and here's [an example](https://github.com/BEEmod/BEE2-items/blob/master/packages/logic/resources/i18n/en.pot) of a package file.
+* 
+You''l want to open the `PO` file or copy and rename the `POT` if this language has not started to be translated yet. The easiest way to edit these is with a dedicated program like [PoEdit](https://poedit.net/), but you can just use a regular text eitor. The file format consists of pairs of `msgid` and `msgstr` keys, where the `msgid` keys match text in the original configs/source code. These shouldn't be changed, instead a translated version put in `msgstr`. 
 
 The special symbol `\n` is used to indicate a newline. For application text, fields like `{name}` should be kept as is - these are subsituted with the appropriate text when displayed. They however can be reordered if the sentence works better that way. For the UI it is important to set `"msgid" "__LanguageName"` to the name of this language, so it can be displayed in the selection dropdown.
 
