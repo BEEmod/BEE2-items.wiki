@@ -2,7 +2,7 @@
 
 **To-do:** It's possible to use Blender to create infinite-perspective renders of things (this is what the Minecraft Wiki does for its [block renders](https://minecraft.gamepedia.com/Minecraft_Wiki:Standardized_views)). Look into this, it would probably work better than screenshotting the model.
 
-**Note:** Konclan has started work on a blender plugin for rendering icons https://github.com/BEEmod/Icon-Maker-Addon
+**Note:** Konclan has started work on a blender plugin for rendering icons https://github.com/Konclan/blender-icon-renderer
 
 ---
 
