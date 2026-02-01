@@ -21,8 +21,7 @@ Stylevars, or Style Variables, are used to configure styles.
 
 ## Gallery
 
-
-![image](https://cloud.githubusercontent.com/assets/19228201/15548051/7181b75e-225b-11e6-8bc7-441bcf26647d.png)
+<img width="696" height="696" alt="Screenshot 2026-02-01 135508" src="https://github.com/user-attachments/assets/dfcffc9e-2bc8-4b32-bed5-6ef4a97096ff" />
 
 Style chooser window, stretched to show all styles.
 
