@@ -7,7 +7,7 @@ Keep in mind that since no one on the BEE2 team uses macOS anymore, this page is
 ## Windows compatibility software
 If you're running the Windows version of Portal 2 through CrossOver, the Windows version of BEE2.4 will **not** currently work. This is because CrossOver is [based on Wine](https://www.codeweavers.com/wine), which currently fails to run BEE2.4 due to a compatibility issue with a core library we use.
 
-If you must use CrossOver, you can try using BEE2 version [4.40.2](https://github.com/BEEmod/BEE2.4/releases/tag/2.4.40.2) from 2021, which was the last version to not use the problematic library. Note however that this is **not supported** and this version may contain bugs which have since been fixed.
+If you must use CrossOver, you can try using BEE2 version [4.40.2](https://github.com/BEEmod/BEE2.4/releases/tag/2.4.40.2) from 2021, which was the last version to not use the problematic library. Note however that this is **not supported**, this version will be missing features and may contain bugs which have since been fixed.
 
 Other compatibility software like Parallels might be able to run newer versions, but we don't currently have much data on this.
 
@@ -23,9 +23,9 @@ The easiest option is to use release [4.36.0](https://github.com/BEEmod/BEE2.4/r
 
 Although we stopped providing Mac releases, we've never gone out of our way to remove Mac-specific code from the app. Some versions following v4.36.0 might still have enough macOS support to be functional if [[built from source|building from source]]. However, **we cannot guarantee that this is or will continue to be the case**, and even if it does work you will likely encounter bugs that are not present on other platforms.
 
-Note that if we ever upgrade to Python 3.14 or later, this will completely stop working, as support for macOS Mojave has been removed.
+Note that if we ever upgrade to Python 3.14 or later, this will definitely stop working, as support for macOS Mojave is removed in that version.
 
 ## A final word of advice
-If you can, we'd really recommend getting something other than a Mac. It's a highly controlled ecosystem that forces every developer to pay Apple hundreds of dollars to make software people can actually use, while also expecting them to continuously keep said software up to date with the latest technologies or risk getting broken the second they become "legacy" (as previously happened with old 32-bit games like Portal 2).
+If you can, we'd really recommend getting something other than a Mac. It's a highly controlled ecosystem that forces every developer to pay Apple hundreds of dollars to make software people can actually use, while also expecting them to continuously keep said software up to date with the latest technologies or risk getting broken the second they become "legacy" (this is what happened to Portal 2 itself).
 
-Of course we understand that everyone's situation is different, and using a Mac might just make the most sense for a lot of people. We'd still recommend getting away from the ecosystem if you ever have the chance, though.
+Of course we understand that everyone's situation is different, and using a Mac might just make the most sense or be the only option for a lot of people. We'd still recommend getting away from the ecosystem if you ever have the chance, though.
