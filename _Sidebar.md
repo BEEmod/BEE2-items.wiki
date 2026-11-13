@@ -7,7 +7,8 @@
 	* [Contributing Guidelines](https://github.com/BEEmod/.github/blob/master/contributing.md)
 	* [[Known Issues|Known-Issues]]
 	* [[Developers and Contributors|Developers-and-Contributors]]
-
+    * [[BEE2.4 on Linux]]
+    * [[BEE2.4 on macOS]]
 ***
 
 * Features
@@ -27,7 +28,6 @@
 
 * Tutorials
     * [[Updating Beemod]]
-    * [[BEE2.4 on Mac]]
     * [[Making an item|items-tutorial]]
     * [[How to create a BEE2 Brush Template]]
     * [[How to report compiler errors]]
