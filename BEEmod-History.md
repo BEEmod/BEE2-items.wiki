@@ -1,22 +1,25 @@
 > [!note]
-> Heavily unfinished page, will be expanded and cleaned up later.
+> Heavily unfinished page, will be expanded and cleaned up later. Some events might be at the wrong places on the timeline.
 
 ## Origins of Puzzlemaker modding
-Modders began researching the inner workings of the Puzzlemaker from the moment it released on May 8th, 2012. Early discussion of this occurred in the ThinkingWithPortals forum thread [Puzzle Creator Tech Info, Hacks, and Laughs](https://thinking.withportals.com/topic/puzzle-creator-tech-info-hacks-and-laughs). The first proper breakdown of the `editoritems.txt` format was [posted by HMW](https://thinking.withportals.com/topic/puzzle-creator-tech-info-hacks-and-laughs/page/3#post-75733) on the 20th.
+Modders began researching the inner workings of the Puzzlemaker from the moment it released on May 8th, 2012. Early discussion of this occurred in the ThinkingWithPortals forum thread [Puzzle Creator Tech Info, Hacks, and Laughs](https://thinking.withportals.com/topic/puzzle-creator-tech-info-hacks-and-laughs). The first proper breakdown of the `editoritems.txt` format was [posted in said thread](https://thinking.withportals.com/topic/puzzle-creator-tech-info-hacks-and-laughs/page/3#post-75733) by HMW on the 20th.
 
-A week later, HMW [released his own mod](https://thinking.withportals.com/topic/puzzle-creator-tech-info-hacks-and-laughs/page/3#post-76670) which added new items to the editor, becoming the first publicly released Puzzlemaker mod to do so. This mod added the save point, portal magnet, square light, and visible logic gate items which would later be integrated into BEE2.
+HMW would go on to [release a Puzzlemaker mod he made](https://thinking.withportals.com/topic/puzzle-creator-tech-info-hacks-and-laughs/page/3#post-76670) a week later which added new items to the editor, becoming arguably the first publicly released mod of this kind. His additions included the save point, portal magnet, square light, and visible logic gate items which would later be integrated into BEE2.
 
 Felix Griffin also [began development of his own mod](https://thinking.withportals.com/topic/puzzle-creator-tech-info-hacks-and-laughs/page/3#post-76670) around this time.
 
-June 6th saw the release of Sicklebrick's [Fudge Packer](https://thinking.withportals.com/topic/fudge-packer-peti-entity-limit-fix-and-auto-file-packer), the first mod to implement the compiler wrapping concept that BEE2 now relies on. Fudge Packer allowed bypassing the entity limit and packing assets into maps, which allowed custom items to begin making use of new models, textures, and sounds.
+June 6th saw the release of Sicklebrick's [Fudge Packer](https://thinking.withportals.com/topic/fudge-packer-peti-entity-limit-fix-and-auto-file-packer), the first mod to implement the compiler wrapping concept that BEE2 now relies on. Fudge Packer allowed bypassing the entity limit and packing assets into maps, making it possible for custom items to begin using new models, textures, and sounds.
 
 ## Ben and August's Extended Editor (BEEMOD)
-BEEMOD was first revealed in a [preview video](https://www.youtube.com/watch?v=YnMSIf5rJD8) on June 22nd, 2012, and had a [TWP thread](https://thinking.withportals.com/topic/ben-and-augusts-extended-editor-beemod-bee2) made the following day.
+The original BEEMOD was created by Benjamin Blodgett (BenVlodgi), one of the beta testers for the Puzzlemaker. He first showed BEEMOD in a [preview video](https://www.youtube.com/watch?v=YnMSIf5rJD8) on June 22nd, 2012, and a [TWP thread](https://thinking.withportals.com/topic/ben-and-augusts-extended-editor-beemod-bee2) was made the following day.
 
-Initially, the name had been intended to stand for "Ben's Extended Editor". After August Loolam was brought onto the project to make the editor models, his name was added to the title, though the abbreviation remained as BEE.
+Initially, the name had been intended to stand for "Ben's Extended Editor". After August Loolam (Rantis) was brought onto the project to make the editor models, his name was added to the title. BEEMOD 1.0 was [officially released](https://thinking.withportals.com/topic/ben-and-augusts-extended-editor-beemod-bee2/page/9#post-83447) on August 10th, 2012. The final version added a total of 10 new items to the Puzzlemaker, including many of the staples of modern BEEmod such as autoportals, high energy pellets, triggers, and logic gates.
 
-- BEEMOD is released
-- BEEMOD is updated further, some items are removed (NAND/NOR gates, anti trigger)
+Though prior experiments with precompilers had been a success, BEEMOD did not include or require one. This meant it could be used on Mac, but the downside was that custom assets could not be packed, so maps featuring High Energy Pellets would require players to download BEE themselves in order to play them. A BEEMOD Resource Package was intended to be released to allow players to download the assets without installing the mod, but this never ended up happening.
+
+The lack of a precompiler also meant there was no support for chamber styles. Ben had [wanted to focus on expanding puzzle design options](https://thinking.withportals.com/topic/ben-and-augusts-extended-editor-beemod-bee2/page/5#post-81926) rather than adding visual features, and so left it to other modders to add this functionality.
+
+A few revisions of the mod were released over the next week. Initially the logic gate item had included NAND and NOR gates, but these continued to cause crashes in the editor and so were removed in v1.01. More bug fixes came in v1.02 and v1.03. That same week the PeTI co-op update was released and broke BEEMOD, so v1.04 was released to restore compatibility. Version 1.05 was released on the 17th, only a week after 1.0, with one final bug fix. It would remain the latest version of BEEMOD for some time and the final version of BEE1.
 
 ## Further Puzzlemaker experiments
 (~2012-2013)
