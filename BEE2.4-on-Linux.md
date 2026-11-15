@@ -15,22 +15,21 @@ Valve broke the Puzzlemaker on Linux in a 2023 Portal 2 update, and has yet to f
 ```
 steam://open/console
 ```
-<br/>
 
 In the Steam console window that opens, run the following command:
 ```
 download_depot 620 661 2854055004190207766
 ```
-<br/>
 
-Wait a bit for the download to finish, which will be indicated with the message `Depot download complete`. Once it's done, copy the file from the location specified in the message to the `bin/` folder of your Portal 2 install. Assuming you have the game installed to the root drive, this can be done with the following command in your regular terminal:
-```
-cp "$HOME/.steam/steam/steamrt64/steamapps/content/app_620/depot_661/bin/linux32/filesystem_stdio.so" \
-   "$HOME/.steam/steam/steamapps/common/Portal 2/bin/linux32/filesystem_stdio.so"
-```
-<br/>
+Wait a bit for the download to finish, which will be indicated with the message `Depot download complete`. Once it's done, copy `bin/linux32/filesystem_stdio.so` from the location specified in the message to the corresponding location in your Portal 2 install.
 
-> [!NOTE]
-> It's possible that the file may have been downloaded to a different location, particularly if you're running an older version of the Steam client. Check the download location specified in the Steam console output if the copy command fails.
+> [!TIP] 
+> If you have the game installed to the root drive and are running the latest version of the Steam client, this can be done with the following command in your regular terminal:
+> ```
+> cp "$HOME/.steam/steam/steamrt64/steamapps/content/app_620/depot_661/bin/linux32/filesystem_stdio.so" \
+>    "$HOME/.steam/steam/steamapps/common/Portal 2/bin/linux32/filesystem_stdio.so"
+> ```
 
 Lastly, if you think it's dumb that you had to do this in the first place, go [leave a comment on the issue](https://github.com/ValveSoftware/portal2/issues/403) and [contact Steam Support](https://help.steampowered.com/en/wizard/HelpWithGameIssue/?appid=620&issueid=705) to let Valve know that you want this fixed.
+
+The downloaded depot will never be deleted unless you manually download a different version through the console. Thus, if the patch is ever undone by a Portal 2 update or file validation, you only need to repeat the copy step.
