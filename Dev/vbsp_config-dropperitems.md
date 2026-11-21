@@ -48,7 +48,7 @@ The options are as follows:
 * `ModelSuperPos`: A custom model used for the Superposition "ghost" version, since it is transparent. The "real" cube will use the color model.
 * `ModelSwapMeth`: If a custom model is provided, this specifies the method used to switch, either `setmodel` or `cube_type`. `setmodel()` is a bit more reliable, but Cube Type 6 is required if the collision changes from the base type.
 * `Pack`, `PackColor`: Deprecated, packlists for explicitly setting resources. These are now automatically detected, intelligently excluding any skins that cannot be used.
-* `overlay_inst`, `overlay_pack`, `vscript`, `outputs`, `fixups`: These keys configure the "built in" cube addon for the item, allowing adding custom logic. See [[#cube-addons|Cube Addons]] description below.
+* `overlay_inst`, `overlay_pack`, `vscript`, `output name`, `fixups`: These keys configure the "built in" cube addon for the item, allowing adding custom logic. See [[#cube-addons|Cube Addons]] description below.
 * `thinkFunc`: Only one think function is permitted, so only the base cube is able to directly set the think function.
 
 # Dropper
@@ -100,12 +100,11 @@ The syntax looks like so:
 	"ID" "MY_ADDON"
 	"instance" "instances/BEE2/logic/amazing_addon.vmf"
 
-	"Outputs"
-		{
-		"OnSpawn" "cube_addon_amazing_spawn_rl:Trigger::0:-1"
-		"OnFizzle" "cube_addon_amazing_pfx:FadeOut:1.5:0:-1"
-		"OnFinishedDrop" "cube_addon_amazing_pfx:Start::0:-1"
-		}
+	//Outputs
+	"OnSpawn" "cube_addon_amazing_spawn_rl:Trigger::0:-1"
+	"OnFizzle" "cube_addon_amazing_pfx:FadeOut:1.5:0:-1"
+	"OnFinishedDrop" "cube_addon_amazing_pfx:Start::0:-1"
+	
 	"Fixups"
 		{
 		"$is_amazing" "1"
