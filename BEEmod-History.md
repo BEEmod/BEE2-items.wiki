@@ -22,12 +22,15 @@ The lack of a precompiler also meant there was no support for chamber styles. Be
 A few revisions of the mod were released over the next week. Initially the logic gate item had included NAND and NOR gates, but these continued to cause crashes in the editor and so were removed in v1.01. More bug fixes came in v1.02 and v1.03. That same week the PeTI co-op update was released and broke BEEMOD, so v1.04 was released to restore compatibility. Version 1.05 was released on the 17th, only a week after 1.0, with one final bug fix. It would remain the latest version of BEEMOD for some time and the final version of BEE1.
 
 ## Further Puzzlemaker experiments
-(~2012-2013)
+Simultaneously with the development of BEEMOD, another modder named Carl Kenner had begun work on a project called [Stylechanger](https://steamcommunity.com/workshop/discussions/-1/882953189045851829/?appid=620) around late June. It used the compiler wrapping concept that Fudge Packer had pioneered in order to intercept the build process and apply more extensive modifications to the map - primarily changing textures, making custom styles possible. Most of the styles currently in BEEmod are still descended from the Stylechanger versions.
 
-Carl Kenner's Stylechanger [began development](https://thinking.withportals.com/topic/puzzle-creator-tech-info-hacks-and-laughs/page/5#post-81915) around early July, which reimplemented Fudge Packer's functionality along with the ability to change map textures, making custom styles possible.
+The initial version of Stylechanger was [released](https://steamcommunity.com/workshop/discussions/-1/882953189045851829/?appid=620&ctp=8#c864944662938836721) on August 30th, including support for BEEMOD's items in other styles. Besides the style features, it also supported all of Fudge Packer's functionality, along with new features such as fast lighting in preview mode, the ability to start at the elevator, and automatic screenshot thumbnails with an icon indicating that the map is completable. A few updates were released over the following weeks to fix bugs and make minor adjustments, such as shortening the Old Aperture exit catwalks, but further updates were paused for some time after that.
 
-- FGE Mod is released
-- Stylechanger is released
+Meanwhile, as an increasing amount of custom item mods were being created, modders had begun to struggle with the Puzzlemaker's 32-item limit, and there was also no easy way to combine multiple mods together. As such, development on the initial version of the BEE2 started the same day as BEE1's release, with Ben posting an [early preview](https://thinking.withportals.com/topic/ben-and-augusts-extended-editor-beemod-bee2/page/14#post-85314) on August 28th.
+
+Another mod running up against the item limit was Felix Griffin's still-unreleased mod. Because BEE2 development was progressing slowly, Felix ended up writing his own command-line item manager interface in C++. This was released as [FGEMOD](https://thinking.withportals.com/downloads/felix-griffin-s-editor-mod-fgemod) on November 13th, allowing Felix's new items, BEEMOD items, and vanilla items to all be combined and freely arranged on the palette. (This was even [planned to get a Mac port](https://thinking.withportals.com/topic/ben-and-augusts-extended-editor-beemod-bee2/page/18#post-88186), although that never ended up happening.)
+
+The final update to Stylechanger was [released](https://steamcommunity.com/workshop/discussions/-1/882953189045851829/?appid=620&ctp=56#c846943514106498603) on January 25th, 2013.
 
 ## Ben and Carl's Extended Editor (BEE2.2)
 (~2013-2014)
