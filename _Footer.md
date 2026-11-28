@@ -1,1 +1,1 @@
-<p align=center>[[Home]] | [[Back to top|#]]</p>
+<p align=center>[[Home]]</p>
