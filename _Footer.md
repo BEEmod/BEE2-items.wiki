@@ -1,1 +1,1 @@
-<p align=center><a href="/BEEmod/BEE2-items/wiki"><img src=https://raw.githubusercontent.com/BEEmod/BEE2.4/master/BEE2.ico width=40 height=40></a></p>
+<a href="/BEEmod/BEE2-items/wiki"><img src=https://raw.githubusercontent.com/BEEmod/BEE2.4/master/BEE2.ico height=32><img src=https://raw.githubusercontent.com/BEEmod/BEE2.4/refs/heads/master/images/BEE2/splash_logo.png height=32 hspace=5></a>
