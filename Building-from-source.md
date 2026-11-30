@@ -1,841 +1,275 @@
-## Build BEE2 from Source (Linux & Windows)
+# Building BEE2.4 from source
 
-You can build BEE2 from source on both Windows and Linux.  
-Below is a detailed step-by-step guide.
+Build on the same OS you plan to run BEE2 on. The current build workflow targets 64-bit Python 3.12.
 
-### Quick Navigation
+## Requirements and source
 
-* [1. Install Python](#1-install-python)
-* [2. Download the Repository](#2-download-the-repository)
-* [3. Install Python Dependencies](#3-install-python-dependencies)
-* [4. Enable Sound Effects (FFmpeg)](#4-enable-sound-effects-ffmpeg)
-* [5. Update Git Submodules](#5-update-git-submodules)
-* [6. Compile with PyInstaller](#6-compile-with-pyinstaller)
-* [7. Add Items to BEE2](#7-add-items-to-bee2)
-* [8. Fix Puzzle Maker on Linux](#8-fix-puzzle-maker-on-linux)
-* [9. Run BEE2](#9-run-bee2)
-* [10. Add a Desktop Shortcut](#10-add-a-desktop-shortcut)
-* [11. Fully Automated Build Script](#11-fully-automate-building-on-linux)
+Install Git and Python 3.12 or later. On Linux, also install your distro’s Python Tk bindings, `python3-venv`, and `libspatialindex` runtime library (for example, Debian/Ubuntu: `sudo apt install git python3 python3-venv python3-tk libspatialindex-dev`). On Windows, install Git and Python with Tcl/Tk.
 
----
-
-### 1. Install Python
-
-**Linux**:
-
-* Install via your package manager:
-  `sudo pacman -S python python-pip git` (or equivalent)
-
-* Also install via your package manager:
-  `sudo pacman -S spatialindex` (or equivalent, may also be called libspatialindex)
-  
-* Make virtual environment (needed on linux):
-
-  ```bash
-  python -m venv ./venv
-  source ./venv/bin/activate
-  ```
-
-**Windows**:
-
-* [Download Python](https://www.python.org/downloads/) or use `winget install Python.Python.3.13`
-* [Download Git](https://git-scm.com/download/win) or use `winget install Git.Git`
-
-* If you like to use a venv, you can use (in cmd):
-
-  ```cmd
-  python -m venv ./venv
-  venv/Scripts/activate
-  ```
-
----
-
-### 2. Download the Repository
-
-* Clone the repo:
-
-  ```bash
-  git clone --recurse-submodules https://github.com/BEEmod/BEE2.4.git
-  cd BEE2.4
-  ```
-* To use the dev branch:
-
-  ```bash
-  git clone -b dev --recurse-submodules https://github.com/BEEmod/BEE2.4.git
-  ```
-
----
-
-### 3. Install Python Dependencies
+Clone the default branch, or use the `dev` branch instead:
 
 ```bash
-pip install -r requirements.txt
+git clone --recurse-submodules https://github.com/BEEmod/BEE2.4.git
+# Or: git clone --branch dev --recurse-submodules https://github.com/BEEmod/BEE2.4.git
+cd BEE2.4
 ```
 
-If you're using the **dev branch**, also run:
+For an existing checkout, run `git submodule update --init --recursive` from its root.
+
+## Install and build
+
+Create and activate a virtual environment from the repository root:
 
 ```bash
-pip install -r dev-requirements.txt
+# Linux
+python3 -m venv .venv
+source .venv/bin/activate
+
+# Windows PowerShell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
----
-
-### 4. Enable Sound Effects (FFmpeg)
-
-* Download shared FFmpeg builds:
-
-  * [64-bit (Linux/Windows)](https://github.com/BtbN/FFmpeg-Builds/releases)
-  * [32-bit (Windows)](https://github.com/sudo-nautilus/FFmpeg-Builds-Win32/releases)
-* Extract the `bin/` contents into:
-
-  * `lib-64/` or `lib-32/` inside the BEE2.4 folder (depending on your platform)
-
-> On Linux, sound effects may still not work, to be save copy them anyway.
-
----
-
-### 5. Update Git Submodules
-
-From inside the `BEE2.4/` directory run:
+Install dependencies and build the compiler first, then the app:
 
 ```bash
-git submodule update --init
-```
-
----
-
-### 6. Compile with PyInstaller
-
-From inside the `BEE2.4/` directory run:
-
-```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pip install --upgrade 'pyglet>=2.1.19'
 cd src
-pyinstaller --distpath ../dist/64bit/ --workpath ../build_tmp compiler.spec
-pyinstaller --distpath ../dist/64bit/ --workpath ../build_tmp BEE2.spec
+python -m PyInstaller --distpath ../dist/64bit/ -y compiler.spec
+python -m PyInstaller --distpath ../dist/64bit/ -y BEE2.spec
+cd ..
 ```
 
----
+The app is in `dist/64bit/BEE2/` (`BEE2` on Linux, `BEE2.exe` on Windows). `dev-requirements.txt` is only needed for tests and development tools. The build may refresh generated localization files; review `git status` and keep your translation edits.
 
-### 7. Add Items to BEE2
+### Windows FFmpeg
 
-You can add item packages to BEE2 using **stable precompiled zips** or by **generating dev packages manually**.
+Windows builds require 64-bit **LGPL shared** FFmpeg DLLs. Create `libs/` and place one [BtbN FFmpeg shared ZIP](https://github.com/BtbN/FFmpeg-Builds/releases) there (the build workflow uses `ffmpeg-master-latest-win64-lgpl-shared.zip`). Alternatively, extract its `bin/` DLLs into `lib-64/`. Do not use the Windows archive on Linux; Linux audio has separate runtime requirements.
 
-#### Option A: Use Prebuilt Stable Packages (Recommended for most users)
+### Linux sound effects
 
-1. Download the latest:
-
-   * [`packages.zip`](https://github.com/BEEmod/BEE2-items/releases/latest)
-   * [`music_packages.zip`](https://github.com/BEEmod/BEE2-items/releases/latest)
-
-2. Extract the contents into:
-
-   ```
-   BEE2.4/dist/64bit/BEE2/packages/
-   ```
-
-> You may need to manually create the `packages/` folder if it doesn’t exist.
-
-<details><summary><b>Option B (Click to see): Use Dev Packages (compile from source, mostly needed for dev version of BEE)</b></summary> 
-
-This method is useful if you're working with or testing the latest unreleased item changes / using the dev version of BEE.
-
-1. **Clone or download** the dev branches:
-
-   ```bash
-   git clone -b dev https://github.com/BEEmod/BEE2-items.git dev-items
-   git clone -b dev https://github.com/BEEmod/BEE2-music.git music-dev-items
-   ```
-
-   Alternatively, you can click the green **"Code" → "Download ZIP"** button on each repo, unzip, and rename to `dev-items` and `music-dev-items`.
-
-2. **Install requirements**:
-
-   ```bash
-   cd dev-items
-   pip install -r requirements.txt
-   ```
-
-3. **Compile the packages**:
-
-   ```bash
-   mkdir -p zips/items
-   python ./compile_packages.py imput . -c --zip --overwrite -o zips/items
-   ```
-
-4. **Compile the music packages**:
-
-   ```bash
-   mkdir -p zips/music
-   python ./compile_packages.py imput ../music-dev-items/. -c --zip --overwrite -o zips/music
-   ```
-
-5. **Link or move the compiled `.bee_pack` files** from `zips/items/` and `zips/music/` to:
-
-   ```
-   BEE2.4/dist/64bit/BEE2/packages/
-   ```
-
-> You can also use symbolic links to avoid duplicating data.
-</details>
-
----
-
-### 8. Fix Puzzle Maker on Linux
-
-The Portal 2 Puzzle Maker is broken on Linux by default (still true in 2025).  
-You can fix it by copying a working `filesystem_stdio.so` from an old depot:
+Linux UI sounds use Pyglet’s FFmpeg decoder and OpenAL output. Install the system runtime libraries:
 
 ```bash
-steam -console
-# In Steam console:
-download_depot 620 661 2854055004190207766
+# Debian/Ubuntu
+sudo apt install ffmpeg libopenal1
+
+# Arch
+sudo pacman -S ffmpeg openal
 ```
 
-Then run:
+Pyglet 2.1.19 supports FFmpeg 9; older versions can fail with `AVFormatContext` errors and silently disable UI sounds. The upgrade command above is important when reusing an environment; rebuild BEE2 afterward. Linux loads system `.so` libraries, so copying an FFmpeg archive into `lib-64/` does not make BEE2 use it.
+
+## Add packages and run
+
+For release packages, download the `*_packages.zip` (and optionally `*_music.zip`) from [BEE2-items releases](https://github.com/BEEmod/BEE2-items/releases). Put the `.bee_pack` files in `dist/64bit/BEE2/packages/` and use compatible app/package versions.
+
+To compile development packages, clone the two package repositories beside `BEE2.4`:
 
 ```bash
+cd ..
+git clone --branch dev https://github.com/BEEmod/BEE2-items.git dev-items
+git clone --branch dev https://github.com/BEEmod/BEE2-music.git music-dev-items
+cd dev-items
+source ../BEE2.4/.venv/bin/activate  # PowerShell: ..\BEE2.4\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python compile_packages.py --confirm --overwrite --zip "" \
+  --output build-output/packages packages ../music-dev-items/packages
+cp build-output/packages/*.bee_pack ../BEE2.4/dist/64bit/BEE2/packages/  # PowerShell: Copy-Item instead of cp
+```
+
+`--overwrite` clears only `build-output/packages`; keep other files out of that directory. Launch `dist/64bit/BEE2/BEE2` on Linux or `dist/64bit/BEE2/BEE2.exe` on Windows.
+
+## Linux Portal 2 workaround
+
+Portal 2’s Puzzle Maker is broken on new Linux installs. Replace `filesystem_stdio.so` with the older copy from depot `661`: open Steam’s console with `steam -console` and run `download_depot 620 661 2854055004190207766`. Then back up the installed file and copy the downloaded one into place:
+
+```bash
+cp -n "$HOME/.steam/steam/steamapps/common/Portal 2/bin/linux32/filesystem_stdio.so" \
+      "$HOME/.steam/steam/steamapps/common/Portal 2/bin/linux32/filesystem_stdio.so.bak" &&
 cp "$HOME/.steam/steam/ubuntu12_32/steamapps/content/app_620/depot_661/bin/linux32/filesystem_stdio.so" \
    "$HOME/.steam/steam/steamapps/common/Portal 2/bin/linux32/filesystem_stdio.so"
 ```
 
-More details: [ValveSoftware/portal2#403](https://github.com/ValveSoftware/portal2/issues/403#issuecomment-2868773822)
+This swaps in an older game library; keep the backup. Steam paths vary, and Steam may replace the file during verification. See [ValveSoftware/portal2#403](https://github.com/ValveSoftware/portal2/issues/403#issuecomment-2868773822) if yours differs.
 
----
+## Automated Linux build
 
-### 9. Run BEE2
-
-Navigate to:
-
-```
-BEE2.4/dist/64bit/BEE2/
-```
-
-Then run:
-
-```bash
-./BEE2       # On Linux
-BEE2.exe     # On Windows
-```
-
----
-
-### 10. Add a Desktop Shortcut
-
-**Windows**:
-
-* Right-click `BEE2.exe`, then choose "Create shortcut".
-
-**Linux**:
-Create a file named `BEE2.desktop` with:
-
-```ini
-[Desktop Entry]
-Exec=%yourbeeroot%/dist/64bit/BEE2/BEE2
-GenericName=BEE2
-Icon=%yourbeeroot%/icon/BEE2.ico
-Name=BEE2
-Path=%yourbeeroot%/dist/64bit/BEE2
-StartupNotify=true
-StartupWMClass=BEE2
-Terminal=false
-Type=Application
-```
-
-Replace `%yourbeeroot%` with the absolute path to your `BEE2.4` directory.
-
----
-
-### 11. Fully Automate Building on Linux
-
-If you're building on Linux, this script can automate nearly everything from cloning the repo to packaging, FFmpeg handling, and shortcuts.
-
-#### One-Time Setup
-
-* First: Prepare a build folder (e.g., `$HOME/Documents/Coding/Git/Build-Bee2`)
-
-* [Follow: Install Python (The venv creation is important)](#1-install-python)
-
-* [And: Fix Puzzle Maker on Linux (Only download_depo part is needed)](#8-fix-puzzle-maker-on-linux)
-
-* Then: Install required system tools (via your distro’s package manager):  
-  `sudo pacman -S git curl jq tar unzip awk pyinstaller bash` (or equivalent)
-
-* After: Follow the script creation bellow
-
-#### Add the Script
-
-Create a file named `bee-builder.sh` in your build root, and paste the following into it:
+Save the script below as `bee-builder.sh` in a writable build directory. It builds the app and development packages; it does not modify Portal 2. It rebuilds `BEE2.4/dist/` and replaces only `build/compiled-packages`.
 
 <details>
-<summary><b> === Click to expand the full script === </b></summary>
+<summary>Linux build script</summary>
 
 ```bash
-#!/bin/bash
+#!/usr/bin/env bash
+set -Eeuo pipefail
 
-# Set default python environment path
-DEFAULT_PYTHON_ENV="./venv"
-pythonenv="${pythonenv:-$DEFAULT_PYTHON_ENV}"
-customver="${customver:-}"
-scriptdir="$(dirname "$(realpath "$0")")"
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+BRANCH=dev
+BUILD_PACKAGES=true
+RUN_AFTER_BUILD=false
 
-main() {
-    show_help
-    parse_input "$@"
+APP_URL=https://github.com/BEEmod/BEE2.4.git
+ITEMS_URL=https://github.com/BEEmod/BEE2-items.git
+MUSIC_URL=https://github.com/BEEmod/BEE2-music.git
+APP_DIR="$ROOT/BEE2.4"
+ITEMS_DIR="$ROOT/dev-items"
+MUSIC_DIR="$ROOT/music-dev-items"
+VENV="$ROOT/.venv"
+PACKAGE_OUT="$ROOT/build/compiled-packages"
 
-    [[ "$goexit" == true ]] && echo "Exit selected, exiting." && exit
-    post_cli_seperator
+usage() {
+    cat <<'HELP'
+Usage: ./bee-builder.sh [options]
 
-    setup_python_env
-    prepare_build_dir
-    clone_repo
-    fix_portal_bug
-    download_icon
-    download_ffmpeg
-    update_pip
-    install_requirements
-    update_submodules
-    clean_old_builds
-    run_pyinstaller
-    download_packages
-    download_dev_packages
-    download_dev_music_packages
-    build_packages
-    copy_pac_and_ffmpeg
-    create_shortcut_if_needed
-    create_link_if_needed
-    run_bee_if_needed
+Options:
+  -b, --branch NAME  Branch for BEE2.4, BEE2-items, and BEE2-music (default: dev)
+  -n, --no-packages  Build only the BEE2.4 application and compiler
+  -r, --run          Launch BEE2 after building
+  -h, --help         Show this help
+HELP
 }
 
-show_help() {
-    cat <<EOF
-Usage: $0 [options]
-Options or User input choices (comma-separated, e.g., '0,1,2,3'):
-  0  - Use only CLI args (no interactive input)
-  1  - Delete old build directory (have a fresh directory for building; its faster to leave it as is)
-  2  - Run BEE2 after build
-  3  - Don't Create a shortcut next to this script
-  4  - Disable pip update
-  5  - Build from main branch instead of dev
-  6  - Skip downloading pip requirements
-  7  - Skip downloading pip requirements for building packages
-  8  - Don't get the icon (Only downloded when icon is missing)
-  9  - Skip Portal 2 fix for Linux (Still needed in 2025, skipping not recomended)
- 10  - Use current FFmpeg (by default it will auto update when needed)
- 11  - Use current package items (by default they will auto update when needed)
- 12  - Don't create symlink to main BEE2 directory
- 13  - Skip building packages (for testing only)
- 14  - Skip building (for testing only)
- 15  - Exit
-EOF
+die() {
+    printf 'Error: %s\n' "$*" >&2
+    exit 1
 }
 
-parse_input() {
-    if [[ "$1" != *",0" && "$1" != "0,"* && "$1" != *",0,"* && "$1" != "0" ]]; then
-        read -p "Enter your choices: " choice
-    fi
-    local combined="${1},${choice}"
-    IFS=',' read -ra user_choices <<< "$combined"
-    set_defaults
-    for choice in "${user_choices[@]}"; do
-        case "$choice" in
-            0) ;;
-            1) fresh=true ;;
-            2) run=true ;;
-            3) shortcut=false ;;
-            4) pipupdate=false ;;
-            5) dev=false ;;
-            6) requirements=false ;;
-            7) pac_requirements=false ;;
-            8) geticon=false ;;
-            9) portallinuxbug=false ;;
-           10) newffmpeg=false ;;
-           11) newpackages=false ;;
-           12) distlink=false ;;
-           13) pac_build=false ;;
-           14) build=false ;;
-           15) goexit=true ;;
-            *) [[ -n "$choice" ]] && echo "Invalid choice: $choice" ;;
-        esac
-    done
-}
+while (($#)); do
+    case "$1" in
+        -b|--branch)
+            (($# >= 2)) || die "$1 requires a branch name"
+            BRANCH=$2
+            shift 2
+            ;;
+        -n|--no-packages)
+            BUILD_PACKAGES=false
+            shift
+            ;;
+        -r|--run)
+            RUN_AFTER_BUILD=true
+            shift
+            ;;
+        -h|--help)
+            usage
+            exit 0
+            ;;
+        *)
+            usage >&2
+            die "Unknown option: $1"
+            ;;
+    esac
+done
 
-set_defaults() {
-    goexit=false
-    fresh=false
-    run=false
-    shortcut=true
-    pipupdate=true
-    dev=true
-    distlink=true
-    requirements=true
-    pac_requirements=false
-    geticon=true
-    portallinuxbug=true
-    newffmpeg=true
-    newpackages=true
-    build=true
-    pac_build=true
-}
+for command in git python3; do
+    command -v "$command" >/dev/null 2>&1 || die "Install '$command' first"
+done
 
-post_cli_seperator() {
-    echo "---"
-    echo ""
-}
+python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)' \
+    || die "Python 3.12 or later is required"
 
-setup_python_env() {
-    cd "$scriptdir" || exit
-    echo "Checking for python environment..."
-    if [[ "$pythonenv" == false ]]; then
-        echo "Python environment is disabled."
-        post_cli_seperator
-        return
+# Dirty checkouts on the requested branch are left untouched and built as-is.
+sync_repo() {
+    local directory=$1 url=$2 branch=$3 current dirty
+
+    if [[ ! -e "$directory" ]]; then
+        git clone --branch "$branch" --recurse-submodules "$url" "$directory" \
+            || die "Could not clone $url"
+        REPO_WAS_DIRTY=false
+        return 0
     fi
 
-    if [[ ! -d "$pythonenv" ]]; then
-        echo "Python environment not found, creating one..."
-        python3 -m venv "$pythonenv"
+    git -C "$directory" rev-parse --is-inside-work-tree >/dev/null 2>&1 \
+        || die "'$directory' exists but is not a Git checkout; move it or choose another build directory"
+
+    current=$(git -C "$directory" branch --show-current)
+    dirty=$(git -C "$directory" status --porcelain --untracked-files=all)
+    if [[ -n "$dirty" ]]; then
+        [[ "$current" == "$branch" ]] \
+            || die "'$directory' has local changes on '$current'; refusing to switch it to '$branch'"
+        printf 'Keeping local changes in %s; building this checkout without updating it.\n' "$directory"
+        REPO_WAS_DIRTY=true
+        return 0
     fi
 
-    echo "Activating environment: $pythonenv"
-    source "$pythonenv/bin/activate"
-    post_cli_seperator
-}
-
-prepare_build_dir() {
-    echo "Peparing build directory..."
-    cd "$scriptdir" || exit
-    mainbuildir="BEE2.4"
-    [[ "$dev" == false ]] && mainbuildir="MainBEE2.4"
-    [[ -n "$customver" ]] && mainbuildir="$customver$mainbuildir"
-
-    if [[ "$fresh" == true ]]; then
-        echo "Removing old directory: $mainbuildir"
-        rm -rf "$mainbuildir"
-    fi
-    post_cli_seperator
-}
-
-clone_repo() {
-    echo "Getting Repo..."
-    cd "$scriptdir" || exit
-    local branch="dev"
-    [[ "$dev" == false ]] && branch=""
-    local repo_url="https://github.com/BEEmod/BEE2.4.git"
-
-    if [[ -d "$mainbuildir/.git" ]]; then
-        echo "Updating existing repo in $mainbuildir"
-        cd "$mainbuildir" || exit
-        if [[ -n "$branch" ]]; then
-            git fetch origin "$branch"
-            git reset --hard "origin/$branch"
-        else
-            git fetch origin
-            git reset --hard "origin"
-        fi
-        [[ -n "$customver" ]] && git checkout "$customver"
-        git pull
+    git -C "$directory" fetch origin \
+        "+refs/heads/$branch:refs/remotes/origin/$branch" \
+        || die "Could not fetch origin/$branch in '$directory'"
+    if git -C "$directory" show-ref --quiet --verify "refs/heads/$branch"; then
+        git -C "$directory" switch "$branch" \
+            || die "Could not switch '$directory' to '$branch'"
     else
-        echo "Cloning BEE2.4 repository"
-        if [[ -n "$branch" ]]; then
-            git clone -b "$branch" --recurse-submodules "$repo_url" temp
-        else
-            git clone --recurse-submodules "$repo_url" temp
-        fi
-
-        if [[ -n "$customver" ]]; then
-            echo "Checking out custom version: $customver"
-            cd temp || exit
-            git checkout "$customver"
-            cd "$scriptdir"
-        fi
-
-        echo "Copying repo to $mainbuildir"
-        mkdir -p "$mainbuildir"
-        cp -rfa temp/. "$mainbuildir"
-        rm -rf temp
+        git -C "$directory" switch --track -c "$branch" "origin/$branch" \
+            || die "Could not create branch '$branch' in '$directory'"
     fi
-    post_cli_seperator
+    git -C "$directory" merge --ff-only "origin/$branch" \
+        || die "Could not fast-forward '$directory' to origin/$branch"
+    REPO_WAS_DIRTY=false
+    return 0
 }
 
-fix_portal_bug() {
-    [[ "$portallinuxbug" != true ]] && return
-    cd "$scriptdir" || exit
-    echo "Applying Portal 2 Linux fix..."
-    fixf="$HOME/.steam/steam/ubuntu12_32/steamapps/content/app_620/depot_661/bin/linux32/filesystem_stdio.so"
-    targetf="$HOME/.steam/steam/steamapps/common/Portal 2/bin/linux32/filesystem_stdio.so"
-    if cp "$fixf" "$targetf"; then
-        echo "File was copyed successfully."
-    else
-        echo "File could not be copyed."
-        echo "Please run the following:"
-        echo "- 'steam -console' or 'steam-native -console' in the teminal."
-        echo "After that run in the steam console:"
-        echo "download_depot 620 661 2854055004190207766"
-        echo "After that the fix should work fine"
-    fi
+sync_repo "$APP_DIR" "$APP_URL" "$BRANCH"
+if [[ "$REPO_WAS_DIRTY" == false ]]; then
+    git -C "$APP_DIR" submodule update --init --recursive
+elif [[ ! -d "$APP_DIR/hammeraddons/src" ]]; then
+    die "HammerAddons is missing from the dirty checkout; initialize its submodule manually"
+fi
 
-    post_cli_seperator
-}
+if [[ "$BUILD_PACKAGES" == true ]]; then
+    sync_repo "$ITEMS_DIR" "$ITEMS_URL" "$BRANCH"
+    sync_repo "$MUSIC_DIR" "$MUSIC_URL" "$BRANCH"
+fi
 
-download_icon() {
-    [[ "$geticon" != true ]] && return
-    cd "$scriptdir" || exit
-    echo "Getting Icon..."
-    if [[ -f "icon/BEE2.ico" ]]; then
-        echo "Icon already exists, skipping download."
-        post_cli_seperator
-        return
-    fi
-    echo "Downloading icon..."
-    mkdir -p icon
-    curl -L -o "icon/BEE2.ico" "https://raw.githubusercontent.com/BEEmod/BEE2.4/master/BEE2.ico"
-    post_cli_seperator
-}
+if [[ ! -x "$VENV/bin/python" ]]; then
+    python3 -m venv "$VENV"
+fi
+PYTHON="$VENV/bin/python"
+"$PYTHON" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)' \
+    || die "The existing .venv uses Python older than 3.12; recreate it manually"
 
-download_ffmpeg() {
-    [[ "$newffmpeg" != true ]] && return
-    cd "$scriptdir" || exit
-    echo "Checking FFmpeg version..."
-    mkdir -p bin "$mainbuildir/lib-64"
+"$PYTHON" -m pip install --upgrade pip
+"$PYTHON" -m pip install -r "$APP_DIR/requirements.txt"
+"$PYTHON" -m pip install --upgrade 'pyglet>=2.1.19'
 
-    local url release_id id_file="bin/ffmpeg_release_id.txt"
+(
+    cd "$APP_DIR/src"
+    "$PYTHON" -m PyInstaller --distpath ../dist/64bit/ -y compiler.spec
+    "$PYTHON" -m PyInstaller --distpath ../dist/64bit/ -y BEE2.spec
+)
 
-    release_json=$(curl -s 'https://api.github.com/repos/BtbN/FFmpeg-Builds/releases/latest')
-    release_id=$(echo "$release_json" | jq -r '.id')
+APP_OUT="$APP_DIR/dist/64bit/BEE2"
+[[ -x "$APP_OUT/BEE2" ]] || die "The BEE2 executable was not created at '$APP_OUT/BEE2'"
 
-    if [[ -f "$id_file" && "$(cat "$id_file")" == "$release_id" ]]; then
-        echo "Latest FFmpeg already downloaded (release ID: $release_id)"
-        post_cli_seperator
-        return
-    fi
+if [[ "$BUILD_PACKAGES" == true ]]; then
+    "$PYTHON" -m pip install -r "$ITEMS_DIR/requirements.txt"
+    "$PYTHON" "$ITEMS_DIR/compile_packages.py" \
+        --confirm --overwrite --zip "" --output "$PACKAGE_OUT" \
+        "$ITEMS_DIR/packages" "$MUSIC_DIR/packages"
 
-    url=$(echo "$release_json" | jq -r '.assets[] | select(.name | endswith("linux64-lgpl-shared.tar.xz")) | .browser_download_url' | head -n 1)
+    shopt -s nullglob
+    package_files=("$PACKAGE_OUT"/*.bee_pack)
+    ((${#package_files[@]} > 0)) || die "No .bee_pack files were created"
+    mkdir -p "$APP_OUT/packages"
+    cp -f -- "${package_files[@]}" "$APP_OUT/packages/"
+fi
 
-    echo "Downloading FFmpeg (release ID: $release_id)..."
-    curl -L -o bin/ffmpeg.tar.xz "$url"
-
-    # Extract only the bin/* contents directly into bin/
-    tar --wildcards --strip-components=2 -xvf bin/ffmpeg.tar.xz -C bin "ffmpeg-*/bin/*"
-    rm bin/ffmpeg.tar.xz
-
-    echo "$release_id" > "$id_file"
-    post_cli_seperator
-}
-
-update_pip() {
-    [[ "$pipupdate" != true ]] && return
-    cd "$scriptdir" || exit
-    echo "Updating pip..."
-    pip install --upgrade pip
-    post_cli_seperator
-}
-
-install_requirements() {
-    [[ "$requirements" != true ]] && return
-    cd "$scriptdir/$mainbuildir" || exit
-    echo "Grabbing requirements..."
-    pip install -r requirements.txt
-    [[ "$dev" == true ]] && pip install -r dev-requirements.txt
-    post_cli_seperator
-}
-
-update_submodules() {
-    cd "$scriptdir" || exit
-    echo "Updating submodules..."
-    cd "$mainbuildir" || exit
-    git submodule update --init
-    cd "$scriptdir"
-    post_cli_seperator
-}
-
-clean_old_builds() {
-    [[ "$build" != true ]] && return
-    cd "$scriptdir/$mainbuildir" || exit
-
-    echo "Deleting old build files"
-    [[ -d "./dist/64bit/compiler" ]] && rm -rf ./dist/64bit/compiler
-    [[ -d "./dist/64bit/compiler" ]] && echo "\"./dist/64bit/compiler\" could not be removed. Bee is likely still running. Closing..." && exit 1
-    [[ -d "./dist/64bit/BEE2" ]] && rm -rf ./dist/64bit/BEE2
-    [[ -d "./dist/64bit/BEE2" ]] && echo "\"./dist/64bit/BEE2\" could not be removed. Bee is likely still running. Closing..." && exit 1
-    post_cli_seperator
-}
-
-run_pyinstaller() {
-    cd "$scriptdir/$mainbuildir/src" || exit
-    echo "Checking for building requirements..."
-    if [[ "$build" != true ]] && [[ ! -f "$scriptdir/$mainbuildir/dist/64bit/BEE2/BEE2" ]]; then
-        echo "Building can't be skipped the first time. Forcing build..."
-        build=true
-    fi
-    if [[ "$build" == true ]]; then
-        pyinstaller --distpath ../dist/64bit/ --workpath ../build_tmp compiler.spec || {
-            echo "Compiler build failed. Ensure 'tk' is installed."
-            exit 1
-        }
-        pyinstaller --distpath ../dist/64bit/ --workpath ../build_tmp BEE2.spec || {
-            echo "BEE2 build failed."
-            [[ ! -f "$scriptdir/$mainbuildir/dist/64bit/BEE2/BEE2" ]] && echo "Can't find BEE. Closing..." && exit 1
-            echo "BEE found. Continuing anyway..."
-        }
-    else
-        echo "Building skipped (for testing). Continuing..."
-    fi
-
-    post_cli_seperator
-}
-
-download_packages() {
-    [[ $newpackages != true ]] && return
-    [[ "$dev" == true ]] && return
-    cd "$scriptdir" || exit
-    echo "Grabbing new packages..."
-
-    version_file="packages/items_version.txt"
-    mkdir -p bin
-
-    api_json=$(curl -s 'https://api.github.com/repos/BEEmod/BEE2-items/releases/latest')
-    release_id=$(echo "$api_json" | jq -r '.id')
-
-    # Check if we already have this version
-    if [[ -f "$version_file" && "$(cat "$version_file")" == "$release_id" ]]; then
-        echo "Latest packages already downloaded (release id: $release_id)"
-    else
-        echo "New release detected (release id: $release_id)"
-        ZIP_URLS=$(echo "$api_json" | jq -r '.assets[] | select(.name | endswith(".zip")) | .browser_download_url')
-
-        for url in $ZIP_URLS; do
-            filename=$(echo "$url" | awk -F'/' '{split($NF,a,"_"); printf "%s", a[3]; for(i=4;i<=length(a);i++) printf "_%s", a[i];}')
-            foldername=${filename%.*}
-            mkdir -p "$foldername"
-            curl -L -o "$foldername/$filename" "$url"
-            unzip -o "$foldername/$filename" -d "$foldername"
-            rm "$foldername/$filename"
-        done
-
-        echo "$release_id" > "$version_file"
-        echo "Packages downloaded"
-    fi
-    post_cli_seperator
-}
-
-download_dev_packages() {
-    [[ $newpackages != true ]] && return
-    [[ "$dev" != true ]] && return
-    cd "$scriptdir" || exit
-    echo "Grabbing new dev packages..."
-
-    local repo_url="https://github.com/BEEmod/BEE2-items.git"
-    if [[ -d "dev-items/.git" ]]; then
-        echo "Updating existing repo in dev-items"
-        cd "$scriptdir/dev-items" || exit
-        git fetch origin dev
-        git reset --hard "origin/dev"
-        [[ -n "$customver" ]] && git checkout "$customver"
-        git pull
-    else
-        echo "Cloning BEE2.4 repository"
-        git clone -b "dev" --recurse-submodules "$repo_url" temp
-
-        if [[ -n "$customver" ]]; then
-            echo "Checking out custom version: $customver"
-            cd "$scriptdir/temp" || exit
-            git checkout "$customver"
-            cd "$scriptdir"
-        fi
-
-        echo "Copying repo to dev-items"
-        mkdir -p "dev-items"
-        cp -rfa temp/. "dev-items"
-        rm -rf temp
-    fi
-    post_cli_seperator
-}
-
-download_dev_music_packages() {
-    [[ $newpackages != true ]] && return
-    [[ "$dev" != true ]] && return
-    cd "$scriptdir" || exit
-    echo "Grabbing new music dev packages..."
-
-    local music_repo_url="https://github.com/BEEmod/BEE2-music.git"
-    if [[ -d "music-dev-items/.git" ]]; then
-        echo "Updating existing repo in dev-items"
-        cd "$scriptdir/music-dev-items" || exit
-        git fetch origin dev
-        git reset --hard "origin/dev"
-        [[ -n "$customver" ]] && git checkout "$customver"
-        git pull
-        cd "$scriptdir"
-    else
-        echo "Cloning BEE2.4 repository"
-        git clone -b "dev" --recurse-submodules "$music_repo_url" temp
-
-        if [[ -n "$customver" ]]; then
-            echo "Checking out custom version: $customver"
-            cd "$scriptdir/temp" || exit
-            git checkout "$customver"
-            cd "$scriptdir"
-        fi
-
-        echo "Copying repo to dev-items"
-        mkdir -p "music-dev-items"
-        cp -rfa temp/. "music-dev-items"
-        rm -rf temp
-    fi
-    post_cli_seperator
-}
-
-build_packages() {
-    [[ "$dev" != true ]] && return
-    [[ "$pac_build" != true ]] && return
-    cd "$scriptdir/dev-items" || exit
-    echo "Building item packages..."
-    [[ "$pac_requirements" == true ]] && pip install -r requirements.txt
-    mkdir -p "zips/items"
-    python ./compile_packages.py imput . -c --zip --overwrite -o "zips/items"
-    mkdir -p "zips/music"
-    python ./compile_packages.py imput ../music-dev-items/. -c --zip --overwrite -o "zips/music"
-    post_cli_seperator
-}
-
-copy_pac_and_ffmpeg() {
-    cd "$scriptdir" || exit
-
-    mkdir -p "$mainbuildir/dist/64bit/BEE2/lib-64/"
-    for f in bin/*; do
-        ln -sf "$scriptdir/$f" "$mainbuildir/dist/64bit/BEE2/lib-64/"
-    done
-
-    if [[ "$dev" != true ]]; then
-        mkdir -p "$mainbuildir/dist/64bit/BEE2/packages/"
-        for f in packages/*; do
-            ln -sf "$scriptdir/$f" "$mainbuildir/dist/64bit/BEE2/packages/"
-        done
-        for f in music_packages/*; do
-            ln -sf "$scriptdir/$f" "$mainbuildir/dist/64bit/BEE2/packages/"
-        done
-    fi
-
-    if [[ "$dev" == true ]]; then
-        mkdir -p "$mainbuildir/dist/64bit/BEE2/packages/"
-        for f in dev-items/zips/items/*; do
-            ln -sf "$scriptdir/$f" "$mainbuildir/dist/64bit/BEE2/packages/"
-        done
-        for f in dev-items/zips/music/*; do
-            ln -sf "$scriptdir/$f" "$mainbuildir/dist/64bit/BEE2/packages/"
-        done
-    fi
-}
-
-create_shortcut_if_needed() {
-    cd "$scriptdir" || exit
-    [[ "$shortcut" != true ]] && return
-    echo "Creating shortcut..."
-    if [[ -f "$scriptdir/icon/BEE2.ico" ]]
-    then
-        geticon="$scriptdir/icon/BEE2.ico"
-    else
-        geticon="$scriptdir/$mainbuildir/dist/64bit/BEE2/bin/BEE2.ico"
-    fi
-    echo "[Desktop Entry]
-Exec=$scriptdir/$mainbuildir/dist/64bit/BEE2/BEE2
-GenericName=$mainbuildir
-Icon=$geticon
-Name=BEE2
-Path=$scriptdir/$mainbuildir/dist/64bit/BEE2
-StartupNotify=true
-StartupWMClass=BEE2
-Terminal=false
-Type=Application" > $mainbuildir.desktop
-    echo "Shortcut created"
-    post_cli_seperator
-}
-
-
-create_link_if_needed() {
-    cd "$scriptdir" || exit
-    [[ "$distlink" != true ]] && return
-
-    echo "Making link..."
-
-    # Delete old link
-    rm "./LN-$mainbuildir"
-
-    # Create a symlink in the root (scriptdir) pointing to the BEE2 folder in the build dir
-    ln -sf "$mainbuildir/dist/64bit/BEE2" "./LN-$mainbuildir"
-
-    post_cli_seperator
-}
-
-run_bee_if_needed() {
-    cd "$scriptdir" || exit
-    [[ "$run" != true ]] && return
-    echo "Running BEE.."
-    cd "$mainbuildir/dist/64bit/BEE2/"
-    ./BEE2
-    post_cli_seperator
-}
-
-main "$@"
+printf '\nBuild complete: %s\n' "$APP_OUT"
+if [[ "$RUN_AFTER_BUILD" == true ]]; then
+    (cd "$APP_OUT" && ./BEE2)
+else
+    printf 'Run with: cd "%s" && ./BEE2\n' "$APP_OUT"
+fi
 ```
 
 </details>
-
-Make it executable:
 
 ```bash
 chmod +x bee-builder.sh
+./bee-builder.sh                 # Build dev app and packages
+./bee-builder.sh -b master       # Use master branches
+./bee-builder.sh -n              # Skip packages
+./bee-builder.sh -r              # Run after building
+./bee-builder.sh -h              # Show options
 ```
-
-<details><summary><b>Click to see some Script Features</b></summary>
-
-* Clones and updates BEE2.4 (dev or main)
-* Builds BEE2 using PyInstaller (if needed)
-* Auto-downloads FFmpeg (and only updates when changed)
-* Auto-downloads package items (or pulls dev zips and builds them)
-* Symlinks package items and ffmpeg instead of copying for efficiency
-* Adds Linux puzzlemaker fix
-* Creates a `.desktop` shortcut
-* Maintains a `LN-BEE2.4` symlink for easy access
-
-</details>
-
-#### Usage
-
-Run the script so it asks for options:
-
-```bash
-./bee-builder.sh
-```
-
-Or even non-interactively with the same options:
-```bash
-./bee-builder.sh "0,2"
-```
-This will not ask and just do the defaults with nr 2.
-
-**Options:**
-
-* `0` – Use only CLI args (no interactive input)
-* `1` – Delete old build directory
-* `2` – Run BEE2 after build
-* `3` – Don't create shortcut
-* `4` – Disable pip update
-* `5` – Build from main branch instead of dev
-* `6` – Skip installing pip requirements
-* `7` – Skip package build requirements
-* `8` – Skip icon download
-* `9` – Skip Portal 2 Linux puzzlemaker fix
-* `10` – Use current FFmpeg
-* `11` – Use current item packages
-* `12` – Skip symlink creation
-* `13` – Skip package build (for testing)
-* `14` – Skip full build (for testing)
-* `15` – Exit immediately
-
----
-
-* You can link the created `.desktop` shortcut to your desktop or startmenu if you like
-
-* At this point there is nothing to to but to use BEE2 to create some chambers
-
