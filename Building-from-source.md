@@ -4,7 +4,15 @@ Build on the same OS you plan to run BEE2 on. The current build workflow targets
 
 ## Requirements and source
 
-Install Git and Python 3.12 or later. On Linux, also install your distro’s Python Tk bindings, `python3-venv`, and `libspatialindex` runtime library (for example, Debian/Ubuntu: `sudo apt install git python3 python3-venv python3-tk libspatialindex-dev`). On Windows, install Git and Python with Tcl/Tk.
+Install Git and 64-bit Python 3.12 or later. On Windows, install Git and Python with Tcl/Tk.  
+On Linux, also install the distro’s Python Tk bindings, `python3-venv`, and the `libspatialindex` runtime library. 
+```bash
+# Debian/Ubuntu
+sudo apt install git python3 python3-venv python3-tk libspatialindex-dev  
+
+# Arch Linux
+sudo pacman -S git python tk spatialindex
+```
 
 Clone the default branch, or use the `dev` branch instead:
 
@@ -59,8 +67,6 @@ sudo apt install ffmpeg libopenal1
 # Arch
 sudo pacman -S ffmpeg openal
 ```
-
-Pyglet 2.1.19 supports FFmpeg 9; older versions can fail with `AVFormatContext` errors and silently disable UI sounds. The upgrade command above is important when reusing an environment; rebuild BEE2 afterward. Linux loads system `.so` libraries, so copying an FFmpeg archive into `lib-64/` does not make BEE2 use it.
 
 ## Add packages and run
 
