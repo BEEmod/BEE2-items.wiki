@@ -103,7 +103,7 @@ This swaps in an older game library; keep the backup. Steam paths vary, and Stea
 
 ## Automated Linux build
 
-Save the script below as `bee-builder.sh` in a writable build directory. It builds the app and development packages; it does not modify Portal 2. It rebuilds `BEE2.4/dist/` and replaces only `build/compiled-packages`.
+Save the script below as `bee-builder.sh` in a writable build directory. It builds the app; for packages, it can either compile the development repositories or download the latest BEE2-items release archives instead. It does not modify Portal 2, and it rebuilds `BEE2.4/dist/` while replacing only `build/compiled-packages`.
 
 <details>
 <summary>Linux build script</summary>
@@ -114,7 +114,10 @@ set -Eeuo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 BRANCH=dev
+ITEMS_BRANCH=dev
+MUSIC_BRANCH=dev
 BUILD_PACKAGES=true
+DOWNLOAD_PACKAGES=false
 RUN_AFTER_BUILD=false
 
 APP_URL=https://github.com/BEEmod/BEE2.4.git
@@ -131,10 +134,14 @@ usage() {
 Usage: ./bee-builder.sh [options]
 
 Options:
-  -b, --branch NAME  Branch for BEE2.4, BEE2-items, and BEE2-music (default: dev)
-  -n, --no-packages  Build only the BEE2.4 application and compiler
-  -r, --run          Launch BEE2 after building
-  -h, --help         Show this help
+  -b, --branch NAME        BEE2.4 application branch (default: dev)
+  -i, --items-branch NAME  BEE2-items package branch (default: dev)
+  -m, --music-branch NAME  BEE2-music package branch (default: dev)
+  -d, --download-packages  Download packages from the latest BEE2-items release
+                           instead of compiling them
+  -n, --no-packages        Build only the BEE2.4 application and compiler
+  -r, --run                Launch BEE2 after building
+  -h, --help               Show this help
 HELP
 }
 
@@ -149,6 +156,20 @@ while (($#)); do
             (($# >= 2)) || die "$1 requires a branch name"
             BRANCH=$2
             shift 2
+            ;;
+        -i|--items-branch)
+            (($# >= 2)) || die "$1 requires a branch name"
+            ITEMS_BRANCH=$2
+            shift 2
+            ;;
+        -m|--music-branch)
+            (($# >= 2)) || die "$1 requires a branch name"
+            MUSIC_BRANCH=$2
+            shift 2
+            ;;
+        -d|--download-packages)
+            DOWNLOAD_PACKAGES=true
+            shift
             ;;
         -n|--no-packages)
             BUILD_PACKAGES=false
@@ -168,6 +189,48 @@ while (($#)); do
             ;;
     esac
 done
+
+if [[ "$BUILD_PACKAGES" == false && "$DOWNLOAD_PACKAGES" == true ]]; then
+    die "--no-packages cannot be combined with --download-packages"
+fi
+
+# Download the *_packages.zip and *_music.zip archives from the latest
+# BEE2-items release and extract their .bee_pack files into the app folder.
+download_packages() {
+    local download_dir="$ROOT/build/downloaded-packages" json name url
+    local -a asset_urls=()
+
+    command -v curl >/dev/null 2>&1 || die "Install 'curl' to download packages"
+    command -v unzip >/dev/null 2>&1 || die "Install 'unzip' to extract packages"
+
+    json=$(curl -fsSL \
+        https://api.github.com/repos/BEEmod/BEE2-items/releases/latest) \
+        || die "Could not query the latest BEE2-items release"
+
+    mapfile -t asset_urls < <(
+        printf '%s' "$json" | "$PYTHON" -c '
+import json, sys
+for asset in json.load(sys.stdin).get("assets", []):
+    name = asset["name"]
+    if name.endswith("_packages.zip") or name.endswith("_music.zip"):
+        print(asset["browser_download_url"])
+'
+    )
+    ((${#asset_urls[@]} > 0)) \
+        || die "The latest BEE2-items release has no package archives"
+
+    mkdir -p "$download_dir" "$APP_OUT/packages"
+    for url in "${asset_urls[@]}"; do
+        name=${url##*/}
+        if [[ ! -f "$download_dir/$name" ]]; then
+            printf 'Downloading %s...\n' "$name"
+            curl -fL --retry 3 -o "$download_dir/$name" "$url" \
+                || die "Could not download $name"
+        fi
+        unzip -n -j "$download_dir/$name" '*.bee_pack' -d "$APP_OUT/packages" \
+            || die "Could not extract $name"
+    done
+}
 
 for command in git python3; do
     command -v "$command" >/dev/null 2>&1 || die "Install '$command' first"
@@ -223,9 +286,9 @@ elif [[ ! -d "$APP_DIR/hammeraddons/src" ]]; then
     die "HammerAddons is missing from the dirty checkout; initialize its submodule manually"
 fi
 
-if [[ "$BUILD_PACKAGES" == true ]]; then
-    sync_repo "$ITEMS_DIR" "$ITEMS_URL" "$BRANCH"
-    sync_repo "$MUSIC_DIR" "$MUSIC_URL" "$BRANCH"
+if [[ "$BUILD_PACKAGES" == true && "$DOWNLOAD_PACKAGES" == false ]]; then
+    sync_repo "$ITEMS_DIR" "$ITEMS_URL" "$ITEMS_BRANCH"
+    sync_repo "$MUSIC_DIR" "$MUSIC_URL" "$MUSIC_BRANCH"
 fi
 
 if [[ ! -x "$VENV/bin/python" ]]; then
@@ -248,7 +311,9 @@ PYTHON="$VENV/bin/python"
 APP_OUT="$APP_DIR/dist/64bit/BEE2"
 [[ -x "$APP_OUT/BEE2" ]] || die "The BEE2 executable was not created at '$APP_OUT/BEE2'"
 
-if [[ "$BUILD_PACKAGES" == true ]]; then
+if [[ "$BUILD_PACKAGES" == true && "$DOWNLOAD_PACKAGES" == true ]]; then
+    download_packages
+elif [[ "$BUILD_PACKAGES" == true ]]; then
     "$PYTHON" -m pip install -r "$ITEMS_DIR/requirements.txt"
     "$PYTHON" "$ITEMS_DIR/compile_packages.py" \
         --confirm --overwrite --zip "" --output "$PACKAGE_OUT" \
@@ -273,9 +338,11 @@ fi
 
 ```bash
 chmod +x bee-builder.sh
-./bee-builder.sh                 # Build dev app and packages
-./bee-builder.sh -b master       # Use master branches
-./bee-builder.sh -n              # Skip packages
-./bee-builder.sh -r              # Run after building
-./bee-builder.sh -h              # Show options
+./bee-builder.sh                     # Build dev app and compile dev packages
+./bee-builder.sh -d                  # Build the app, download release packages
+./bee-builder.sh -b master           # Use the master BEE2.4 branch
+./bee-builder.sh -i dev -m master    # Choose package branches separately
+./bee-builder.sh -n                  # Skip packages
+./bee-builder.sh -r                  # Run after building
+./bee-builder.sh -h                  # Show options
 ```
