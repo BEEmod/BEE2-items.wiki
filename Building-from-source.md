@@ -103,7 +103,7 @@ This swaps in an older game library; keep the backup. Steam paths vary, and Stea
 
 ## Automated Linux build
 
-Save the script below as `bee-builder.sh` in a writable build directory. It builds the app; for packages, it can either compile the development repositories or download the latest BEE2-items release archives instead. It does not modify Portal 2, and it rebuilds `BEE2.4/dist/` while replacing only `build/compiled-packages`.
+Save the script below as `bee-builder.sh` in a writable build directory. It builds the app. For packages, it can either compile the development repositories or download the latest BEE2-items release archives instead. It will also applie the Portal 2 so to fix the puzzlemaker, and will rebuild `BEE2.4/dist/` while replacing only `build/compiled-packages`.
 
 <details>
 <summary>Linux build script</summary>
@@ -119,6 +119,7 @@ MUSIC_BRANCH=dev
 BUILD_PACKAGES=true
 DOWNLOAD_PACKAGES=false
 RUN_AFTER_BUILD=false
+FIX_PORTAL2=true
 
 APP_URL=https://github.com/BEEmod/BEE2.4.git
 ITEMS_URL=https://github.com/BEEmod/BEE2-items.git
@@ -139,6 +140,7 @@ Options:
   -m, --music-branch NAME  BEE2-music package branch (default: dev)
   -d, --download-packages  Download packages from the latest BEE2-items release
                            instead of compiling them
+      --no-portal2-fix     Do not check or change Portal 2's Linux library
   -n, --no-packages        Build only the BEE2.4 application and compiler
   -r, --run                Launch BEE2 after building
   -h, --help               Show this help
@@ -169,6 +171,10 @@ while (($#)); do
             ;;
         -d|--download-packages)
             DOWNLOAD_PACKAGES=true
+            shift
+            ;;
+        --no-portal2-fix)
+            FIX_PORTAL2=false
             shift
             ;;
         -n|--no-packages)
@@ -230,6 +236,54 @@ for asset in json.load(sys.stdin).get("assets", []):
         unzip -n -j "$download_dir/$name" '*.bee_pack' -d "$APP_OUT/packages" \
             || die "Could not extract $name"
     done
+}
+
+# Apply the documented Puzzle Maker workaround by default. The depot must
+# already have been downloaded through Steam's console.
+fix_portal2() {
+    local game_so="${PORTAL2_DIR:-$HOME/.steam/steam/steamapps/common/Portal 2}/bin/linux32/filesystem_stdio.so"
+    local depot_so='' steam_root candidate game_hash depot_hash
+
+    if [[ ! -f "$game_so" ]]; then
+        printf 'Skipping Portal 2 workaround: game library not found at %s\n' "$game_so"
+        return 0
+    fi
+
+    for steam_root in "$HOME/.steam/steam" "$HOME/.local/share/Steam"; do
+        for candidate in \
+            "$steam_root/steamapps/content/app_620/depot_661/bin/linux32/filesystem_stdio.so" \
+            "$steam_root/ubuntu12_32/steamapps/content/app_620/depot_661/bin/linux32/filesystem_stdio.so"
+        do
+            if [[ -f "$candidate" ]]; then
+                depot_so=$candidate
+                break 2
+            fi
+        done
+    done
+    if [[ -z "$depot_so" ]]; then
+        printf 'Skipping Portal 2 workaround: depot 661 copy not found.\n'
+        printf 'Download it with: steam -console, then download_depot 620 661 2854055004190207766\n'
+        return 0
+    fi
+
+    command -v sha256sum >/dev/null 2>&1 || die "Install 'sha256sum' to compare Portal 2 libraries"
+    game_hash=$(sha256sum "$game_so" | cut -d ' ' -f 1)
+    depot_hash=$(sha256sum "$depot_so" | cut -d ' ' -f 1)
+    if [[ "$game_hash" == "$depot_hash" ]]; then
+        printf 'Portal 2 already has the depot 661 filesystem_stdio.so; no change needed.\n'
+        return 0
+    fi
+
+    if [[ ! -e "$game_so.bak" ]]; then
+        cp -p -- "$game_so" "$game_so.bak" \
+            || die "Could not back up Portal 2 library to '$game_so.bak'"
+        printf 'Backed up current Portal 2 library to %s\n' "$game_so.bak"
+    else
+        printf 'Keeping existing Portal 2 backup: %s\n' "$game_so.bak"
+    fi
+    cp -- "$depot_so" "$game_so" \
+        || die "Could not replace Portal 2 library at '$game_so'"
+    printf 'Replaced Portal 2 filesystem_stdio.so with the depot 661 copy.\n'
 }
 
 for command in git python3; do
@@ -326,6 +380,10 @@ elif [[ "$BUILD_PACKAGES" == true ]]; then
     cp -f -- "${package_files[@]}" "$APP_OUT/packages/"
 fi
 
+if [[ "$FIX_PORTAL2" == true ]]; then
+    fix_portal2
+fi
+
 printf '\nBuild complete: %s\n' "$APP_OUT"
 if [[ "$RUN_AFTER_BUILD" == true ]]; then
     (cd "$APP_OUT" && ./BEE2)
@@ -342,6 +400,7 @@ chmod +x bee-builder.sh
 ./bee-builder.sh -d                  # Build the app, download release packages
 ./bee-builder.sh -b master           # Use the master BEE2.4 branch
 ./bee-builder.sh -i dev -m master    # Choose package branches separately
+./bee-builder.sh --no-portal2-fix    # Skip the Portal 2 workaround check
 ./bee-builder.sh -n                  # Skip packages
 ./bee-builder.sh -r                  # Run after building
 ./bee-builder.sh -h                  # Show options
