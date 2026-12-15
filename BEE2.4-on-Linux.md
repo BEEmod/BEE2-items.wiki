@@ -53,7 +53,7 @@ You need to apply the [[Linux Puzzlemaker fix|BEE2.4 on Linux#Fixing the Puzzlem
 ### Maps fail to compile
 Open the developer console, the compile log should have been printed as a large block of red text. If you don't see it, run the command `developer 1` and then try compiling the map again.
 
-If the last line of the compile log says `Could not open instance file instances/bee2_corridor/coop/entry/corr_<NUMBER>.vmf`, then the BEE2 compiler hooks aren't being run. This most likely indicates that you're using the Proton version of Portal 2. To switch to the native Linux version, open Portal 2's properties in Steam, go to the compatibility tab, and set the used compatibility tool to "Steam Linux Runtime 1.0". You'll then need to [[fix the Puzzlemaker|BEE2.4 on Linux#Fixing the Puzzlemaker]] and re-export.
+If the last line of the compile log says something like `Could not open instance file instances/bee2_corridor/.../corr_<NUMBER>.vmf`, then the BEE2 compiler hooks aren't being run. This most likely indicates that you're using the Proton version of Portal 2. To switch to the native Linux version, open Portal 2's properties in Steam, go to the compatibility tab, and set the used compatibility tool to "Steam Linux Runtime 1.0". You'll then need to [[fix the Puzzlemaker|BEE2.4 on Linux#Fixing the Puzzlemaker]] and re-export.
 
 ### Something else
 
