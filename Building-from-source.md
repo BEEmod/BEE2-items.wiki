@@ -88,6 +88,34 @@ cp build-output/packages/*.bee_pack ../BEE2.4/dist/64bit/BEE2/packages/  # Power
 
 `--overwrite` clears only `build-output/packages`; keep other files out of that directory. Launch `dist/64bit/BEE2/BEE2` on Linux or `dist/64bit/BEE2/BEE2.exe` on Windows.
 
+### Linux Shortcut
+
+Create a file named `bee2.desktop` with these contents, replacing `/path/to/BEE2.4` with the full path to your checkout:
+
+```ini
+[Desktop Entry]
+Type=Application
+Name=BEE2.4
+Comment=Launch BEE2.4
+Exec=/path/to/BEE2.4/dist/64bit/BEE2/BEE2
+Path=/path/to/BEE2.4/dist/64bit/BEE2
+Terminal=false
+Categories=Game;
+```
+
+Make it executable, then launch it:
+
+```bash
+chmod +x bee2.desktop
+```
+
+You can move the file to your desktop or applications folder. If your desktop environment asks, allow it to launch.
+
+### Windows Shortcut
+
+In File Explorer, open `dist\64bit\BEE2`, right-click `BEE2.exe`, and click **Create shortcut**. Move the shortcut wherever you want.
+
+
 ## Linux Portal 2 workaround
 
 Portal 2’s Puzzle Maker is broken on new Linux installs. Replace `filesystem_stdio.so` with the older copy from depot `661`: open Steam’s console with `steam -console` and run `download_depot 620 661 2854055004190207766`. Then back up the installed file and copy the downloaded one into place:
@@ -103,13 +131,12 @@ This swaps in an older game library; keep the backup. Steam paths vary, and Stea
 
 ## Automated Linux build
 
-Save the script below as `bee-builder.sh` in a writable build directory. It builds the app. For packages, it can either compile the development repositories or download the latest BEE2-items release archives instead. It will also applie the Portal 2 so to fix the puzzlemaker, and will rebuild `BEE2.4/dist/` while replacing only `build/compiled-packages`.
+Save the script below as `bee-builder.sh` in a writable build directory. It builds the app. For packages, it can either compile the development repositories or download the latest BEE2-items release archives instead. It will also applie the Portal 2 so to fix the puzzlemaker, and will rebuild `BEE2.4/dist/` while replacing only `build/compiled-packages` and make a shortcut if enabled.
 
 <details>
 <summary>Linux build script</summary>
 
-```bash
-#!/usr/bin/env bash
+```bash#!/usr/bin/env bash
 set -Eeuo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -120,6 +147,8 @@ BUILD_PACKAGES=true
 DOWNLOAD_PACKAGES=false
 RUN_AFTER_BUILD=false
 FIX_PORTAL2=true
+SKIP_APP_BUILD=false
+DESKTOP_ENTRY=false
 
 APP_URL=https://github.com/BEEmod/BEE2.4.git
 ITEMS_URL=https://github.com/BEEmod/BEE2-items.git
@@ -138,9 +167,10 @@ Options:
   -b, --branch NAME        BEE2.4 application branch (default: dev)
   -i, --items-branch NAME  BEE2-items package branch (default: dev)
   -m, --music-branch NAME  BEE2-music package branch (default: dev)
-  -d, --download-packages  Download packages from the latest BEE2-items release
-                           instead of compiling them
-      --no-portal2-fix     Do not check or change Portal 2's Linux library
+  -d, --download-packages  Download packages from BEE2-items
+  -u, --skip-app-build     Skip PyInstaller; use the existing built app
+  -x, --no-portal2-fix     Do not check or change Portal 2's Linux library
+  -k, --desktop-entry      Make a destop entry next to the script
   -n, --no-packages        Build only the BEE2.4 application and compiler
   -r, --run                Launch BEE2 after building
   -h, --help               Show this help
@@ -173,8 +203,16 @@ while (($#)); do
             DOWNLOAD_PACKAGES=true
             shift
             ;;
-        --no-portal2-fix)
+        -x|--no-portal2-fix)
             FIX_PORTAL2=false
+            shift
+            ;;
+        -u|--skip-app-build)
+            SKIP_APP_BUILD=true
+            shift
+            ;;
+        -k|--desktop-entry)
+            DESKTOP_ENTRY=true
             shift
             ;;
         -n|--no-packages)
@@ -252,7 +290,8 @@ fix_portal2() {
     for steam_root in "$HOME/.steam/steam" "$HOME/.local/share/Steam"; do
         for candidate in \
             "$steam_root/steamapps/content/app_620/depot_661/bin/linux32/filesystem_stdio.so" \
-            "$steam_root/ubuntu12_32/steamapps/content/app_620/depot_661/bin/linux32/filesystem_stdio.so"
+            "$steam_root/ubuntu12_32/steamapps/content/app_620/depot_661/bin/linux32/filesystem_stdio.so" \
+            "$steam_root/steamrt64/steamapps/content/app_620/depot_661/bin/linux32/filesystem_stdio.so"
         do
             if [[ -f "$candidate" ]]; then
                 depot_so=$candidate
@@ -284,6 +323,35 @@ fix_portal2() {
     cp -- "$depot_so" "$game_so" \
         || die "Could not replace Portal 2 library at '$game_so'"
     printf 'Replaced Portal 2 filesystem_stdio.so with the depot 661 copy.\n'
+}
+
+create_desktop_entry() {
+    local applications_dir="$ROOT"
+    local desktop_file="$applications_dir/bee2-$BRANCH.desktop"
+    local icon_file="$APP_DIR/dev/BEEmod Icon/BEE2.png"
+
+    [[ -f "$icon_file" ]] || die "BEE2 icon not found at '$icon_file'"
+    command -v desktop-file-validate >/dev/null 2>&1 || true
+
+    mkdir -p "$applications_dir"
+    cat > "$desktop_file" <<EOF
+[Desktop Entry]
+Type=Application
+Name=BEE2.4 ($BRANCH)
+Comment=The Portal 2 extended-puzzle-maker BEE2
+Exec="$APP_OUT/BEE2"
+Path=$APP_OUT
+Icon=$icon_file
+Terminal=false
+Categories=Game;Utility;
+EOF
+    chmod 744 "$desktop_file"
+
+    if command -v desktop-file-validate >/dev/null 2>&1; then
+        desktop-file-validate "$desktop_file" > /dev/null \
+            || die "Desktop entry validation failed: '$desktop_file'"
+    fi
+    printf 'Created desktop entry: %s\n' "$desktop_file"
 }
 
 for command in git python3; do
@@ -352,17 +420,22 @@ PYTHON="$VENV/bin/python"
 "$PYTHON" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)' \
     || die "The existing .venv uses Python older than 3.12; recreate it manually"
 
-"$PYTHON" -m pip install --upgrade pip
-"$PYTHON" -m pip install -r "$APP_DIR/requirements.txt"
-"$PYTHON" -m pip install --upgrade 'pyglet>=2.1.19'
-
-(
-    cd "$APP_DIR/src"
-    "$PYTHON" -m PyInstaller --distpath ../dist/64bit/ -y compiler.spec
-    "$PYTHON" -m PyInstaller --distpath ../dist/64bit/ -y BEE2.spec
-)
-
 APP_OUT="$APP_DIR/dist/64bit/BEE2"
+
+if [[ "$SKIP_APP_BUILD" == false ]]; then
+    "$PYTHON" -m pip install --upgrade pip
+    "$PYTHON" -m pip install -r "$APP_DIR/requirements.txt"
+    "$PYTHON" -m pip install --upgrade 'pyglet>=2.1.19'
+
+    (
+        cd "$APP_DIR/src"
+        "$PYTHON" -m PyInstaller --distpath ../dist/64bit/ -y compiler.spec
+        "$PYTHON" -m PyInstaller --distpath ../dist/64bit/ -y BEE2.spec
+    )
+elif [[ ! -x "$APP_OUT/BEE2" ]]; then
+    die "--skip-app-build was requested, but '$APP_OUT/BEE2' does not exist"
+fi
+
 [[ -x "$APP_OUT/BEE2" ]] || die "The BEE2 executable was not created at '$APP_OUT/BEE2'"
 
 if [[ "$BUILD_PACKAGES" == true && "$DOWNLOAD_PACKAGES" == true ]]; then
@@ -377,11 +450,21 @@ elif [[ "$BUILD_PACKAGES" == true ]]; then
     package_files=("$PACKAGE_OUT"/*.bee_pack)
     ((${#package_files[@]} > 0)) || die "No .bee_pack files were created"
     mkdir -p "$APP_OUT/packages"
-    cp -f -- "${package_files[@]}" "$APP_OUT/packages/"
+    ln -sfn -- "${package_files[@]}" "$APP_OUT/packages/"
+else
+    shopt -s nullglob
+    package_files=("$PACKAGE_OUT"/*.bee_pack)
+    ((${#package_files[@]} > 0)) || die "No .bee_pack files exist"
+    mkdir -p "$APP_OUT/packages"
+    ln -sfn -- "${package_files[@]}" "$APP_OUT/packages/"
 fi
 
 if [[ "$FIX_PORTAL2" == true ]]; then
     fix_portal2
+fi
+
+if [[ $DESKTOP_ENTRY == true ]]; then
+    create_desktop_entry
 fi
 
 printf '\nBuild complete: %s\n' "$APP_OUT"
@@ -400,8 +483,10 @@ chmod +x bee-builder.sh
 ./bee-builder.sh -d                  # Build the app, download release packages
 ./bee-builder.sh -b master           # Use the master BEE2.4 branch
 ./bee-builder.sh -i dev -m master    # Choose package branches separately
-./bee-builder.sh --no-portal2-fix    # Skip the Portal 2 workaround check
+./bee-builder.sh -x                  # Skip the Portal 2 workaround check
+./bee-builder.sh -k                  # Make a desktop entry next to the script
 ./bee-builder.sh -n                  # Skip packages
+./bee-builder.sh -u                  # Skip app compile, use the existing built app
 ./bee-builder.sh -r                  # Run after building
 ./bee-builder.sh -h                  # Show options
 ```
